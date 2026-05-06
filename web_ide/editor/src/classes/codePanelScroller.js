@@ -32,8 +32,8 @@ export default class CodePanelScroller {
         })
     }
 
-    updateProportions(leftOffset, codePanelWidth, lineContentWidth) {
-        this.horizontalScroller.updateProportions(leftOffset, codePanelWidth, lineContentWidth)
+    updateProportions(leftOffset, codePanelWidth, lineContentWidth, screenHeight) {
+        this.horizontalScroller.updateProportions(screenHeight, leftOffset, codePanelWidth, lineContentWidth)
     }
 
     updateHeightForVerticalScroller(newHeight) {
@@ -52,8 +52,9 @@ export default class CodePanelScroller {
         )
     }
 
-    setHorizontalScroller(screenWidth, lineContentWidth, leftOffset) {
+    setHorizontalScroller(screenHeight, screenWidth, lineContentWidth, leftOffset) {
         this.horizontalScroller = new HorizontalScroller(
+            screenHeight,
             leftOffset,
             lineContentWidth,
             this.lineNumerationWidth,

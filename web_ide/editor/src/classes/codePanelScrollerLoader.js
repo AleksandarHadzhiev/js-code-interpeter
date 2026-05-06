@@ -66,12 +66,12 @@ export default class codePanelScrollerLoader {
             let width = this.codePanelWidth - this.offseLeftForScrollbar
             this.horizontalBar.style = `left: ${this.leftOffset}px; width: ${width}px;`
             this.editorView.appendChild(this.horizontalBar)
-            this.codePanelScroller.setHorizontalScroller(this.screenWidth, this.lineContentWidth, this.leftOffset)
+            this.codePanelScroller.setHorizontalScroller(this.screenHeight, this.screenWidth, this.lineContentWidth, this.leftOffset)
         }
         else if (this.lineContentWidth > this.codePanelWidth && this.horizontalBar) {
             let width = this.codePanelWidth - this.offseLeftForScrollbar
             this.horizontalBar.style = `left: ${this.leftOffset}px; width: ${width}px;`
-            this.codePanelScroller.updateProportions(this.leftOffset, width, this.lineContentWidth)
+            this.codePanelScroller.updateProportions(this.screenHeight, this.leftOffset, width, this.lineContentWidth)
         }
         else if (this.lineNumerationtWidth < this.codePanelWidth) {
             if (this.horizontalBar) {

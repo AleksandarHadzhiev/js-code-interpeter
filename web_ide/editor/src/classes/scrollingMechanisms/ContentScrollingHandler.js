@@ -34,7 +34,7 @@ export default class ContentScrollingHandler {
      * @param {Number} percentage 
      */
     scrollWithPercentage(percentage) {
-        const newOffset = (this.maxLeftOffset * (percentage / 100)) + this.minLeftOffset
+        const newOffset = (this.minLeftOffset * (percentage / 100)) + this.maxLeftOffset
         this.leftOffset = newOffset > this.maxLeftOffset ? this.maxLeftOffset : newOffset < this.minLeftOffset ? this.minLeftOffset : newOffset
         const leftOffset = this.leftOffset + this.lineNumerationWidth
         this.lineContentElement.style = `left: ${leftOffset}px;`

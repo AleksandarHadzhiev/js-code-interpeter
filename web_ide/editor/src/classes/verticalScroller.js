@@ -7,10 +7,10 @@ export default class VerticalScroller {
      * 
      * @param {Number} screenHeight 
      * @param {CodeLoader} codeLoader 
-     * @param {HTMLElement} loaderElement 
+     * @param {LoaderHandler} loaderHandler 
      * @param {Number} screenWidth 
      */
-    constructor(screenHeight, codeLoader, loaderElement, screenWidth) {
+    constructor(screenHeight, codeLoader, loaderHandler, screenWidth) {
         this.scrollbarAreaElementVertical = document.getElementById('scrollable-area-vertical')
         this.widthOfAllowedAreaForScrolling = this.scrollbarAreaElementVertical.offsetWidth
         this.barElement = document.getElementById('bar-vertical')
@@ -18,14 +18,11 @@ export default class VerticalScroller {
         this.codeLoader = codeLoader
         this.screenWidth = screenWidth
         this.isScrolling = false
-
+        this.loaderHandler = loaderHandler
         this.barVerticalHandler = new BarVerticalHandler(
             screenHeight, this.barHeight, this.barElement
         )
 
-        this.loaderHandler = new LoaderHandler(
-            codeLoader.height, screenHeight, loaderElement
-        )
 
         this.barElement.addEventListener('mousedown', () => {
             this.isScrolling = true
@@ -50,18 +47,9 @@ export default class VerticalScroller {
         })
     }
 
-    updateProportions(newHeight, newWidth) {
-        this.barVerticalHandler.updateHeight(newHeight)
-        this.screenWidth = newWidth
-        this.scrollbarAreaElementVertical.style = `height: ${newHeight}px`;
-    }
-
-    updateProportionsOnResize(newHeight) {
-        console.log(newHeight)
-        console.log(this.loaderHandler.height)
+    updateProportions(newHeight) {
         this.barVerticalHandler.barHeight = this.barElement.offsetHeight
         this.barVerticalHandler.updateHeight(newHeight)
-        this.scrollbarAreaElementVertical.style = `height: ${newHeight}px`;
         this.loaderHandler.updateHeights(this.loaderHandler.height, newHeight)
     }
 

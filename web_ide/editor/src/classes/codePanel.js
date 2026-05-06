@@ -34,15 +34,16 @@ export default class CodePanel {
         this.loaderElementResizeObserver = new LoaderElementResizeObserver()
         this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
         this.screenResizer = new ScreenResizer(screenResizerObserver, this.screen)
-        this.codePanelScrollerLoader = new codePanelScrollerLoader(menuWidth, this.lineNumerationWidth, this.screenWidth, this.screenHeight)
         this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen)
         this.codeLoader = new CodeLoader(this.screen, this.screenHeight,
             this.loaderElementResizeObserver, this.lineNumerationElement,
             this.lineContentElement, this.lineContentResizeObserver)
-        // this.codePanelScroller = new CodePanelScroller(
-        //     menuWidth, this.codeLoader, this.loaderElement, this.screenHeight,
-        //     this.loaderElementResizeObserver, this.screenWidth, this.lineContentWidth,
-        //     this.lineNumerationWidth, this.lineContentElement)
+        this.loaderHandler = new LoaderHandler(
+            this.codeLoader.height, this.screenHeight, this.loaderElement
+        )
+        this.codePanelScrollerLoader = new codePanelScrollerLoader(
+            menuWidth, this.lineNumerationWidth, this.screenWidth, this.screenHeight,
+            this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver)
         this.editor = new Editor(
             this.contentElement, menuWidth, this.screenWidth, resizeDraggerObserver,
             screen, screenResizerObserver, this.screenHeight,
@@ -50,12 +51,10 @@ export default class CodePanel {
         this.loaderElementResizeObserver.addListener(this.loaderElementResizer)
         this.loaderElementResizeObserver.addListener(this.codeLoader)
         this.loaderElementResizeObserver.addListener(this.codePanelScrollerLoader)
+        this.loaderElementResizeObserver.addListener(this.loaderHandler)
         screenResizerObserver.addScreenResizeListener(this.codeLoader)
-        // screenResizerObserver.addScreenResizeListener(this.codePanelScroller)
-        // resizeDraggerObserver.addResizeListener(this.codePanelScroller)
         this.lineContentResizeObserver.addListener(this.lineContentResizer)
         this.lineContentResizeObserver.addListener(this.codePanelScrollerLoader)
-        // this.lineContentResizeObserver.addListener(this.codePanelScroller.horizontalScroller)
         resizeDraggerObserver.addResizeListener(this.codePanelResizer)
         screenResizerObserver.addScreenResizeListener(this.codePanelResizer)
         resizeDraggerObserver.addResizeListener(this.codePanelScrollerLoader)

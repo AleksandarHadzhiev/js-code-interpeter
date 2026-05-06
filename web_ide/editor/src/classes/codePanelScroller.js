@@ -7,31 +7,24 @@ import HorizontalScroller from "./horizontalScroller.js"
 
 export default class CodePanelScroller {
     /**
-     * @param {Number} menuWidth
      * @param {CodeLoader} codeLoader
-     * @param {HTMLElement} loaderElement
-     * @param {Number} screenHeight
-     * @param {LoaderElementResizeObserver} loaderElementResizeObserver
-     * @param {Number} screenWidth
-     * @param {Number} lineContentWidth
+     * @param {LoaderHandler} loaderHandler
      * @param {Number} lineNumerationWidth
+     * @param {LoaderElementResizeObserver} loaderElementResizeObserver
      * @param {HTMLElement} lineContentElement
      */
-    constructor(menuWidth,
-        codeLoader, loaderElement,
-        screenHeight, loaderElementResizeObserver,
-        screenWidth, lineContentWidth,
-        lineNumerationWidth, lineContentElement) {
+    constructor(
+        codeLoader, loaderHandler, lineNumerationWidth,
+        loaderElementResizeObserver,
+        lineContentElement) {
+        this.loaderHandler = loaderHandler
+        this.codeLoader = codeLoader
+        this.lineContentElement = lineContentElement
         this.offsetCalculator = new OffsetCalculator()
-        this.verticalScroller = new VerticalScroller(screenHeight, codeLoader, loaderElement, screenWidth)
-        this.barVerticalWidth = this.verticalScroller.barElement.offsetWidth
-        this.horizontalScroller = new HorizontalScroller(
-            menuWidth,
-            screenWidth, lineContentWidth,
-            lineNumerationWidth,
-            lineContentElement, this.barVerticalWidth
-        )
-        loaderElementResizeObserver.addListener(this.verticalScroller.loaderHandler)
+        this.verticalScroller = null
+        this.horizontalScroller = null
+        this.lineNumerationWidth = lineNumerationWidth
+        this.loaderElementResizeObserver = loaderElementResizeObserver
         window.addEventListener('wheel', (event) => {
             if (event.deltaY != -0)
                 this._scrollVertical(event)
@@ -39,27 +32,59 @@ export default class CodePanelScroller {
         })
     }
 
-    updateProportions(newWidth) {
-        this.horizontalScroller.updateProportions(newWidth)
+    updateProportions(leftOffset, codePanelWidth, lineContentWidth) {
+        this.horizontalScroller.updateProportions(leftOffset, codePanelWidth, lineContentWidth)
     }
 
-    updateScreenSizes(newWidth, newHeight) {
-        this.verticalScroller.updateProportionsOnResize(newHeight)
-        this.horizontalScroller.updateProportionsOnResize(newWidth)
+    updateHeightForVerticalScroller(newHeight) {
+        this.verticalScroller.updateProportions(newHeight)
+    }
+
+
+    /**
+     * 
+     * @param {Number} screenHeight 
+     * @param {Number} screenWidth 
+     */
+    setVerticalScroller(screenHeight, screenWidth) {
+        this.verticalScroller = new VerticalScroller(
+            screenHeight, this.codeLoader, this.loaderHandler, screenWidth
+        )
+    }
+
+    setHorizontalScroller(screenWidth, lineContentWidth, leftOffset) {
+        this.horizontalScroller = new HorizontalScroller(
+            leftOffset,
+            lineContentWidth,
+            this.lineNumerationWidth,
+            this.lineContentElement
+        )
+    }
+
+    setVerticalToNull() {
+        this.verticalScroller = null
+    }
+
+    setHorizontalToNull() {
+        this.horizontalScroller = null
     }
 
     /**
      * @param {WheelEvent} event 
      */
     _scrollVertical(event) {
-        const offset = this.offsetCalculator.calculateOffsetBasedOnDeltaYOfMouseEvent(event.deltaY)
-        this.verticalScroller.scrollWithOffset(offset)
+        if (this.verticalScroller) {
+            const offset = this.offsetCalculator.calculateOffsetBasedOnDeltaYOfMouseEvent(event.deltaY)
+            this.verticalScroller.scrollWithOffset(offset)
+        }
     }
 
     /**
      * @param {WheelEvent} event 
      */
     _scrollHorizontal(event) {
-        this.horizontalScroller.scroll(event.deltaX)
+        if (this.horizontalScroller) {
+            this.horizontalScroller.scroll(event.deltaX)
+        }
     }
 }

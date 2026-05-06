@@ -4,49 +4,42 @@ import ContentScrollingHandler from "./scrollingMechanisms/ContentScrollingHandl
 
 export default class HorizontalScroller {
     /**
-     * @param {Number} menuWidth
-     * @param {Number} screenWidth 
+     * @param {Number} leftOffset
      * @param {Number} lineContentWidth 
      * @param {Number} lineNumerationWidth 
      * @param {HTMLElement} lineContentElement 
-     * @param {Number} barVerticalWidth
      */
-    constructor(menuWidth, screenWidth, lineContentWidth, lineNumerationWidth, lineContentElement, barVerticalWidth) {
+    constructor(leftOffset, lineContentWidth, lineNumerationWidth, lineContentElement) {
         this.scrollbarAreaElement = document.getElementById('scrollable-area-horizontal')
         this.scrollbarWidth = document.getElementById('scrollbar-horizontal').offsetWidth
         this.barElement = document.getElementById('bar-horizontal')
         this.barWidth = this.barElement.offsetWidth
-        this.screenWidth = screenWidth
         this.isScrolling = false
-        this.leftOffset = menuWidth
-        this.lineNumerationWidth = lineNumerationWidth
-        this.offseLeftForScrollbar = menuWidth + barVerticalWidth
+        this.leftOffset = leftOffset
+        this.lineContentWidth = lineContentWidth
         this.barHorizontalHandler = new BarHorizontalHandler(
             this.scrollbarWidth, this.barWidth, this.barElement
         )
         this.contentScrollingHandler = new ContentScrollingHandler(
             lineContentWidth,
-            this.leftOffset,
             lineNumerationWidth,
+            this.scrollbarWidth,
             this.barWidth,
             lineContentElement
         )
     }
 
-    updateProportions(newWidth) {
-        this.leftOffset = newWidth + this.lineNumerationWidth
-        this.scrollbarWidth = this.screenWidth - this.leftOffset - this.offseLeftForScrollbar
-        this.scrollbarAreaElement.style = `left: ${this.leftOffset}px; width: ${this.scrollbarWidth}px;`
+    /**
+     * 
+     * @param {Number} leftOffset 
+     * @param {Number} codePanelWidth 
+     */
+    updateProportions(leftOffset, codePanelWidth, lineContentWidth) {
+        this.leftOffset = leftOffset
+        this.scrollbarWidth = codePanelWidth
+        this.lineContentWidth = lineContentWidth
         this.barHorizontalHandler.updateWidths(this.scrollbarWidth, this.barWidth)
-        this.contentScrollingHandler.leftOffset = this.leftOffset
-    }
-
-    updateProportionsOnResize(newWidth) {
-        this.screenWidth = newWidth
-        this.scrollbarWidth = this.screenWidth - this.leftOffset - this.offseLeftForScrollbar
-        this.scrollbarAreaElement.style = `left: ${this.leftOffset}px; width: ${this.scrollbarWidth}px;`
-        this.barHorizontalHandler.updateWidths(this.scrollbarWidth, this.barWidth)
-        this.contentScrollingHandler.leftOffset = this.leftOffset
+        this.contentScrollingHandler.updateMinLeftOffset(codePanelWidth, this.lineContentWidth)
     }
 
     /**
@@ -64,6 +57,7 @@ export default class HorizontalScroller {
      * @param {Number} newWidth 
      */
     updateLineContentWidth(newWidth) {
-        this.contentScrollingHandler.updateMaxLeftOffset(newWidth, this.leftOffset + this.lineNumerationWidth, this.barWidth)
+        this.lineContentWidth = newWidth
+        this.contentScrollingHandler.updateMaxLeftOffset(this.scrollbarWidth, newWidth)
     }
 }

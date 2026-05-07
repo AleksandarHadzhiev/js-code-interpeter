@@ -67,6 +67,8 @@ export default class HorizontalScroller {
         this.scrollbarWidth = codePanelWidth
         this.lineContentWidth = lineContentWidth
         this.barHorizontalHandler.updateWidths(this.scrollbarWidth, this.barWidth)
+        const percentage = this.barHorizontalHandler.getPercentageOfScroll()
+        this.contentScrollingHandler.scrollWithPercentage(percentage)
         this.contentScrollingHandler.updateMinLeftOffset(codePanelWidth, this.lineContentWidth)
         this.screenHeight = screenHeight
     }

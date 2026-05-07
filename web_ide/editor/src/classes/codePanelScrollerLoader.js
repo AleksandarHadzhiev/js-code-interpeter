@@ -48,6 +48,7 @@ export default class codePanelScrollerLoader {
         this.screenHeight = newHeight
         this.codePanelWidth = this.screenWidth - this.leftOffset
         this._changeVisibilityForHorizontalScrollbar()
+        this._changeVisibilityForVerticalScrollbar()
     }
 
     updateHeight(height) {
@@ -71,7 +72,7 @@ export default class codePanelScrollerLoader {
         else if (this.lineContentWidth > this.codePanelWidth && this.horizontalBar) {
             let width = this.codePanelWidth - this.offseLeftForScrollbar
             this.horizontalBar.style = `left: ${this.leftOffset}px; width: ${width}px;`
-            this.codePanelScroller.updateProportions(this.screenHeight, this.leftOffset, width, this.lineContentWidth)
+            this.codePanelScroller.updateProportions(this.leftOffset, width, this.lineContentWidth, this.screenHeight)
         }
         else if (this.lineNumerationtWidth < this.codePanelWidth) {
             if (this.horizontalBar) {
@@ -87,6 +88,8 @@ export default class codePanelScrollerLoader {
             this.verticalBar = this.customVerticalScrollbar.buildScrollableAreaVertical()
             this.editorView.appendChild(this.verticalBar)
             this.codePanelScroller.setVerticalScroller(this.screenHeight, this.screenWidth)
+        }
+        else if (this.loaderHeight > this.screenHeight && this.verticalBar != null) {
             this.codePanelScroller.updateHeightForVerticalScroller(this.screenHeight)
         }
         else if (this.loaderHeight < this.screenHeight) {

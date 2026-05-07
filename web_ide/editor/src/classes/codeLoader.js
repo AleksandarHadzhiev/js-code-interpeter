@@ -24,6 +24,7 @@ export default class CodeLoader {
         this.linesLoader = new LinesLoader(this.maxVisibileLinesOnScreen, this.minLineHeight, this.lineContentElement, this.lineNumerationElement)
         this.bufferZoneForLineContent = 150
         this.lineElementResizeObserver = lineElementResizeObserver
+        this.codeIsLoaded = false
     }
 
     /**
@@ -36,6 +37,7 @@ export default class CodeLoader {
         this.loaderElementResizeObserver.notifyListeners(this.linesLoader.maxLines)
         const width = calculateWidthForText(this.lineContentElement, longestLine) + this.bufferZoneForLineContent
         this.lineElementResizeObserver.notifyListeners(width)
+        this.codeIsLoaded = true
     }
 
     /**
@@ -53,8 +55,9 @@ export default class CodeLoader {
  */
     updateScreenSizes(newWidth, newHeight) {
         this.maxVisibileLinesOnScreen = Math.round(newHeight / this.minLineHeight)
-        // this should not happen always, only when there is a selected file..
-        this.linesLoader.updateMaxVisibleLinesOnScreen(this.maxVisibileLinesOnScreen)
+        if (this.codeIsLoaded)
+            this.linesLoader.updateMaxVisibleLinesOnScreen(this.maxVisibileLinesOnScreen)
+        else this.linesLoader.setMaxVisibleLinesOnScreen(this.maxVisibileLinesOnScreen)
     }
 
     /**
@@ -62,6 +65,7 @@ export default class CodeLoader {
      * @param {Number} offset 
      */
     updateVisibleLinesOnVerticalScrolling(offset) {
-        this.linesLoader.reloadLinesForNewTopOffset(offset)
+        if (this.codeIsLoaded)
+            this.linesLoader.reloadLinesForNewTopOffset(offset)
     }
 }

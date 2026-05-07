@@ -34,6 +34,12 @@ export default class LinesLoader {
         this._buildLines()
     }
 
+    setMaxVisibleLinesOnScreen(newMaxVisibleLinesOnScreen) {
+        this.maxVisibleLinesOnScreen = newMaxVisibleLinesOnScreen
+        this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
+        this.previousLastVisibleLine = this.lastVisibleLine
+    }
+
     updateMaxVisibleLinesOnScreen(newMaxVisibleLinesOnScreen) {
         this.maxVisibleLinesOnScreen = newMaxVisibleLinesOnScreen
         this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen

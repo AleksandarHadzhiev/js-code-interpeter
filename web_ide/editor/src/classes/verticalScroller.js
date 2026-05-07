@@ -48,8 +48,8 @@ export default class VerticalScroller {
     }
 
     updateProportions(newHeight) {
-        this.barVerticalHandler.barHeight = this.barElement.offsetHeight
-        this.barVerticalHandler.updateHeight(newHeight)
+        this.barHeight = this.barElement.offsetHeight
+        this.barVerticalHandler.updateHeights(newHeight, this.barHeight)
         this.loaderHandler.updateHeights(this.loaderHandler.height, newHeight)
     }
 

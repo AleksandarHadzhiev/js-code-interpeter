@@ -10,6 +10,9 @@ import codePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import LineContentElementResizer from "./lineContentElementResizer.js";
 import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
+import Editor from "./editor.js"
+
+
 export default class OepenedFile {
 
     /**
@@ -78,6 +81,10 @@ export default class OepenedFile {
             this.menuWidth, this.lineNumerationWidth, this.screenWidth, this.screenHeight,
             this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver
         )
+        this.editor = new Editor(
+            this.contentElement, this.menuWidth, this.screenWidth, resizeDraggerObserver,
+            this.screen, screenResizerObserver, this.screenHeight,
+            this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth)
         this._setUpListeners()
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)

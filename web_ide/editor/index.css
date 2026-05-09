@@ -245,7 +245,7 @@ html::selection {
     position: absolute;
     width: calc(100% - var(--width-of-vertical-scrollbar));
     height: var(--scrollable-area-in-px);
-    left: 0%;
+    left: var(--width-for-menu);
     bottom: 0%;
     background-color: transparent;
     pointer-events: none;

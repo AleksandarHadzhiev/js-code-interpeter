@@ -28,12 +28,11 @@ export default class CodeLoader {
     }
 
     /**
-     * @param {String} fileName 
+     * @param {String} fileContent 
      * @param {String} longestLine 
      */
-    loadContentFromFileWithName(fileName, longestLine) {
-        const text = this.contentPicker.pickTextFromFileWithName(fileName)
-        this.linesLoader.loadContentForText(text)
+    loadContentFromFileWithName(fileContent, longestLine) {
+        this.linesLoader.loadContentForText(fileContent)
         this.loaderElementResizeObserver.notifyListeners(this.linesLoader.maxLines)
         const width = calculateWidthForText(this.lineContentElement, longestLine) + this.bufferZoneForLineContent
         this.lineElementResizeObserver.notifyListeners(width)
@@ -67,5 +66,13 @@ export default class CodeLoader {
     updateVisibleLinesOnVerticalScrolling(offset) {
         if (this.codeIsLoaded)
             this.linesLoader.reloadLinesForNewTopOffset(offset)
+    }
+
+    /**
+     * 
+     * @param {Number} topOffset 
+     */
+    reloadLines(topOffset) {
+        this.linesLoader.reloadLines(topOffset)
     }
 }

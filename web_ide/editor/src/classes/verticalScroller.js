@@ -19,19 +19,19 @@ export default class VerticalScroller {
         this.screenWidth = screenWidth
         this.isScrolling = false
         this.loaderHandler = loaderHandler
+        this.barElement.style = 'top: 0px;'
         this.barVerticalHandler = new BarVerticalHandler(
             screenHeight, this.barHeight, this.barElement
         )
-
-
+        this.isInUse = true
         this.barElement.addEventListener('mousedown', () => {
             this.isScrolling = true
             this.scrollbarAreaElementVertical.style.pointerEvents = "all"
         })
 
         window.addEventListener('mousemove', (event) => {
-            if (this.isScrolling) {
-                const pixelsOutOfScreenBorder = event.clientX - this.screenWidth
+            if (this.isScrolling && this.isInUse) {
+                const pixelsOutOfScreenBorder = event.pageX - this.screenWidth
                 const isAllowedOutsideOFScreen = pixelsOutOfScreenBorder < this.widthOfAllowedAreaForScrolling && pixelsOutOfScreenBorder >= 0
                 const isAllowedInsideOfScreen = pixelsOutOfScreenBorder > this.widthOfAllowedAreaForScrolling * -1 && pixelsOutOfScreenBorder < 0
                 if (isAllowedOutsideOFScreen)
@@ -46,8 +46,18 @@ export default class VerticalScroller {
             this.scrollbarAreaElementVertical.style.pointerEvents = "none"
         })
     }
+    setIsInUse(isInUse) {
+        this.isInUse = isInUse
+    }
 
-    updateProportions(newHeight) {
+    reload() {
+        this.barVerticalHandler.reload()
+        this.loaderHandler.reload()
+        this.codeLoader.reloadLines(this.loaderHandler.topOffset)
+    }
+
+    updateProportions(newHeight, screenWidth) {
+        this.screenWidth = screenWidth
         this.barHeight = this.barElement.offsetHeight
         this.barVerticalHandler.updateHeights(newHeight, this.barHeight)
         this.loaderHandler.updateHeights(this.loaderHandler.height, newHeight)

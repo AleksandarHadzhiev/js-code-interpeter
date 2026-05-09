@@ -11,6 +11,7 @@ export default class HorizontalScroller {
      * @param {HTMLElement} lineContentElement 
      */
     constructor(screenHeight, leftOffset, lineContentWidth, lineNumerationWidth, lineContentElement) {
+        this.id = `${lineContentWidth}:[002]`
         this.screenHeight = screenHeight
         this.scrollbarAreaElement = document.getElementById('scrollable-area-horizontal')
         this.heightOfAllowedAreaForScrolling = this.scrollbarAreaElement.offsetHeight
@@ -30,16 +31,15 @@ export default class HorizontalScroller {
             this.barWidth,
             lineContentElement
         )
-
+        this.isInUse = true
         this.barElement.addEventListener('mousedown', () => {
-            console.log("HERE")
             this.isScrolling = true
             this.scrollbarAreaElement.style.pointerEvents = "all"
         })
 
         window.addEventListener('mousemove', (event) => {
-            if (this.isScrolling) {
-                const pixelsOutOfScreenBorder = event.clientY - this.screenHeight
+            if (this.isScrolling && this.isInUse) {
+                const pixelsOutOfScreenBorder = event.pageY - this.screenHeight
                 const isAllowedOutsideOFScreen = pixelsOutOfScreenBorder < this.heightOfAllowedAreaForScrolling && pixelsOutOfScreenBorder >= 0
                 const isAllowedInsideOfScreen = pixelsOutOfScreenBorder > this.heightOfAllowedAreaForScrolling * -1 && pixelsOutOfScreenBorder < 0
                 if (isAllowedOutsideOFScreen)
@@ -53,6 +53,15 @@ export default class HorizontalScroller {
             this.isScrolling = false
             this.scrollbarAreaElement.style.pointerEvents = "none"
         })
+    }
+
+    setIsInUse(isInUse) {
+        this.isInUse = isInUse
+    }
+
+    reload() {
+        this.contentScrollingHandler.reload()
+        this.barHorizontalHandler.reload()
     }
 
     /**

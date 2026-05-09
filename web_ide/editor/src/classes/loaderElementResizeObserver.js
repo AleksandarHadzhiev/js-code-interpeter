@@ -9,7 +9,6 @@ export default class LoaderElementResizeObserver {
     }
 
     notifyListeners(amountOfLines) {
-        console.log(this.loaderElementResizeListeners)
         this.loaderElementResizeListeners.forEach(listener => {
             const height = amountOfLines * this.minLineHeight
             listener.updateHeight(height)

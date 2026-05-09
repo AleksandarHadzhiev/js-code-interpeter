@@ -13,6 +13,11 @@ export default class LoaderHandler {
         this.loaderElement = loaderElement
     }
 
+    reload() {
+        const percentage = this.getPercentageOfScroll()
+        this.scrollWithOffset(percentage)
+    }
+
     /**
      * 
      * @param {Number} height 

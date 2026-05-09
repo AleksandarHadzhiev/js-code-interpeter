@@ -24,22 +24,56 @@ export default class CodePanelScroller {
         this.verticalScroller = null
         this.horizontalScroller = null
         this.lineNumerationWidth = lineNumerationWidth
+        this.isInUse = false
         this.loaderElementResizeObserver = loaderElementResizeObserver
         window.addEventListener('wheel', (event) => {
-            if (event.deltaY != -0)
-                this._scrollVertical(event)
-            else this._scrollHorizontal(event)
+            if (this.isInUse) {
+                if (event.deltaY != -0)
+                    this._scrollVertical(event)
+                else this._scrollHorizontal(event)
+            }
         })
     }
 
+    /**
+     * 
+     * @param {Boolean} isInUse 
+     */
+    setIsInUse(isInUse) {
+        this.isInUse = isInUse
+        if (this.verticalScroller)
+            this.verticalScroller.setIsInUse(isInUse)
+        if (this.horizontalScroller)
+            this.horizontalScroller.setIsInUse(isInUse)
+    }
+
+    reloadHorizontalPositioning() {
+        if (this.horizontalScroller) {
+            this.horizontalScroller.reload()
+        }
+    }
+
+    reloadVerticalPositioning() {
+        if (this.verticalScroller) {
+            this.verticalScroller.reload()
+        }
+    }
+
     updateProportions(leftOffset, codePanelWidth, lineContentWidth, screenHeight) {
-        this.horizontalScroller.updateProportions(screenHeight, leftOffset, codePanelWidth, lineContentWidth)
+        if (this.horizontalScroller)
+            this.horizontalScroller.updateProportions(screenHeight, leftOffset, codePanelWidth, lineContentWidth)
+        else {
+            this.setHorizontalScroller(screenHeight, codePanelWidth, lineContentWidth, leftOffset)
+        }
     }
 
-    updateHeightForVerticalScroller(newHeight) {
-        this.verticalScroller.updateProportions(newHeight)
+    updateHeightForVerticalScroller(newHeight, width) {
+        if (this.verticalScroller)
+            this.verticalScroller.updateProportions(newHeight, width)
+        else {
+            this.setVerticalScroller(newHeight, width)
+        }
     }
-
 
     /**
      * 

@@ -26,15 +26,34 @@ export default class codePanelScrollerLoader {
         this.screenWidth = screenWidth
         this.screenHeight = screenHeight
         this.loaderHeight = 0
-        this.lineContentWidth = 0
-        this.horizontalBar = null
-        this.verticalBar = null
+        this.lineContentWidth = screenWidth
+        this.isInUse = true
+        this.horizontalBar = document.getElementById('scrollable-area-horizontal')
+        this.verticalBar = document.getElementById('scrollable-area-vertical')
         this.customHorizontalScrollbar = new CustomHorizontalScrollbar()
         this.customVerticalScrollbar = new CustomVerticalScrollbar()
         this.codePanelScroller = new CodePanelScroller(
             codeLoader, loaderHandler, lineNumerationtWidth,
             loaderElementResizeObserver, lineContentElement
         )
+    }
+
+    /**
+     * 
+     * @param {Boolean} isInUse 
+     */
+    switchIsInUse(isInUse) {
+        this.codePanelScroller.setIsInUse(isInUse)
+        this.isInUse = isInUse
+    }
+
+    reloadPositioning() {
+        if (this.horizontalBar) {
+            this.codePanelScroller.reloadHorizontalPositioning()
+        }
+        if (this.verticalBar) {
+            this.codePanelScroller.reloadVerticalPositioning()
+        }
     }
 
     updateProportions(newWidth) {
@@ -74,7 +93,7 @@ export default class codePanelScrollerLoader {
             this.horizontalBar.style = `left: ${this.leftOffset}px; width: ${width}px;`
             this.codePanelScroller.updateProportions(this.leftOffset, width, this.lineContentWidth, this.screenHeight)
         }
-        else if (this.lineNumerationtWidth < this.codePanelWidth) {
+        else if (this.lineContentWidth < this.codePanelWidth) {
             if (this.horizontalBar) {
                 this.horizontalBar.remove()
                 this.horizontalBar = null
@@ -90,7 +109,7 @@ export default class codePanelScrollerLoader {
             this.codePanelScroller.setVerticalScroller(this.screenHeight, this.screenWidth)
         }
         else if (this.loaderHeight > this.screenHeight && this.verticalBar != null) {
-            this.codePanelScroller.updateHeightForVerticalScroller(this.screenHeight)
+            this.codePanelScroller.updateHeightForVerticalScroller(this.screenHeight, this.screenWidth)
         }
         else if (this.loaderHeight < this.screenHeight) {
             if (this.verticalBar) {

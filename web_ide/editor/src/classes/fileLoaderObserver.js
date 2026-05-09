@@ -15,7 +15,6 @@ export default class FileLoaderObserver {
      * @param {ProjectFile} projectFile 
      */
     updateCodePanelOnLoadingNewFile(projectFile) {
-        console.log(projectFile)
         this.codePanel.updateForFile(projectFile)
     }
 } 

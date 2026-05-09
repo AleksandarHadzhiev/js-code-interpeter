@@ -19,6 +19,11 @@ export default class ContentScrollingHandler {
         this.caretPlacer = document.getElementById('caret-placer')
     }
 
+    reload() {
+        const percentage = this.getPerentageOfScroll()
+        this.scrollWithPercentage(percentage)
+    }
+
     _defineMinLeftOffset() {
         return (this.lineContentWidth - this.codePanelWidth - this.barWidth) * -1
     }

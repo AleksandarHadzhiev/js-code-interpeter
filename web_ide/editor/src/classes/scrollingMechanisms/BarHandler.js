@@ -15,15 +15,23 @@ export class BarVerticalHandler {
         this.percentageOfScroll = 0
     }
 
+    reload() {
+        const percentage = (this.topOffset / this.maxTopOffset) * 100
+        this.scrollBasedOnPercentage(percentage)
+    }
+
+    getPercentageOfScroll() {
+        return (this.topOffset / this.maxTopOffset) * 100
+    }
+
     /**
- * 
- * @param {Number} height 
- */
+     * 
+     * @param {Number} height 
+     */
     updateHeight(height) {
         this.scrollbarHeight = height
         this.maxTopOffset = this._defineMaxTopOffsetForBar()
     }
-
 
     updateHeights(scrollbarHeight, barHeight) {
         this.scrollbarHeight = scrollbarHeight
@@ -31,11 +39,6 @@ export class BarVerticalHandler {
         this.percentageOfScroll = (this.topOffset / this.maxTopOffset) * 100
         this.maxTopOffset = this._defineMaxTopOffsetForBar()
         this.scrollBasedOnPercentage(this.percentageOfScroll)
-    }
-
-    getPercentageOfScroll() {
-        this.percentageOfScroll = (this.topOffset / this.maxTopOffset) * 100
-        return this.percentageOfScroll
     }
 
     _defineMaxTopOffsetForBar() {
@@ -88,6 +91,12 @@ export class BarHorizontalHandler {
         this.maxLeftOffset = this._defineMaxLeftOffsetForBar()
     }
 
+    reload() {
+        const percentage = (this.leftOffset / this.maxLeftOffset) * 100
+        this.scrollBasedOnPercentage(percentage)
+        // this.bar.remove() -> there are two bar elements or at least two connections to it
+    }
+
     _defineMaxLeftOffsetForBar() {
         return this.scrollbarWidth - this.barWidth
     }
@@ -129,7 +138,7 @@ export class BarHorizontalHandler {
      */
     scrollWithOffset(offset) {
         this.leftOffset = offset > this.maxLeftOffset ? this.maxLeftOffset : offset < this.minLeftOffset ? this.minLeftOffset : offset
-        this.bar.style = `left: ${this.leftOffset}px;`
+        this.bar.style.left = `${this.leftOffset}px`
     }
 
     getPercentageOfScroll() {

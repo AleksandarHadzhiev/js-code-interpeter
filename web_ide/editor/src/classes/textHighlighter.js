@@ -75,6 +75,7 @@ export default class TextHighlighter {
      * @param {Range} range 
      */
     _buildStartingRange(range) {
+        this.mousePositionDefiner.textLengthInLines = this.linesLoader.maxLines
         this.startingRange = range
         const leftOffsetDTO = new CaretLeftOffsetDTO(range.endContainer.parentElement, range.endContainer.parentElement.offsetLeft, range.endOffset)
         const offset = calculateTotalLeftOffsetOfCaretInTheLine(leftOffsetDTO, this.contentElement)
@@ -198,5 +199,14 @@ export default class TextHighlighter {
                 this.intervalHorizontalId = null
             }
         }, 50)
+    }
+
+    displaySelectedText() {
+        if (this.textSelector.highlighter.startingPoint != null) {
+            this._buildMarker()
+            const markerElement = document.getElementById('marker')
+            if (markerElement)
+                this.textSelector.display(this.linesLoader.firstVisibleLine, this.linesLoader.lastVisibleLine)
+        }
     }
 }

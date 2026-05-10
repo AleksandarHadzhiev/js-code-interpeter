@@ -39,13 +39,23 @@ export default class Editor {
             screenResizerObserver)
         this.isSelectingText = false
         lineContentElement.addEventListener('mousedown', (event) => {
-            if (this.isInUse)
+            if (this.isInUse) {
                 this.isSelectingText = true
+            }
         })
 
         window.addEventListener('mousemove', (event) => {
             if (this.isSelectingText) {
                 this.textHighlighter.highlightText(event)
+            }
+            else if (this.isInUse && this.isSelectingText == false) {
+                this.textHighlighter.displaySelectedText()
+            }
+        })
+
+        window.addEventListener('wheel', (event) => {
+            if (this.isInUse && this.isSelectingText == false) {
+                this.textHighlighter.displaySelectedText()
             }
         })
 

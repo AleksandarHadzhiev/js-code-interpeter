@@ -205,4 +205,12 @@ export default class TextSelector {
         caretBuilder.buildCaretForTextSelection(point, this.mousePosition, this.xForMouseInEditor)
     }
 
+    /**
+     * 
+     * @param {Number} firstVisibleLine 
+     * @param {Number} lastVisibleLine 
+     */
+    display(firstVisibleLine, lastVisibleLine) {
+        this.highlighter.display(firstVisibleLine, lastVisibleLine)
+    }
 }

@@ -6,7 +6,7 @@ import LineContentElementResizeObseever from "./lineContentElementResizeObserver
 import calculateWidthForText from "./calculators/widthOfTextCalculator.js";
 import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 import LoaderElementResizer from "./loaderElementResizer.js";
-import codePanelScrollerLoader from "./codePanelScrollerLoader.js";
+import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import LineContentElementResizer from "./lineContentElementResizer.js";
 import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
@@ -77,14 +77,15 @@ export default class OepenedFile {
         this.loaderHandler = new LoaderHandler(
             this.codeLoader.height, this.screenHeight, this.loaderElement
         )
-        this.codePanelScrollerLoader = new codePanelScrollerLoader(
+        this.codePanelScrollerLoader = new CodePanelScrollerLoader(
             this.menuWidth, this.lineNumerationWidth, this.screenWidth, this.screenHeight,
             this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver
         )
         this.editor = new Editor(
-            this.contentElement, this.menuWidth, this.screenWidth, resizeDraggerObserver,
-            this.screen, screenResizerObserver, this.screenHeight,
-            this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth)
+            this.codePanelScrollerLoader, this.contentElement, this.menuWidth, this.screenWidth,
+            resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
+            this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
+        )
         this._setUpListeners()
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)

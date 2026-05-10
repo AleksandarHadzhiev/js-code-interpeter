@@ -5,10 +5,11 @@ import TextSelector from "./selectionMechanisms/textSelector.js";
 import LinesLoader from "./scrollingMechanisms/LinesLoader.js";
 import { CaretLeftOffsetDTO } from "./dtos/caretDTOs.js";
 import calculateTotalLeftOffsetOfCaretInTheLine from "./calculators/caretLeftOffsetCalculator.js";
+import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 
 export default class TextHighlighter {
     /**
-     * 
+     * @param {CodePanelScrollerLoader} codePanelScrollerLoader 
      * @param {LinesLoader} linesLoader 
      * @param {Number} offsetTop
      * @param {HTMLElement} contentElement  
@@ -19,11 +20,12 @@ export default class TextHighlighter {
      * @param {ResizeDraggerObserver} resizeDraggerObserver 
      * @param {ScreenResizerObserver} screenResizerObserver 
      */
-    constructor(linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
+    constructor(codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
         this.placer = document.getElementById('caret-placer')
         this.linesLoader = linesLoader
         this.contentElement = contentElement
-        this.mousePositionDefiner = new MousePositionDefiner(lineNumerationWidth, defaultMenuWidth, screen, screenHeight)
+        this.leftOffset = contentElement.offsetLeft
+        this.mousePositionDefiner = new MousePositionDefiner(lineNumerationWidth, defaultMenuWidth, screen, screenHeight, this.leftOffset)
         this.textSelector = new TextSelector(offsetTop, this.contentElement, linesLoader.maxLines)
         this.mouseYPosition = 0
         this.startingRange = null

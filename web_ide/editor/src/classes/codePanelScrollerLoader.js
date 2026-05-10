@@ -5,7 +5,7 @@ import CodePanelScroller from "./codePanelScroller.js";
 import LoaderElementResizeObserver from "./loaderElementResizeObserver.js";
 import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 
-export default class codePanelScrollerLoader {
+export default class CodePanelScrollerLoader {
     /**
      * @param {Number} menuWidth
      * @param {Number} lineNumerationtWidth

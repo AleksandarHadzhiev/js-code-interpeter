@@ -71,5 +71,7 @@ export default class Editor {
      */
     setIsInUse(isInUse) {
         this.isInUse = isInUse
+        this.textHighlighter.displaySelectedText()
+
     }
 }

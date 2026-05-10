@@ -208,5 +208,10 @@ export default class TextHighlighter {
             if (markerElement)
                 this.textSelector.display(this.linesLoader.firstVisibleLine, this.linesLoader.lastVisibleLine)
         }
+        else {
+            const markerElement = document.getElementById('marker')
+            if (markerElement)
+                markerElement.replaceChildren([])
+        }
     }
 }

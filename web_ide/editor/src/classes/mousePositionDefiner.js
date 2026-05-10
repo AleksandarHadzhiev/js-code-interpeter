@@ -7,16 +7,17 @@ export default class MousePositionDefiner {
      * @param {Number} menuWidth 
      * @param {HTMLElement} screen 
      * @param {Number} screenHeight 
-     * @param {Number} leftOffset 
+     * @param {Number} leftOffset
+     * @param {Number} textLengthInLines 
      */
-    constructor(lineNumerationWidth, menuWidth, screen, screenHeight, leftOffset) {
+    constructor(lineNumerationWidth, menuWidth, screen, screenHeight, leftOffset, textLengthInLines) {
         this.navigationHeight = document.getElementById('navigation').offsetHeight
         this.defaultLeftOffset = lineNumerationWidth + menuWidth
         this.leftOffset = leftOffset + lineNumerationWidth + menuWidth
         this.widthOfScreen = screen.offsetWidth
         this.widthOfUnSelectableAreaOnTheRight = 25
         this.height = screenHeight
-        this.textLengthInLines = 2000
+        this.textLengthInLines = textLengthInLines
         this.topOffset = this.navigationHeight
         this.windowSectionScrolling = null
         this.mousePosition = null

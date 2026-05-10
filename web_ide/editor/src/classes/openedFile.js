@@ -55,12 +55,14 @@ export default class OepenedFile {
     tunrOn() {
         this.isInUse = true
         this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+        this.editor.setIsInUse(this.isInUse)
     }
 
     turnOff() {
         this.isInUse = false
         if (this.codePanelScrollerLoader) {
             this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+            this.editor.setIsInUse(this.isInUse)
         }
     }
 
@@ -82,7 +84,7 @@ export default class OepenedFile {
             this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver
         )
         this.editor = new Editor(
-            this.codePanelScrollerLoader, this.contentElement, this.menuWidth, this.screenWidth,
+            this.loaderHandler, this.codePanelScrollerLoader, this.contentElement, this.menuWidth, this.screenWidth,
             resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )

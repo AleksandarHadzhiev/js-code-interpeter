@@ -5,9 +5,11 @@ import TextHighlighter from "./textHighlighter.js";
 import LineContentElementResizer from "./lineContentElementResizer.js";
 import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
+import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 
 export default class Editor {
     /**
+     * @param {LoaderHandler} loaderHandler 
      * @param {CodePanelScrollerLoader} codePanelScrollerLoader
      * @param {HTMLElement} contentElement
      * @param {Number} defaultMenuWidth 
@@ -20,9 +22,11 @@ export default class Editor {
      * @param {HTMLElement} lineContentElement
      * @param {Number} lineNumerationWidth 
      */
-    constructor(codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, resizeDraggerObserver, screen, screenResizerObserver, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
+    constructor(loaderHandler, codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, resizeDraggerObserver, screen, screenResizerObserver, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
         this.offsetTop = document.getElementById('navigation').offsetHeight
+        this.isInUse = false
         this.textHighlighter = new TextHighlighter(
+            loaderHandler,
             codePanelScrollerLoader,
             linesLoader,
             this.offsetTop,
@@ -35,7 +39,8 @@ export default class Editor {
             screenResizerObserver)
         this.isSelectingText = false
         lineContentElement.addEventListener('mousedown', (event) => {
-            this.isSelectingText = true
+            if (this.isInUse)
+                this.isSelectingText = true
         })
 
         window.addEventListener('mousemove', (event) => {
@@ -46,7 +51,15 @@ export default class Editor {
 
         window.addEventListener('mouseup', (event) => {
             this.isSelectingText = false
-            this.textHighlighter.cleanRanges()
+            this.textHighlighter.cleanUpAfterMouseRelease()
         })
+    }
+
+    /**
+     * 
+     * @param {Boolean} isInUse 
+     */
+    setIsInUse(isInUse) {
+        this.isInUse = isInUse
     }
 }

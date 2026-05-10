@@ -56,6 +56,11 @@ export default class Highlighter {
         this.customMarker.display(firstVisibleLine, lastVisibleLine)
     }
 
+    cleanSelectedText() {
+        this.startingPoint = null
+        this.endingPoint = null
+    }
+
     /**
      * @param {StartingPoint} point 
      */

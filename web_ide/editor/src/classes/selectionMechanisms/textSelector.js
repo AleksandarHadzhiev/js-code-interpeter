@@ -213,4 +213,8 @@ export default class TextSelector {
     display(firstVisibleLine, lastVisibleLine) {
         this.highlighter.display(firstVisibleLine, lastVisibleLine)
     }
+
+    cleanSelectedText() {
+        this.highlighter.cleanSelectedText()
+    }
 }

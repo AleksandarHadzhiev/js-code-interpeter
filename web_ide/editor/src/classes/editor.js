@@ -24,7 +24,7 @@ export default class Editor {
      */
     constructor(loaderHandler, codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, resizeDraggerObserver, screen, screenResizerObserver, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
         this.offsetTop = document.getElementById('navigation').offsetHeight
-        this.isInUse = false
+
         this.textHighlighter = new TextHighlighter(
             loaderHandler,
             codePanelScrollerLoader,
@@ -37,10 +37,22 @@ export default class Editor {
             screenHeight,
             resizeDraggerObserver,
             screenResizerObserver)
+
         this.isSelectingText = false
+        this.isScrolling = false
+        this.isInUse = false
+
         lineContentElement.addEventListener('mousedown', (event) => {
             if (this.isInUse) {
                 this.isSelectingText = true
+            }
+        })
+
+        window.addEventListener('mousedown', (event) => {
+            if (this.isInUse && this.isSelectingText == false) {
+                const target = event.target
+                if (target.id == "bar-vertical" || target.id == "bar-horizontal")
+                    this.isScrolling = true
             }
         })
 
@@ -48,7 +60,7 @@ export default class Editor {
             if (this.isSelectingText) {
                 this.textHighlighter.highlightText(event)
             }
-            else if (this.isInUse && this.isSelectingText == false) {
+            else if (this.isInUse && this.isScrolling == true) {
                 this.textHighlighter.displaySelectedText()
             }
         })
@@ -60,8 +72,26 @@ export default class Editor {
         })
 
         window.addEventListener('mouseup', (event) => {
-            this.isSelectingText = false
-            this.textHighlighter.cleanUpAfterMouseRelease()
+            if (this.isSelectingText == true && this.isInUse == true) {
+                this.isSelectingText = false
+                this.textHighlighter.cleanUpAfterMouseRelease()
+            }
+            else if (this.isInUse && this.isScrolling == true) {
+                this.isScrolling = false
+            }
+        })
+
+        window.addEventListener('keydown', (e) => {
+            if (this.isInUse) {
+                const isForWholeTextSelection = e.ctrlKey && e.key.toLowerCase() == "a"
+                if (isForWholeTextSelection) {
+                    this.textHighlighter.highlightFullText(
+                        linesLoader.firstVisibleLine,
+                        linesLoader.lastVisibleLine,
+                        linesLoader.textToWorkWith
+                    )
+                }
+            }
         })
     }
 
@@ -72,6 +102,5 @@ export default class Editor {
     setIsInUse(isInUse) {
         this.isInUse = isInUse
         this.textHighlighter.displaySelectedText()
-
     }
 }

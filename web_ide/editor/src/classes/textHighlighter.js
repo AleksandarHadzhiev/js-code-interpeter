@@ -201,6 +201,17 @@ export default class TextHighlighter {
         }, 50)
     }
 
+    /**
+     * 
+     * @param {Number} firstLine 
+     * @param {Number} lastLine 
+     * @param {String} fullText 
+     */
+    highlightFullText(firstLine, lastLine, fullText) {
+        this._buildMarker()
+        this.textSelector.selectWholeText(firstLine, lastLine, fullText)
+    }
+
     displaySelectedText() {
         if (this.textSelector.highlighter.startingPoint != null) {
             this._buildMarker()

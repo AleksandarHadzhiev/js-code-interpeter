@@ -37,27 +37,40 @@ export default class Editor {
             screenHeight,
             resizeDraggerObserver,
             screenResizerObserver)
-
         this.isSelectingText = false
         this.isScrolling = false
         this.isInUse = false
-
+        this.isAllowedClick = false
+        this.clickedSomewhere = false
+        this.isStartingTextSelection = false
         lineContentElement.addEventListener('mousedown', (event) => {
             if (this.isInUse) {
-                this.isSelectingText = true
+                this.isStartingTextSelection = true
             }
         })
 
         window.addEventListener('mousedown', (event) => {
-            if (this.isInUse && this.isSelectingText == false) {
+            if (this.isInUse && this.isStartingTextSelection == false) {
                 const target = event.target
-                if (target.id == "bar-vertical" || target.id == "bar-horizontal")
+                if (target.id == "bar-vertical" || target.id == "bar-horizontal") {
                     this.isScrolling = true
+                    this.isAllowedClick = true
+                }
+                else if (target.className == 'icon' || target.className == 'file-name' || target.id == 'resize-dragger') {
+                    this.isAllowedClick = true
+                }
+                else {
+                    this.isAllowedClick = false
+                }
+            }
+            else if (this.isInUse) {
+                this.clickedSomewhere = true
             }
         })
 
         window.addEventListener('mousemove', (event) => {
-            if (this.isSelectingText) {
+            if (this.isStartingTextSelection) {
+                this.isSelectingText = true
                 this.textHighlighter.highlightText(event)
             }
             else if (this.isInUse && this.isScrolling == true) {
@@ -72,13 +85,18 @@ export default class Editor {
         })
 
         window.addEventListener('mouseup', (event) => {
-            if (this.isSelectingText == true && this.isInUse == true) {
-                this.isSelectingText = false
-                this.textHighlighter.cleanUpAfterMouseRelease()
+            if (this.isInUse && (this.isSelectingText == true || this.clickedSomewhere == true)) {
+                if (this.isSelectingText)
+                    this.textHighlighter.cleanUpAfterMouseRelease()
+                else if (this.isAllowedClick == false) {
+                    this.textHighlighter.cleanSelectedText()
+                }
             }
-            else if (this.isInUse && this.isScrolling == true) {
-                this.isScrolling = false
-            }
+            this.isAllowedClick = false
+            this.isSelectingText = false
+            this.isScrolling = false
+            this.clickedSomewhere = false
+            this.isStartingTextSelection = false
         })
 
         window.addEventListener('keydown', (e) => {

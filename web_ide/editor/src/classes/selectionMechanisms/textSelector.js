@@ -6,7 +6,6 @@ import MarkedPoint from "./MarkedPoint.js"
 import ContentScrollingHandler from "../scrollingMechanisms/ContentScrollingHandler.js"
 import TextFetcher from "./textFetcher.js"
 
-
 export default class TextSelector {
     /**
      * 
@@ -79,7 +78,6 @@ export default class TextSelector {
         this.xForMouseInEditor = event.pageX - leftOffset
         this.mousePosition = mousePosition
         const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen
-        console.log(mouseYPositionBasedOnPage, this.loaderOffset, this.offsetTopOfContentScreen)
         this._highlightTextBasedOnMousePosition(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine)
         this._buildCaretForTextSelection(mouseYPositionBasedOnPage)
     }

@@ -220,9 +220,13 @@ export default class TextHighlighter {
                 this.textSelector.display(this.linesLoader.firstVisibleLine, this.linesLoader.lastVisibleLine)
         }
         else {
-            const markerElement = document.getElementById('marker')
-            if (markerElement)
-                markerElement.replaceChildren([])
+            this._removeExistingHighlighter()
         }
+    }
+
+    cleanSelectedText() {
+        const marker = document.getElementById('marker')
+        this._removeExistingHighlighter()
+        this.textSelector.cleanSelectedText()
     }
 }

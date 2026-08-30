@@ -1,11 +1,14 @@
 import { File } from "../TextDataModels/file.js";
-
+import { getFileContent } from "../repositories/files.js";
 /**
  * 
- * @param {File} file 
+ * @param {String} fileName 
+ * @returns {File}
  */
-export function openFile(file) {
-    console.log(file)
+export function openFile(fileName) {
+    const type = getFileType(fileName)
+    const content = getFileContent(fileName)
+    return new File(fileName, type, content)
 }
 
 /**

@@ -3,8 +3,7 @@
 // const ide = new IDE()
 // console.log(ide.text)
 
-import { File } from "./src/TextDataModels/file.js";
-import { openFile, getFileType } from "./src/functions/index.js";
+import { openFile } from "./src/functions/index.js";
 
 const openFileBtn = document.getElementById('openFileJs')
 const openFileBtnCSS = document.getElementById('openFileCSS')
@@ -24,7 +23,6 @@ openFileBtnCSS.addEventListener('click', (e) => {
  */
 function clickBtn(btn) {
     const fileName = btn.textContent
-    const type = getFileType(fileName)
-    const file = new File(fileName, type, `console.log("Hello, World!");`)
-    openFile(file)
+    const file = openFile(fileName)
+    console.log(file)
 }

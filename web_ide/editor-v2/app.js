@@ -3,33 +3,43 @@
 // const ide = new IDE()
 // console.log(ide.text)
 
-import { openFile } from "./src/functions/index.js";
-import { setFile, getFile } from "./src/storage/file.js";
+import { editText, openFile, getMutator, mutate } from "./src/functions/index.js";
+import { setFile, getFile, updateContent } from "./src/storage/file.js";
+import { Editor } from "./src/UI/editor.js";
 
-const openFileBtn = document.getElementById('openFileJs')
-const openFileBtnCSS = document.getElementById('openFileCSS')
-const getFileBtn = document.getElementById('getFile')
+const openFileButton = document.getElementById('openFileJs')
+const openFileButtonnCSS = document.getElementById('openFileCSS')
+const getFileButton = document.getElementById('getFile')
+const insertTextButton = document.getElementById('insertText')
 
+const editor = new Editor()
 
-openFileBtn.addEventListener('click', (e) => {
-    clickBtn(openFileBtn)
+openFileButton.addEventListener('click', (e) => {
+    clickButton(openFileButton)
 });
 
 /**
  * 
- * @param {HTMLElement} btn 
+ * @param {HTMLElement} button 
  */
-function clickBtn(btn) {
-    const fileName = btn.textContent
+function clickButton(button) {
+    const fileName = button.textContent
     const file = openFile(fileName)
     setFile(file)
 }
 
-openFileBtnCSS.addEventListener('click', (e) => {
-    clickBtn(openFileBtnCSS)
+openFileButtonnCSS.addEventListener('click', (e) => {
+    clickButton(openFileButtonnCSS)
 })
 
-getFileBtn.addEventListener('click', (e) => {
+getFileButton.addEventListener('click', (e) => {
+    // how should this even be executed??
     const file = getFile()
+    const mutator = getMutator(file)
     console.log(file)
+    console.log(mutator)
+})
+
+insertTextButton.addEventListener("click", () => {
+    editor.edit(updateContent(mutate(getMutator(getFile()), "s")))
 })

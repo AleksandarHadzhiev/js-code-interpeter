@@ -74,7 +74,7 @@ export default class TextDataStructure {
     _insertTextByTyping(position, text) {
         const line = this._getLineAtIndex(position.line)
         const slicedLine = this._splitLine(line, position.column)
-        const newLine = slicedLine.join()
+        const newLine = slicedLine.join(text)
         this._lines[position.line] = newLine
     }
 

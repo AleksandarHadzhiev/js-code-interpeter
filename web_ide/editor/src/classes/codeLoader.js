@@ -3,6 +3,7 @@ import ContentPicker from './contentPicker.js'
 import LoaderElementResizeObserver from "./loaderElementResizeObserver.js";
 import calculateWidthForText from "./calculators/widthOfTextCalculator.js";
 import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
+import TextDataStructure from "../DataStructures/TextDataStructure.js";
 
 export default class CodeLoader {
     /**
@@ -28,7 +29,7 @@ export default class CodeLoader {
     }
 
     /**
-     * @param {String} fileContent 
+     * @param {TextDataStructure} fileContent 
      * @param {String} longestLine 
      */
     loadContentFromFileWithName(fileContent, longestLine) {

@@ -1,6 +1,7 @@
 import LineBUilder from "../lineBuilder.js"
 import Line from "./Line.js"
 import LineSelector from "../selectionMechanisms/lineSelector.js"
+import TextDataStructure from "../../DataStructures/TextDataStructure.js"
 
 export default class LinesLoader {
     /**
@@ -25,15 +26,15 @@ export default class LinesLoader {
 
     /**
      * 
-     * @param {String} text 
+     * @param {TextDataStructure} text 
      */
     loadContentForText(text) {
-        this.textToWorkWith = text
-        this.linesToWorkWith = text.split('\n')
-        this.maxLines = this.linesToWorkWith.length
+        console.log(text)
+        const lines = text.lines()
+        this.maxLines = lines.length
         const linesElements = this.lineNumerationElement.childNodes
         if (linesElements.length <= 0)
-            this._buildLines()
+            this._buildLines(lines)
         else {
             this._reloadLinesOnLoadingNewText(linesElements)
         }
@@ -69,18 +70,24 @@ export default class LinesLoader {
         this._buildLines()
     }
 
-    _buildLines() {
+
+    /**
+     * 
+     * @param {[]} lines 
+     */
+    _buildLines(lines) {
         for (let index = this.firstVisibleLine; index < this.lastVisibleLine; index++) {
-            this._buildLineForIndex(index)
+            this._buildLineForIndex(index, lines)
         }
     }
 
     /**
      * 
      * @param {Number} index 
+     * @param {[]} lines 
      */
-    _buildLineForIndex(index) {
-        const line = new Line(index, this.linesToWorkWith)
+    _buildLineForIndex(index, lines) {
+        const line = new Line(index, lines)
         this._addNumerationElementToSection(line)
         this._addLineContentToContent(line)
     }

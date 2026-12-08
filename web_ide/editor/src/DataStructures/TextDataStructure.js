@@ -7,6 +7,10 @@ export default class TextDataStructure {
         return text.split('\n')
     }
 
+    /**
+     * 
+     * @returns {[]}
+     */
     lines() {
         return this._lines
     }

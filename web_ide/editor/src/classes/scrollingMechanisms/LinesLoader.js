@@ -24,6 +24,15 @@ export default class LinesLoader {
 
     /**
      * 
+     * @returns {Number}
+     */
+    getMaxLines() {
+        if (this.textDataStructure) return this.textDataStructure.getMaxLines()
+        return 0
+    }
+
+    /**
+     * 
      * @param {TextDataStructure} text 
      */
     loadContentForText(text) {
@@ -183,7 +192,6 @@ export default class LinesLoader {
 
     reloadLinesForNewTopOffset(offset) {
         this.firstVisibleLine = Math.floor(offset / this.lineHeightInPixels)
-        console.log(this.textDataStructure.getMaxLines())
         if (this.firstVisibleLine <= this.textDataStructure.getMaxLines()) {
             this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
             this.reloadDisplayedLines()

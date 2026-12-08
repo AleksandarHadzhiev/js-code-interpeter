@@ -5,10 +5,15 @@ import TextSelector from "./selectionMechanisms/textSelector.js";
 import LinesLoader from "./scrollingMechanisms/LinesLoader.js";
 import { CaretLeftOffsetDTO } from "./dtos/caretDTOs.js";
 import calculateTotalLeftOffsetOfCaretInTheLine from "./calculators/caretLeftOffsetCalculator.js";
+import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
+import { MousePosition } from "./selectionMechanisms/enums.js";
+import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
+import ContentScrollingHandler from "./scrollingMechanisms/ContentScrollingHandler.js";
 
 export default class TextHighlighter {
     /**
-     * 
+     * @param {LoaderHandler} loaderHandler 
+     * @param {CodePanelScrollerLoader} codePanelScrollerLoader 
      * @param {LinesLoader} linesLoader 
      * @param {Number} offsetTop
      * @param {HTMLElement} contentElement  
@@ -19,29 +24,42 @@ export default class TextHighlighter {
      * @param {ResizeDraggerObserver} resizeDraggerObserver 
      * @param {ScreenResizerObserver} screenResizerObserver 
      */
-    constructor(linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
+    constructor(loaderHandler, codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
+        this.loaderHandler = loaderHandler
+        this.codePanelScrollerLoader = codePanelScrollerLoader
         this.placer = document.getElementById('caret-placer')
         this.linesLoader = linesLoader
         this.contentElement = contentElement
-        this.mousePositionDefiner = new MousePositionDefiner(lineNumerationWidth, defaultMenuWidth, screen, screenHeight)
+        this.leftOffset = contentElement.offsetLeft
+        this.mousePositionDefiner = new MousePositionDefiner(lineNumerationWidth, defaultMenuWidth, screen, screenHeight, this.leftOffset, linesLoader.maxLines)
         this.textSelector = new TextSelector(offsetTop, this.contentElement, linesLoader.maxLines)
         this.mouseYPosition = 0
         this.startingRange = null
         this.endingRange = null
+        this.intervalVerticalId = null
+        this.intervalHorizontalId = null
         resizeDraggerObserver.addResizeListener(this.mousePositionDefiner)
         screenResizerObserver.addScreenResizeListener(this.mousePositionDefiner)
     }
 
-    cleanRanges() {
+    cleanUpAfterMouseRelease() {
         this.startingRange = null
         this.endingRange = null
+        this._clearIntervals()
+    }
+
+    _clearIntervals() {
+        clearInterval(this.intervalVerticalId)
+        clearInterval(this.intervalHorizontalId)
+        this.intervalVerticalId = null
+        this.intervalHorizontalId = null
     }
 
     /**
      * @param {MouseEvent} event 
      */
     highlightText(event) {
-        this._buildMarker()
+        this.contentScrollingHandler = this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.contentScrollingHandler
         this.mouseYPosition = event.pageY
         const range = document.getSelection().getRangeAt(0)
         if (this.startingRange == null) {
@@ -57,6 +75,7 @@ export default class TextHighlighter {
      * @param {Range} range 
      */
     _buildStartingRange(range) {
+        this.mousePositionDefiner.textLengthInLines = this.linesLoader.maxLines
         this.startingRange = range
         const leftOffsetDTO = new CaretLeftOffsetDTO(range.endContainer.parentElement, range.endContainer.parentElement.offsetLeft, range.endOffset)
         const offset = calculateTotalLeftOffsetOfCaretInTheLine(leftOffsetDTO, this.contentElement)
@@ -94,13 +113,120 @@ export default class TextHighlighter {
         this.endingRange = range
         this.textSelector.setEndingRange(range)
         const mousePosition = this.mousePositionDefiner.defineMousePosition(event)
-        console.log(mousePosition)
-        this.textSelector.selectText(
-            this.mouseYPosition,
-            this.linesLoader.firstVisibleLine,
-            this.linesLoader.lastVisibleLine,
-            mousePosition,
-            event,
-            this.mousePositionDefiner.leftOffset)
+        this.textSelector.loaderOffset = this.codePanelScrollerLoader.codePanelScroller.loaderHandler.topOffset
+        if (mousePosition == MousePosition.BOTTOM || mousePosition == MousePosition.TOP) {
+            this._verticalScrollingOnTextSelection(mousePosition, event)
+        }
+        else if (mousePosition == MousePosition.LEFT || mousePosition == MousePosition.RIGHT) {
+            this._horizontalScrollingOnTextSelection(mousePosition, event)
+        }
+        else {
+            this._clearIntervals()
+            this._buildMarker()
+            this.textSelector.selectText(
+                this.mouseYPosition,
+                this.linesLoader.firstVisibleLine,
+                this.linesLoader.lastVisibleLine,
+                mousePosition,
+                event,
+                this.mousePositionDefiner.leftOffset,
+                this.linesLoader.maxLines
+            )
+        }
+    }
+
+    /**
+     * 
+     * @param {String} mousePosition 
+     * @param {MouseEvent} event 
+     */
+    _verticalScrollingOnTextSelection(mousePosition, event) {
+        clearInterval(this.intervalHorizontalId)
+        this.intervalHorizontalId = null
+        if (this.intervalVerticalId) return
+        this.intervalVerticalId = setInterval(() => {
+            if (mousePosition == MousePosition.BOTTOM)
+                this.codePanelScrollerLoader.codePanelScroller.verticalScroller.scrollWithOffset(25)
+            if (mousePosition == MousePosition.TOP)
+                this.codePanelScrollerLoader.codePanelScroller.verticalScroller.scrollWithOffset(-25)
+            this._buildMarker()
+            this.textSelector.selectText(
+                this.mouseYPosition,
+                this.linesLoader.firstVisibleLine,
+                this.linesLoader.lastVisibleLine,
+                mousePosition,
+                event,
+                this.mousePositionDefiner.leftOffset,
+                this.linesLoader.maxLines
+            )
+            if (this.loaderHandler.topOffset >= this.loaderHandler.maxTopOffset ||
+                this.loaderHandler.topOffset <= this.loaderHandler.minTopOffset
+            ) {
+                clearInterval(this.intervalVerticalId)
+                this.intervalVerticalId = null
+            }
+        }, 50)
+    }
+
+    /**
+     * 
+     * @param {String} mousePosition 
+     * @param {MouseEvent} event 
+     */
+    _horizontalScrollingOnTextSelection(mousePosition, event) {
+        clearInterval(this.intervalVerticalId)
+        this.intervalVerticalId = null
+        if (this.intervalHorizontalId) return
+        this.intervalHorizontalId = setInterval(() => {
+            if (mousePosition == MousePosition.LEFT)
+                this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.scroll(-25)
+            else
+                this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.scroll(25)
+            this._buildMarker()
+            this.textSelector.selectText(
+                this.mouseYPosition,
+                this.linesLoader.firstVisibleLine,
+                this.linesLoader.lastVisibleLine,
+                mousePosition,
+                event,
+                this.mousePositionDefiner.leftOffset,
+                this.linesLoader.maxLines
+            )
+            if (this.contentScrollingHandler.leftOffset >= this.contentScrollingHandler.maxLeftOffset ||
+                this.contentScrollingHandler.leftOffset <= this.contentScrollingHandler.minLeftOffset
+            ) {
+                clearInterval(this.intervalHorizontalId)
+                this.intervalHorizontalId = null
+            }
+        }, 50)
+    }
+
+    /**
+     * 
+     * @param {Number} firstLine 
+     * @param {Number} lastLine 
+     * @param {String} fullText 
+     */
+    highlightFullText(firstLine, lastLine, fullText) {
+        this._buildMarker()
+        this.textSelector.selectWholeText(firstLine, lastLine, fullText)
+    }
+
+    displaySelectedText() {
+        if (this.textSelector.highlighter.startingPoint != null) {
+            this._buildMarker()
+            const markerElement = document.getElementById('marker')
+            if (markerElement)
+                this.textSelector.display(this.linesLoader.firstVisibleLine, this.linesLoader.lastVisibleLine)
+        }
+        else {
+            this._removeExistingHighlighter()
+        }
+    }
+
+    cleanSelectedText() {
+        const marker = document.getElementById('marker')
+        this._removeExistingHighlighter()
+        this.textSelector.cleanSelectedText()
     }
 }

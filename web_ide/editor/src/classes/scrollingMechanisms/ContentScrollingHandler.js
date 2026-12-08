@@ -1,29 +1,37 @@
 export default class ContentScrollingHandler {
     /**
      * @param {Number} lineContentWidth
-     * @param {Number} scrollbarHorizontalLeftOffset
-     * @param {Number} offsetFromLineNumeration
-     * @param {Number} barVerticalWidth 
+     * @param {Number} lineNumerationWidth
+     * @param {Number} codePanelWidth
+     * @param {Number} barWidth
      * @param {HTMLElement} lineContentElement 
      */
-    constructor(lineContentWidth, scrollbarHorizontalLeftOffset, offsetFromLineNumeration, barVerticalWidth, lineContentElement) {
-        this.scrollbarLeftOffset = scrollbarHorizontalLeftOffset
-        this.barVerticalWidth = barVerticalWidth
-        this.bufferZone = 75
-        this.width = lineContentWidth + this.bufferZone
-        this.minLeftOffset = offsetFromLineNumeration
-        this.leftOffset = this.minLeftOffset
-        this.maxLeftOffset = this._defineMaxLeftOffset()
-        this.caretPlacer = document.getElementById('caret-placer')
+    constructor(lineContentWidth, lineNumerationWidth, codePanelWidth, barWidth, lineContentElement) {
+        this.lineNumerationWidth = lineNumerationWidth
+        this.bufferZone = 50
+        this.lineContentWidth = lineContentWidth + this.bufferZone
+        this.codePanelWidth = codePanelWidth
+        this.barWidth = barWidth
         this.lineContentElement = lineContentElement
+        this.maxLeftOffset = 0
+        this.minLeftOffset = this._defineMinLeftOffset()
+        this.leftOffset = 0
+        this.caretPlacer = document.getElementById('caret-placer')
     }
 
-    _defineMaxLeftOffset() {
-        return (this.width - this.scrollbarLeftOffset - this.barVerticalWidth) * -1
+    reload() {
+        const percentage = this.getPerentageOfScroll()
+        this.scrollWithPercentage(percentage)
     }
 
-    updateMaxLeftOffset(scrollWidth, scrollBarLeftOffset, barWidth) {
-        this.maxLeftOffset = (scrollWidth + this.bufferZone - scrollBarLeftOffset - barWidth) * -1
+    _defineMinLeftOffset() {
+        return (this.lineContentWidth - this.codePanelWidth - this.barWidth) * -1
+    }
+
+    updateMinLeftOffset(codePanelWidth, lineContentWidth) {
+        this.lineContentWidth = lineContentWidth + this.bufferZone
+        this.codePanelWidth = codePanelWidth
+        this.minLeftOffset = (this.lineContentWidth - this.codePanelWidth - this.barWidth) * -1
     }
 
     /**
@@ -31,26 +39,28 @@ export default class ContentScrollingHandler {
      * @param {Number} percentage 
      */
     scrollWithPercentage(percentage) {
-        const newOffset = (this.maxLeftOffset * (percentage / 100)) + this.minLeftOffset
-        this.leftOffset = newOffset < this.maxLeftOffset ? this.maxLeftOffset : newOffset > this.minLeftOffset ? this.minLeftOffset : newOffset
-        this.lineContentElement.style = `left: ${this.leftOffset}px;`
-        this.caretPlacer.style = `left: ${this.leftOffset}px;`
+        const newOffset = (this.minLeftOffset * (percentage / 100)) + this.maxLeftOffset
+        this.leftOffset = newOffset > this.maxLeftOffset ? this.maxLeftOffset : newOffset < this.minLeftOffset ? this.minLeftOffset : newOffset
+        const leftOffset = this.leftOffset + this.lineNumerationWidth
+        this.lineContentElement.style = `left: ${leftOffset}px;`
+        this.caretPlacer.style = `left: ${leftOffset}px;`
     }
 
     scrollWithOffset(offset) {
         this.updateLeftOffsetWithOffset(offset)
-        this.lineContentElement.style = `left: ${this.leftOffset}px;`
-        this.caretPlacer.style = `left: ${this.leftOffset}px;`
+        const leftOffset = this.leftOffset + this.lineNumerationWidth
+        this.lineContentElement.style = `left: ${leftOffset}px;`
+        this.caretPlacer.style = `left: ${leftOffset}px;`
     }
 
     updateLeftOffsetWithOffset(offset) {
         const newOffset = this.leftOffset - offset
-        this.leftOffset = newOffset < this.maxLeftOffset ? this.maxLeftOffset : newOffset > this.minLeftOffset ? this.minLeftOffset : newOffset
+        this.leftOffset = newOffset > this.maxLeftOffset ? this.maxLeftOffset : newOffset < this.minLeftOffset ? this.minLeftOffset : newOffset
     }
 
     getPerentageOfScroll() {
-        const maxOffset = (this.maxLeftOffset - this.bufferZone) * -1
-        const leftOffset = (this.leftOffset - this.bufferZone) * -1
+        const maxOffset = (this.minLeftOffset) * -1
+        const leftOffset = (this.leftOffset) * -1
         return (leftOffset / maxOffset) * 100
     }
 }

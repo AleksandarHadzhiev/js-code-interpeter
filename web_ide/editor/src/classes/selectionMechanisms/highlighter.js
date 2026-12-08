@@ -56,6 +56,11 @@ export default class Highlighter {
         this.customMarker.display(firstVisibleLine, lastVisibleLine)
     }
 
+    cleanSelectedText() {
+        this.startingPoint = null
+        this.endingPoint = null
+    }
+
     /**
      * @param {StartingPoint} point 
      */
@@ -255,11 +260,13 @@ export default class Highlighter {
     _handleEmptySpacePointCreation(mouseYPositionBasedOnPage) {
         const lineId = Math.floor(mouseYPositionBasedOnPage / this.lineHeight)
         const line = document.getElementById(String(lineId))
-        const topOffset = line.offsetTop
-        const width = calculateWidthForText(this.contentElement, line.textContent)
-        return new StartingPoint(
-            lineId, topOffset, width, line.textContent
-        )
+        if (line) {
+            const topOffset = line.offsetTop
+            const width = calculateWidthForText(this.contentElement, line.textContent)
+            return new StartingPoint(
+                lineId, topOffset, width, line.textContent
+            )
+        }
     }
 
     /**

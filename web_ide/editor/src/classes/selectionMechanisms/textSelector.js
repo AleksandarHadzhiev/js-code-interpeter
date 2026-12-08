@@ -6,8 +6,7 @@ import MarkedPoint from "./MarkedPoint.js"
 import ContentScrollingHandler from "../scrollingMechanisms/ContentScrollingHandler.js"
 import TextFetcher from "./textFetcher.js"
 
-
-export default class TextSelector { // rename to CodeSelector
+export default class TextSelector {
     /**
      * 
      * @param {Number} offsetTopOfContentScreen 
@@ -72,8 +71,10 @@ export default class TextSelector { // rename to CodeSelector
      * @param {String} mousePosition 
      * @param {MouseEvent} event 
      * @param {Number} leftOffset
+     * @param {Number} lastTextLine
      */
-    selectText(pageYMousePosition, firstVisibleLine, lastVisibleLine, mousePosition, event, leftOffset) {
+    selectText(pageYMousePosition, firstVisibleLine, lastVisibleLine, mousePosition, event, leftOffset, lastTextLine) {
+        this.lastTextLine = lastTextLine
         this.xForMouseInEditor = event.pageX - leftOffset
         this.mousePosition = mousePosition
         const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen
@@ -202,4 +203,16 @@ export default class TextSelector { // rename to CodeSelector
         caretBuilder.buildCaretForTextSelection(point, this.mousePosition, this.xForMouseInEditor)
     }
 
+    /**
+     * 
+     * @param {Number} firstVisibleLine 
+     * @param {Number} lastVisibleLine 
+     */
+    display(firstVisibleLine, lastVisibleLine) {
+        this.highlighter.display(firstVisibleLine, lastVisibleLine)
+    }
+
+    cleanSelectedText() {
+        this.highlighter.cleanSelectedText()
+    }
 }

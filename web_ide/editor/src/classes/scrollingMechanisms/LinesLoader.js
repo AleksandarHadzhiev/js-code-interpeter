@@ -6,10 +6,12 @@ export default class LinesLoader {
     /**
      * @param {Number} maxVisibleLinesOnScreen 
      * @param {Number} minLineHeight  
+     * @param {HTMLElement} lineContentElement
+     * @param {HTMLElement} lineNumerationElement  
     */
-    constructor(maxVisibleLinesOnScreen, minLineHeight) {
-        this.lineNumerationElement = document.getElementById('line-numeration')
-        this.lineContentElement = document.getElementById('line-content')
+    constructor(maxVisibleLinesOnScreen, minLineHeight, lineContentElement, lineNumerationElement) {
+        this.lineContentElement = lineContentElement
+        this.lineNumerationElement = lineNumerationElement
         this.contentElement = document.getElementById('content')
         this.firstVisibleLine = 0
         this.lastVisibleLine = this.firstVisibleLine + maxVisibleLinesOnScreen
@@ -29,7 +31,29 @@ export default class LinesLoader {
         this.textToWorkWith = text
         this.linesToWorkWith = text.split('\n')
         this.maxLines = this.linesToWorkWith.length
-        this._buildLines()
+        const linesElements = this.lineNumerationElement.childNodes
+        if (linesElements.length <= 0)
+            this._buildLines()
+        else {
+            this._reloadLinesOnLoadingNewText(linesElements)
+        }
+    }
+
+    /**
+     * 
+     * @param {Number} topOffset 
+     */
+    reloadLines(topOffset) {
+        this.firstVisibleLine = Math.floor(topOffset / this.lineHeightInPixels)
+        this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
+        this.loadLines()
+        this.previousLastVisibleLine = this.lastVisibleLine
+    }
+
+    setMaxVisibleLinesOnScreen(newMaxVisibleLinesOnScreen) {
+        this.maxVisibleLinesOnScreen = newMaxVisibleLinesOnScreen
+        this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
+        this.previousLastVisibleLine = this.lastVisibleLine
     }
 
     updateMaxVisibleLinesOnScreen(newMaxVisibleLinesOnScreen) {
@@ -39,12 +63,10 @@ export default class LinesLoader {
         this.previousLastVisibleLine = this.lastVisibleLine
     }
 
-    /**
-     * @param {Function} updateWidths 
-     */
-    loadLines(updateWidths) {
+    loadLines() {
+        this.lineNumerationElement.replaceChildren()
+        this.lineContentElement.replaceChildren()
         this._buildLines()
-        updateWidths()
     }
 
     _buildLines() {
@@ -173,7 +195,7 @@ export default class LinesLoader {
     reloadDisplayedLines() {
         if (this.lastVisibleLine > this.previousLastVisibleLine)
             this._refreshlinesOnScrollingDown()
-        else
+        else if (this.lastVisibleLine < this.previousLastVisibleLine)
             this._refreshLinesOnScrollingUp()
     }
 
@@ -237,4 +259,12 @@ export default class LinesLoader {
         });
     }
 
+    _reloadLinesOnLoadingNewText(linesElements) {
+        linesElements.forEach((lineElement, index) => {
+            const lineId = Number(String(lineElement.id).replace('numeration-', ''))
+            const newId = this.firstVisibleLine + index
+            this._updateContentForIdWithNewId(lineId, newId)
+            this._updateLineNumerationWithNewId(lineElement, newId)
+        });
+    }
 }

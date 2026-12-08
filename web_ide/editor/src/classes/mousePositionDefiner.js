@@ -7,19 +7,23 @@ export default class MousePositionDefiner {
      * @param {Number} menuWidth 
      * @param {HTMLElement} screen 
      * @param {Number} screenHeight 
+     * @param {Number} leftOffset
+     * @param {Number} textLengthInLines 
      */
-    constructor(lineNumerationWidth, menuWidth, screen, screenHeight) {
+    constructor(lineNumerationWidth, menuWidth, screen, screenHeight, leftOffset, textLengthInLines) {
         this.navigationHeight = document.getElementById('navigation').offsetHeight
         this.defaultLeftOffset = lineNumerationWidth + menuWidth
-        this.leftOffset = this.defaultLeftOffset
+        this.leftOffset = leftOffset + lineNumerationWidth + menuWidth
         this.widthOfScreen = screen.offsetWidth
+        this.widthOfUnSelectableAreaOnTheRight = 25
         this.height = screenHeight
-        this.lastTextLine = 2000
+        this.textLengthInLines = textLengthInLines
         this.topOffset = this.navigationHeight
         this.windowSectionScrolling = null
         this.mousePosition = null
         this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen
     }
+
     /**
      * 
      * @param {Number} width 
@@ -68,8 +72,9 @@ export default class MousePositionDefiner {
     */
     _defineSectionOfTextSelection(event, mouseYPositionBasedOnPage) {
         const mouseXPosition = event.pageX
-        const maxTopOffsetForSelection = this.lastTextLine * 28.8
+        const maxTopOffsetForSelection = this.textLengthInLines * 28.8
         const pointWhenBottomBegins = this.height + this.topOffset
+        const maxRightMousePositionForCentreTextSelection = this.widthOfScreen - this.widthOfUnSelectableAreaOnTheRight
         if (mouseYPositionBasedOnPage > maxTopOffsetForSelection) {
             return MousePosition.BOTTOM
         }
@@ -95,7 +100,7 @@ export default class MousePositionDefiner {
             this.windowSectionScrollig = WindowSection.LEFT
             return MousePosition.LEFT
         }
-        else if (mouseXPosition > this.widthOfScreen) {
+        else if (mouseXPosition > maxRightMousePositionForCentreTextSelection) {
             this.windowSectionScrollig = WindowSection.RIGHT
             return MousePosition.RIGHT
         }

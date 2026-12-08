@@ -1,37 +1,43 @@
 import CodePanelResizer from "./codePanelResizer.js";
-import CodeLoader from "./codeLoader.js";
-import Editor from "./editor.js";
 import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizer from "./screenResizer.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
-import CodePanelScroller from "./codePanelScroller.js";
-import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
-import ProjectLoader from "./projectLoader.js";
-import LoaderElementResizeObserver from "./loaderElementResizeObserver.js";
-import LoaderElementResizer from "./loaderElementResizer.js";
+import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
+import ProjectFile from "./projectFile.js";
+import CodePanelObserver from "./codePanelObserver.js";
 
 export default class CodePanel {
     /**
-     * 
      * @param {Number} menuWidth 
-     * @param {Number} widthOfScreen 
-     * @param {HTMLElement} screen 
      * @param {ResizeDraggerObserver} resizeDraggerObserver 
+     * @param {ScreenResizerObserver} screenResizerObserver
      */
-    constructor(menuWidth, widthOfScreen, screen, resizeDraggerObserver) {
+    constructor(menuWidth, resizeDraggerObserver, screenResizerObserver) {
+        this.screen = document.getElementById('screen')
+        this.contentElement = document.getElementById('content')
+        this.screenWidth = this.screen.offsetWidth
         this.loaderElement = document.getElementById('loader')
-        this.screenHeight = screen.offsetHeight
-        this.loaderElementResizeObserver = new LoaderElementResizeObserver()
-        this.screenResizerObserver = new ScreenResizerObserver()
-        this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
-        this.screenResizer = new ScreenResizer(this.screenResizerObserver, screen)
-        this.codePanelResizer = new CodePanelResizer(menuWidth, widthOfScreen, screen)
-        this.codeLoader = new CodeLoader(screen, this.screenHeight, this.loaderElementResizeObserver)
-        this.codePanelScroller = new CodePanelScroller(this.codeLoader, this.loaderElement, this.screenHeight, this.loaderElementResizeObserver)
-        this.editor = new Editor(menuWidth, widthOfScreen, resizeDraggerObserver, screen, this.screenResizerObserver, this.screenHeight, this.codeLoader.linesLoader)
-        this.projectLoader = new ProjectLoader(this.codeLoader, this.loaderElementResizeObserver)
-        this.loaderElementResizeObserver.addListener(this.loaderElementResizer)
+        this.lineNumerationElement = document.getElementById('line-numeration')
+        this.lineContentElement = document.getElementById('line-content')
+        this.lineContentResizeObserver = new LineContentElementResizeObseever()
+        this.lineContentWidth = this.lineContentElement.offsetWidth
+        this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
+        this.screenHeight = this.screen.offsetHeight
+        this.codePanelObserver = new CodePanelObserver(
+            menuWidth, this.screen, this.screenHeight,
+            this.lineNumerationElement, this.lineContentElement,
+            this.lineContentResizeObserver, resizeDraggerObserver, screenResizerObserver)
+        this.screenResizer = new ScreenResizer(screenResizerObserver, this.screen)
+        this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen)
         resizeDraggerObserver.addResizeListener(this.codePanelResizer)
-        this.screenResizerObserver.addScreenResizeListener(this.codeLoader)
+        screenResizerObserver.addScreenResizeListener(this.codePanelResizer)
+    }
+
+    /**
+     * 
+     * @param {ProjectFile} projectFile 
+     */
+    updateForFile(projectFile) {
+        this.codePanelObserver.openFile(projectFile)
     }
 }

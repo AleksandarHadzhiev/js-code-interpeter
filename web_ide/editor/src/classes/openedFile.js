@@ -11,7 +11,7 @@ import LineContentElementResizer from "./lineContentElementResizer.js";
 import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
-
+import TextDataStructure from "../DataStructures/TextDataStructure.js";
 
 export default class OepenedFile {
 
@@ -72,7 +72,7 @@ export default class OepenedFile {
         this.screenWidth = this.screen.offsetWidth
         this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
         this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
-        this.fileContent = new ContentPicker().pickTextFromFileWithName(this.fileName)
+        this.fileContent = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(this.fileName))
         this.codeLoader = new CodeLoader(
             this.screen, this.screenHeight, this.loaderElementResizeObserver, this.lineNumerationElement, this.lineContentElement, this.lineContentResizeObserver
         )

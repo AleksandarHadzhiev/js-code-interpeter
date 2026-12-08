@@ -150,6 +150,7 @@ export default class LinesLoader {
             if (isSameIndex && isSameElement && isSameLine) {
                 const lineSelector = new LineSelector(event, this.contentElement)
                 lineSelector.selectLine()
+                document.getElementById('writer').focus()
             }
         })
         return lineElement

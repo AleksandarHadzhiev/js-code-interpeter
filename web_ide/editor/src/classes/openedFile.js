@@ -12,6 +12,7 @@ import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
+import { TextEditsObserver } from "./TextEditsObserver.js";
 
 export default class OepenedFile {
 
@@ -73,6 +74,7 @@ export default class OepenedFile {
         this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
         this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
         this.fileContent = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(this.fileName))
+        this.editsObserver = new TextEditsObserver()
         this.codeLoader = new CodeLoader(
             this.screen, this.screenHeight, this.loaderElementResizeObserver, this.lineNumerationElement, this.lineContentElement, this.lineContentResizeObserver
         )
@@ -88,6 +90,11 @@ export default class OepenedFile {
             resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
+        this.editsObserver.setTrigger(this.fileContent)
+        document.getElementById('writer').addEventListener('input', (e) => {
+            this.editsObserver.notify(e.data)
+            this.reload()
+        })
         this._setUpListeners()
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)

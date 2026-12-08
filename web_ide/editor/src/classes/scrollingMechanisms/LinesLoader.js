@@ -193,9 +193,11 @@ export default class LinesLoader {
     reloadLinesForNewTopOffset(offset) {
         this.firstVisibleLine = Math.floor(offset / this.lineHeightInPixels)
         if (this.firstVisibleLine <= this.textDataStructure.getMaxLines()) {
+
             this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
             this.reloadDisplayedLines()
             this.previousLastVisibleLine = this.lastVisibleLine
+            this.textDataStructure.insertText({ "line": 1, "column": "1" }, "a")
         }
     }
 

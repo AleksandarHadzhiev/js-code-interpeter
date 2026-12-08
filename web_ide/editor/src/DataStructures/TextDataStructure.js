@@ -59,8 +59,10 @@ export default class TextDataStructure {
      * @param {String} text 
      */
     insertText(position, text) {
+        console.log(position)
+        console.log(text)
         // Make sure it is in actual line of the text
-        if (position.line == 0 || position.line > this.lastLine) return false
+        if (position.line < 0 || position.line > this.lastLine) return false
         // Simple text insertion is just adding text at certain poistion.
         this._insertTextByTyping(position, text)
 

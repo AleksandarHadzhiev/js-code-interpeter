@@ -19,9 +19,7 @@ export default class LinesLoader {
         this.maxVisibleLinesOnScreen = maxVisibleLinesOnScreen
         this.previousLastVisibleLine = this.lastVisibleLine
         this.lineHeightInPixels = minLineHeight
-        this.maxLines = 0
-        this.textToWorkWith = ""
-        this.linesToWorkWith = ""
+        this.textDataStructure = null
     }
 
     /**
@@ -29,12 +27,10 @@ export default class LinesLoader {
      * @param {TextDataStructure} text 
      */
     loadContentForText(text) {
-        console.log(text)
-        const lines = text.lines()
-        this.maxLines = lines.length
+        this.textDataStructure = text
         const linesElements = this.lineNumerationElement.childNodes
         if (linesElements.length <= 0)
-            this._buildLines(lines)
+            this._buildLines()
         else {
             this._reloadLinesOnLoadingNewText(linesElements)
         }
@@ -71,23 +67,18 @@ export default class LinesLoader {
     }
 
 
-    /**
-     * 
-     * @param {[]} lines 
-     */
-    _buildLines(lines) {
+    _buildLines() {
         for (let index = this.firstVisibleLine; index < this.lastVisibleLine; index++) {
-            this._buildLineForIndex(index, lines)
+            this._buildLineForIndex(index)
         }
     }
 
     /**
      * 
      * @param {Number} index 
-     * @param {[]} lines 
      */
-    _buildLineForIndex(index, lines) {
-        const line = new Line(index, lines)
+    _buildLineForIndex(index) {
+        const line = new Line(index, this.textDataStructure.lines())
         this._addNumerationElementToSection(line)
         this._addLineContentToContent(line)
     }
@@ -192,7 +183,8 @@ export default class LinesLoader {
 
     reloadLinesForNewTopOffset(offset) {
         this.firstVisibleLine = Math.floor(offset / this.lineHeightInPixels)
-        if (this.firstVisibleLine <= this.maxLines) {
+        console.log(this.textDataStructure.getMaxLines())
+        if (this.firstVisibleLine <= this.textDataStructure.getMaxLines()) {
             this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
             this.reloadDisplayedLines()
             this.previousLastVisibleLine = this.lastVisibleLine
@@ -213,7 +205,7 @@ export default class LinesLoader {
             if (lineId < this.firstVisibleLine) {
                 const distance = this.previousLastVisibleLine - lineId
                 const newId = this.firstVisibleLine + distance - 1
-                if (newId <= this.maxLines) {
+                if (newId <= this.textDataStructure.getMaxLines()) {
                     this._updateLineNumerationWithNewId(lineElement, newId)
                     this._updateContentForIdWithNewId(lineId, newId)
                 }
@@ -233,7 +225,7 @@ export default class LinesLoader {
 
     _updateContentForIdWithNewId(lineId, newId) {
         const lineContent = document.getElementById(`${lineId}`)
-        const line = new Line(newId, this.linesToWorkWith)
+        const line = new Line(newId, this.textDataStructure.lines())
         const newInnerHTML = new LineBUilder(line.content)._buildWordsForLine()
         lineContent.innerHTML = newInnerHTML
         lineContent.setAttribute('id', `${newId}`)

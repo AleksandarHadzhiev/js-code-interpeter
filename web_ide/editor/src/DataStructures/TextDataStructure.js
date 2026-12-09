@@ -199,13 +199,33 @@ export default class TextDataStructure {
      * @param {Position} position 
      */
     removeText(position) {
-        const line = this._getLineAtIndex(position.line)
         if (position.column > 0) {
-            const slicedLine = this._splitLine(line, position.column)
-            slicedLine.start = slicedLine.start.substring(0, position.column - 1)
-            this._lines[position.line] = slicedLine.join("")
-            return { line: position.line, text: slicedLine.start }
+            return this._removeTextOnLine(position)
         }
+        if (position.line > 0) {
+            return this._removeLine(position)
+        }
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     * @returns {{line: Number, text: String}}
+     */
+    _removeTextOnLine(position) {
+        const line = this._getLineAtIndex(position.line)
+        const slicedLine = this._splitLine(line, position.column)
+        slicedLine.start = slicedLine.start.substring(0, position.column - 1)
+        this._lines[position.line] = slicedLine.join("")
+        return { line: position.line, text: slicedLine.start }
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     * @returns {{line: Number, text: String}}
+     */
+    _removeLine(position) {
         const linesUpTo = this._lines.slice(0, position.line)
         const textOnLone = this._lines[position.line]
         const lineBeforeMerge = linesUpTo[linesUpTo.length - 1]

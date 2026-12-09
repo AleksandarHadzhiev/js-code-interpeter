@@ -239,10 +239,10 @@ export default class TextDataStructure {
             textToSpot = lineBeforeMerge
         }
         else {
-            const textAsLines = this._temp(text, linesUpTo)
+            const textAsLines = this._turnTheTextToLines(text, linesUpTo)
             textToSpot = linesUpTo[linesUpTo.length - 1]
-            this._temp3(linesUpTo, textAsLines)
-            this._temp2(linesUpTo, lineAfterMerge)
+            this._mergeBothListsTogether(linesUpTo, textAsLines)
+            linesUpTo[linesUpTo.length - 1] += lineAfterMerge
         }
         this._lines = linesUpTo.concat(linesAfter)
         return { line: postionRange.start.line, text: textToSpot }
@@ -278,7 +278,7 @@ export default class TextDataStructure {
      * @param {String} text 
      * @param {[String]} linesUpTo 
      */
-    _temp(text, linesUpTo) {
+    _turnTheTextToLines(text, linesUpTo) {
         const textAsLines = text.split('\n')
         linesUpTo[linesUpTo.length - 1] += textAsLines.shift()
         return textAsLines
@@ -286,19 +286,10 @@ export default class TextDataStructure {
 
     /**
      * 
-     * @param {[String]} lines 
-     * @param {String} lineAfterMerge 
-     */
-    _temp2(lines, lineAfterMerge) {
-        lines[lines.length - 1] += lineAfterMerge
-    }
-
-    /**
-     * 
      * @param {[String]} linesUpTo 
      * @param {[String]} textAsLines 
      */
-    _temp3(linesUpTo, textAsLines) {
+    _mergeBothListsTogether(linesUpTo, textAsLines) {
         textAsLines.forEach(line => {
             linesUpTo.push(line)
         });

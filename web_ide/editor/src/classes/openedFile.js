@@ -98,8 +98,7 @@ export default class OepenedFile {
                 const position = getPosition(this.fileContent.lines())
                 const edit = this.editsObserver.notify(e.data, position)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-                const caret = document.getElementById('caret')
-                caret.style = `top: ${calculateTopOffset(edit.line)}px; left: ${leftOffset}px;`
+                this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
         })
@@ -139,6 +138,18 @@ export default class OepenedFile {
         this.lineContentResizeObserver.addListener(this.lineContentResizer)
         this.resizeDraggerObserver.addResizeListener(this.codePanelScrollerLoader)
         this.screenResizerObserver.addScreenResizeListener(this.codePanelScrollerLoader)
+    }
+
+
+    /**
+     * 
+     * @param {{line: Number; text: String;}} edit 
+     * @param {Number} leftOffset 
+     */
+    _repositionCarot(edit, leftOffset) {
+        const caret = document.getElementById('caret')
+        const topOffset = calculateTopOffset(edit.line)
+        caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
     }
 
     reload() {

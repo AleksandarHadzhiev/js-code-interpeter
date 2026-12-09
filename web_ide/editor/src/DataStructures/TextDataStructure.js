@@ -132,6 +132,20 @@ export default class TextDataStructure {
 
     /**
      * 
+     * @param {SlicedText} slicedLine 
+     * @param {String} text 
+     * @returns 
+     */
+    _getLinesToInsert(slicedLine, text) {
+        const linesToInsert = [slicedLine.start]
+        const linesInTextToInsert = text.split('\n')
+        linesToInsert.push(...linesInTextToInsert)
+        linesToInsert.push(slicedLine.end)
+        return linesToInsert
+    }
+
+    /**
+     * 
      * @param {Position} position 
      */
     _insertNewLine(position) {

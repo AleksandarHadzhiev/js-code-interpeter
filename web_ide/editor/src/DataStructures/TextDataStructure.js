@@ -130,21 +130,29 @@ export default class TextDataStructure {
     _insertNewLine(position) {
         const line = this._getLineAtIndex(position.line)
         const slicedLine = this._splitLine(line, position.column)
-        if (slicedLine.end.length === 0) {
-            // Its insertion at the end
-            const linesUpTo = this._lines.slice(0, position.line + 1)
-            linesUpTo.push('')
-            const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
-            this._lines = linesUpTo.concat(linesAfter)
-        }
-        else {
-            const linesUpTo = this._lines.slice(0, position.line)
-            linesUpTo.push(slicedLine.start)
-            linesUpTo.push(slicedLine.end)
-            const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
-            this._lines = linesUpTo.concat(linesAfter)
-        }
+        const linesUpTo = this._lines.slice(0, position.line)
+        this._pushNewLines(slicedLine, linesUpTo)
+        this._joinLinesBackTogether(position, linesUpTo)
         return slicedLine
     }
 
+    /**
+     * 
+     * @param {SlicedText} slicedLine 
+     * @param {[]} linesUpTo 
+     */
+    _pushNewLines(slicedLine, linesUpTo) {
+        linesUpTo.push(slicedLine.start)
+        linesUpTo.push(slicedLine.end)
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     * @param {[]} linesUpTo 
+     */
+    _joinLinesBackTogether(position, linesUpTo) {
+        const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
+        this._lines = linesUpTo.concat(linesAfter)
+    }
 }

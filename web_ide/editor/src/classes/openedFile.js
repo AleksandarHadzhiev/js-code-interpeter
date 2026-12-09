@@ -144,7 +144,7 @@ export default class OepenedFile {
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
-            if (start) {
+            if (start && !e.ctrlKey) {
                 clearMarker()
             }
         })

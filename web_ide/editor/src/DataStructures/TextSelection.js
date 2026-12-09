@@ -1,6 +1,7 @@
 import { StartingPoint } from "../classes/dtos/caretDTOs.js";
 import turnWidthToIndexForText from "../classes/calculators/offsetToTextCalculator.js";
 import calculateWidthForText from "../classes/calculators/widthOfTextCalculator.js";
+import { Position, TextPositionRange } from "./TextPosition.js";
 
 export class TextSelectionRnage {
     /**
@@ -16,16 +17,27 @@ export class TextSelectionRnage {
     /**
      * 
      * @param {HTMLElement} contentElement 
+     * @param {TextPositionRange}
      */
-    reformIntoToPosition(contentElement) {
+    reformIntoPositionRange(contentElement) {
         const startingPoint = this._turnPointIntoPosition(this.startingSelectionPosition, contentElement)
         const endingPoint = this._turnPointIntoPosition(this.endingSelectionPosition, contentElement)
+        const isReversedOrder = startingPoint.line > endingPoint.line ||
+            endingPoint.line == startingPoint.line &&
+            endingPoint.column < startingPoint.column
+        if (isReversedOrder) {
+            return {
+                start: endingPoint, end: startingPoint
+            }
+        }
+        else return { start: startingPoint, end: endingPoint }
     }
 
     /**
      * 
      * @param {StartingPoint} point 
      * @param {HTMLElement} contentElement
+     * @returns {Position}
      */
     _turnPointIntoPosition(point, contentElement) {
         let line = point.lineId

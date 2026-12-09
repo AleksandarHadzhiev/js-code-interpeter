@@ -72,21 +72,28 @@ export default class TextDataStructure {
      * It should receive line where the insertion will be done and index at that line
      * @param {Position} position
      * @param {String} text 
+     * @returns {{line: Number, text: String}}
      */
     insertText(position, text) {
         // Make sure it is in actual line of the text
         if (position.line < 0 || position.line > this.lastLine) return false
         // Simple text insertion is just adding text at certain poistion.
-        let slicedLine = null
+        let edit = null
         if (text !== '\n') {
-            slicedLine = this._insertTextByTyping(position, text)
+            edit = this._insertTextByTyping(position, text)
             this.lastLine = this._lines.length
-            return `${slicedLine.start}${text}`
+            return {
+                line: edit.line,
+                text: edit.text
+            }
         }
         else if (text === '\n') {
-            slicedLine = this._insertNewLine(position)
+            edit = this._insertNewLine(position)
             this.lastLine = this._lines.length
-            return `${slicedLine.start}${''}`
+            return {
+                line: edit.line,
+                text: ''
+            }
         }
     }
 
@@ -94,6 +101,7 @@ export default class TextDataStructure {
      * It should receive line where the insertion will be done and index at that line
      * @param {Position} position
      * @param {String} text 
+     * @returns {{line: Number, text: String}}
      */
     _insertTextByTyping(position, text) {
         const line = this._getLineAtIndex(position.line)
@@ -101,14 +109,15 @@ export default class TextDataStructure {
         if (text.includes('\n')) {
             const linesToInsert = this._getLinesToInsert(slicedLine, text)
             const linesUpTo = this._lines.slice(0, position.line)
-            this._insertNewLines(linesToInsert, linesUpTo)
+            this._insertNewLines(linesToInsert.linesToInsert, linesUpTo)
             this._joinLinesBackTogether(position, linesUpTo)
+            return { line: linesUpTo.length - 1, text: linesToInsert.lastLineBeforeMerge }
         }
         else {
             const newLine = slicedLine.join(text)
             this._lines[position.line] = newLine
+            return { line: position.line, text: slicedLine.start }
         }
-        return slicedLine
     }
 
     /**
@@ -139,9 +148,10 @@ export default class TextDataStructure {
     _getLinesToInsert(slicedLine, text) {
         const linesToInsert = [slicedLine.start]
         const linesInTextToInsert = text.split('\n')
-        linesInTextToInsert[linesInTextToInsert.length - 1] = `${linesInTextToInsert[linesInTextToInsert.length - 1]}${slicedLine.end}`
+        const lastLinebeforeMerge = linesInTextToInsert[linesInTextToInsert.length - 1]
+        linesInTextToInsert[linesInTextToInsert.length - 1] = `${lastLinebeforeMerge}${slicedLine.end}`
         linesToInsert.push(...linesInTextToInsert)
-        return linesToInsert
+        return { linesToInsert: linesToInsert, lastLineBeforeMerge: lastLinebeforeMerge }
     }
 
     /**
@@ -154,7 +164,7 @@ export default class TextDataStructure {
         const linesUpTo = this._lines.slice(0, position.line)
         this._insertNewLines([slicedLine.start, slicedLine.end], linesUpTo)
         this._joinLinesBackTogether(position, linesUpTo)
-        return slicedLine
+        return { line: linesUpTo.length - 1, text: '' }
     }
 
     /**

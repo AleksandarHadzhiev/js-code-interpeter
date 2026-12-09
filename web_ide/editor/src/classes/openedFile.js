@@ -13,6 +13,7 @@ import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { TextEditsObserver } from "./TextEditsObserver.js";
+import { getPosition } from "../functions/textOperations.js";
 
 export default class OepenedFile {
 
@@ -92,7 +93,11 @@ export default class OepenedFile {
         )
         this.editsObserver.setTrigger(this.fileContent)
         document.getElementById('writer').addEventListener('input', (e) => {
-            this.editsObserver.notify(e.data)
+            const position = getPosition(this.fileContent.lines())
+            const caretPositionAfterInsert = this.editsObserver.notify(e.data, position)
+            const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
+            const caret = document.getElementById('caret')
+            caret.style = `top: ${caret.offsetTop}px; left: ${leftOffset}px;`
             this.reload()
         })
         this._setUpListeners()

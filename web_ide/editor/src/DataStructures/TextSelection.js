@@ -19,7 +19,7 @@ export class TextSelectionRnage {
      * @param {HTMLElement} contentElement 
      * @param {TextPositionRange}
      */
-    reformIntoPositionRange(contentElement) {
+    translateSelectionRangeIntoTextPositionRange(contentElement) {
         const startingPoint = this._turnPointIntoPosition(this.startingSelectionPosition, contentElement)
         const endingPoint = this._turnPointIntoPosition(this.endingSelectionPosition, contentElement)
         const isReversedOrder = startingPoint.line > endingPoint.line ||
@@ -46,4 +46,6 @@ export class TextSelectionRnage {
         let column = turnWidthToIndexForText(point.leftOffset, fullWidth, text.length)
         return { line: line, column: column }
     }
+
+
 }

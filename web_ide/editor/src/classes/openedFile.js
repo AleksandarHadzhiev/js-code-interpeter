@@ -101,7 +101,7 @@ export default class OepenedFile {
             if (e.data !== null) {
                 if (start && end) {
                     const selectionRange = new TextSelectionRnage(start, end)
-                    const positionRange = selectionRange.reformIntoPositionRange(this.contentElement)
+                    const positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                     console.log(positionRange)
                 }
                 const position = getPosition(this.fileContent.lines())

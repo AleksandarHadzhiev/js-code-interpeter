@@ -21,7 +21,7 @@ class SlicedText {
      * @param {String} text
      * @returns {String} 
      */
-    join(text) {
+    join(text = "") {
         return `${this._start}${text}${this._end}`
     }
 
@@ -29,6 +29,14 @@ class SlicedText {
      * @returns {String}
      */
     get start() { return this._start }
+
+    /**
+     *  
+     * @param {String} text 
+    */
+    set start(text) {
+        this._start = text
+    }
 
     /**
      * @returns {String}
@@ -107,16 +115,16 @@ export default class TextDataStructure {
         const line = this._getLineAtIndex(position.line)
         const slicedLine = this._splitLine(line, position.column)
         if (text.includes('\n')) {
-            const linesToInsert = this._getLinesToInsert(slicedLine, text)
+            const { linesToInsert, lastLineBeforeMerge } = this._getLinesToInsert(slicedLine, text)
             const linesUpTo = this._lines.slice(0, position.line)
-            this._insertNewLines(linesToInsert.linesToInsert, linesUpTo)
+            this._insertNewLines(linesToInsert, linesUpTo)
             this._joinLinesBackTogether(position, linesUpTo)
-            return { line: linesUpTo.length - 1, text: linesToInsert.lastLineBeforeMerge }
+            return { line: linesUpTo.length - 1, text: lastLineBeforeMerge }
         }
         else {
             const newLine = slicedLine.join(text)
             this._lines[position.line] = newLine
-            return { line: position.line, text: slicedLine.start }
+            return { line: position.line, text: `${slicedLine.start}${text}` }
         }
     }
 
@@ -184,5 +192,17 @@ export default class TextDataStructure {
     _joinLinesBackTogether(position, linesUpTo) {
         const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
         this._lines = linesUpTo.concat(linesAfter)
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     */
+    removeText(position) {
+        const line = this._getLineAtIndex(position.line)
+        const slicedLine = this._splitLine(line, position.column)
+        slicedLine.start = slicedLine.start.substring(0, position.column - 1)
+        this._lines[position.line] = slicedLine.join("")
+        return { line: position.line, text: slicedLine.start }
     }
 }

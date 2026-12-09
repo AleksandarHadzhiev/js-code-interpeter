@@ -98,8 +98,7 @@ export default class OepenedFile {
                 const position = getPosition(this.fileContent.lines())
                 const edit = this.editsObserver.notify(e.data, position)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-                const caret = document.getElementById('caret')
-                caret.style = `top: ${calculateTopOffset(edit.line)}px; left: ${leftOffset}px;`
+                this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
         })
@@ -111,11 +110,17 @@ export default class OepenedFile {
                 const edit = this.editsObserver.notify('\n', position)
                 // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
                 // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
-                const caret = document.getElementById('caret')
-                const topOffset = calculateTopOffset(edit.line)
-                caret.style = `top: ${topOffset}px; left: ${0}px;`
+                this._repositionCarot(edit, 0)
                 this.reload()
                 console.log(this.fileContent)
+            }
+            else if (e.key.toLowerCase() === "backspace") {
+                const position = getPosition(this.fileContent.lines())
+                const edit = this.editsObserver.notify('backspace', position)
+                console.log(edit)
+                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
+                this._repositionCarot(edit, leftOffset)
+                this.reload()
             }
         })
         this._setUpListeners()
@@ -133,6 +138,18 @@ export default class OepenedFile {
         this.lineContentResizeObserver.addListener(this.lineContentResizer)
         this.resizeDraggerObserver.addResizeListener(this.codePanelScrollerLoader)
         this.screenResizerObserver.addScreenResizeListener(this.codePanelScrollerLoader)
+    }
+
+
+    /**
+     * 
+     * @param {{line: Number; text: String;}} edit 
+     * @param {Number} leftOffset 
+     */
+    _repositionCarot(edit, leftOffset) {
+        const caret = document.getElementById('caret')
+        const topOffset = calculateTopOffset(edit.line)
+        caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
     }
 
     reload() {

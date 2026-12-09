@@ -25,7 +25,15 @@ class SlicedText {
         return `${this._start}${text}${this._end}`
     }
 
+    /**
+     * @returns {String}
+     */
     get start() { return this._start }
+
+    /**
+     * @returns {String}
+     */
+    get end() { return this._end }
 }
 
 export default class TextDataStructure {
@@ -33,6 +41,11 @@ export default class TextDataStructure {
         this._lines = this._splitTextIntoLines(text)
     }
 
+    /**
+     * 
+     * @param {String} text 
+     * @returns {[]}
+     */
     _splitTextIntoLines(text) {
         const lines = text.split('\n')
         this.lastLine = lines.length
@@ -66,8 +79,16 @@ export default class TextDataStructure {
         // Make sure it is in actual line of the text
         if (position.line < 0 || position.line > this.lastLine) return false
         // Simple text insertion is just adding text at certain poistion.
-        const slicedLine = this._insertTextByTyping(position, text)
-        return `${slicedLine.start}${text}`
+        let slicedLine = null
+        if (text !== '\n') {
+            slicedLine = this._insertTextByTyping(position, text)
+            return `${slicedLine.start}${text}`
+
+        }
+        else if (text === '\n') {
+            slicedLine = this._insertNewLine(position)
+            return `${slicedLine.start}${''}`
+        }
     }
 
     /**
@@ -100,6 +121,25 @@ export default class TextDataStructure {
         const start = line.slice(0, column)
         const end = line.slice(column, line.length)
         return new SlicedText(start, end)
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     */
+    _insertNewLine(position) {
+        const line = this._getLineAtIndex(position.line)
+        const slicedLine = this._splitLine(line, position.column)
+        console.log(slicedLine)
+        if (slicedLine.end.length === 0) {
+            // Its insertion at the end
+            const linesUpTo = this._lines.slice(0, position.line + 1)
+            linesUpTo.push('')
+            console.log(linesUpTo)
+            const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
+            this._lines = linesUpTo.concat(linesAfter)
+        }
+        return slicedLine
     }
 
 }

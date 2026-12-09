@@ -111,11 +111,17 @@ export default class OepenedFile {
                 const edit = this.editsObserver.notify('\n', position)
                 // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
                 // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
-                const caret = document.getElementById('caret')
-                const topOffset = calculateTopOffset(edit.line)
-                caret.style = `top: ${topOffset}px; left: ${0}px;`
+                this._repositionCarot(edit, 0)
                 this.reload()
                 console.log(this.fileContent)
+            }
+            else if (e.key.toLowerCase() === "backspace") {
+                const position = getPosition(this.fileContent.lines())
+                const edit = this.editsObserver.notify('backspace', position)
+                console.log(edit)
+                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
+                this._repositionCarot(edit, leftOffset)
+                this.reload()
             }
         })
         this._setUpListeners()

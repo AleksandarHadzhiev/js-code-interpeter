@@ -17,6 +17,7 @@ export class TextEditsObserver {
      * @param {{line: Number, column: Number}} position 
      */
     notify(text, position) {
+        if (text === "backspace") return this.trigger.removeText(position)
         return this.trigger.insertText(position, text)
     }
 }

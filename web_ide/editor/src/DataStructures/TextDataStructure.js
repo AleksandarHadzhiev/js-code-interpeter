@@ -243,17 +243,17 @@ export default class TextDataStructure {
             if (text.includes('\n')) {
                 const textAsLines = this._temp(text, linesUpTo)
                 const textToSpot = linesUpTo[linesUpTo.length - 1]
-                textAsLines[textAsLines.length - 1] += linesAfterMerge
-                const linesAfterText = linesUpTo.concat(textAsLines)
-                this._lines = linesAfterText.concat(linesAfter)
+                this._temp3(linesUpTo, textAsLines)
+                this._temp2(linesUpTo, lineAfterMerge)
+                this._lines = linesUpTo.concat(linesAfter)
                 return { line: postionRange.start.line, text: textToSpot }
             }
             else {
                 const textAsLines = this._temp(text, linesUpTo)
                 const textToSpot = linesUpTo[linesUpTo.length - 1]
-                linesUpTo[linesUpTo.length - 1] += linesAfterMerge
-                const linesAfterText = linesUpTo.concat(textAsLines)
-                this._lines = linesAfterText.concat(linesAfter)
+                this._temp3(linesUpTo, textAsLines)
+                this._temp2(linesUpTo, lineAfterMerge)
+                this._lines = linesUpTo.concat(linesAfter)
                 return { line: postionRange.start.line, text: textToSpot }
             }
         }

@@ -21,7 +21,7 @@ class SlicedText {
      * @param {String} text
      * @returns {String} 
      */
-    join(text) {
+    join(text = "") {
         return `${this._start}${text}${this._end}`
     }
 
@@ -29,6 +29,14 @@ class SlicedText {
      * @returns {String}
      */
     get start() { return this._start }
+
+    /**
+     *  
+     * @param {String} text 
+    */
+    set start(text) {
+        this._start = text
+    }
 
     /**
      * @returns {String}
@@ -184,5 +192,17 @@ export default class TextDataStructure {
     _joinLinesBackTogether(position, linesUpTo) {
         const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
         this._lines = linesUpTo.concat(linesAfter)
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     */
+    removeText(position) {
+        const line = this._getLineAtIndex(position.line)
+        const slicedLine = this._splitLine(line, position.column)
+        slicedLine.start = slicedLine.start.substring(0, position.column - 1)
+        this._lines[position.line] = slicedLine.join("")
+        return { line: position.line, text: slicedLine.start }
     }
 }

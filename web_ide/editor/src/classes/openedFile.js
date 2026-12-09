@@ -96,10 +96,10 @@ export default class OepenedFile {
         document.getElementById('writer').addEventListener('input', (e) => {
             if (e.data !== null) {
                 const position = getPosition(this.fileContent.lines())
-                const caretPositionAfterInsert = this.editsObserver.notify(e.data, position)
-                const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
+                const edit = this.editsObserver.notify(e.data, position)
+                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 const caret = document.getElementById('caret')
-                caret.style = `top: ${caret.offsetTop}px; left: ${leftOffset}px;`
+                caret.style = `top: ${calculateTopOffset(edit.line)}px; left: ${leftOffset}px;`
                 this.reload()
             }
         })
@@ -108,11 +108,11 @@ export default class OepenedFile {
             if (e.key.toLowerCase() === "enter") {
                 // Line insertion
                 const position = getPosition(this.fileContent.lines())
-                this.editsObserver.notify('\n', position)
+                const edit = this.editsObserver.notify('\n', position)
                 // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
                 // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
                 const caret = document.getElementById('caret')
-                const topOffset = calculateTopOffset(position.line + 1)
+                const topOffset = calculateTopOffset(edit.line)
                 caret.style = `top: ${topOffset}px; left: ${0}px;`
                 this.reload()
                 console.log(this.fileContent)

@@ -232,9 +232,9 @@ export default class TextDataStructure {
      */
     editOnTextSelection(postionRange, text) {
         const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
-        const { linesAfter, linesAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
+        const { linesAfter, lineAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
         if (text === "backspace") {
-            linesUpTo[linesUpTo.length - 1] += linesAfterMerge
+            linesUpTo[linesUpTo.length - 1] += lineAfterMerge
             this._lines = linesUpTo.concat(linesAfter)
             return { line: postionRange.start.line, text: lineBeforeMerge }
         }
@@ -281,7 +281,7 @@ export default class TextDataStructure {
         const linesAfter = this._lines.slice(lineUpTo + 1, this._lines.length)
         const line = this._lines[lineUpTo]
         const sliced = this._splitLine(line, position.column)
-        return { linesAfter: linesAfter, linesAfterMerge: sliced.end }
+        return { linesAfter: linesAfter, lineAfterMerge: sliced.end }
     }
 
     /**

@@ -24,7 +24,7 @@ export class TextEditsObserver {
             return this.trigger.insertText(position, text)
         }
         else {
-            console.log(positionRange)
+            return this.trigger.editOnTextSelection(positionRange, text)
         }
     }
 }

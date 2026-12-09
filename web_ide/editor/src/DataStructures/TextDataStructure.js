@@ -1,4 +1,4 @@
-import { Position } from "./TextPosition.js"
+import { Position, TextPositionRange } from "./TextPosition.js"
 
 class SlicedText {
     constructor(start, end) {
@@ -223,5 +223,47 @@ export default class TextDataStructure {
         this._joinLinesBackTogether(position, linesUpTo)
         this.lastLine = this._lines.length
         return { line: position.line - 1, text: lineBeforeMerge }
+    }
+
+    /**
+     * 
+     * @param {TextPositionRange} postionRange 
+     * @param {String} text 
+     */
+    editOnTextSelection(postionRange, text) {
+        if (text === "backspace") {
+            // Easier just remove
+            const { linesUpTo, lineBeforeMerge } = this._s(postionRange.start)
+            const linesAfter = this._e(postionRange.end)
+            this._lines = linesUpTo.concat(linesAfter)
+            return { line: postionRange.start.line, text: lineBeforeMerge }
+        }
+
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     */
+    _s(position) {
+        const lineUpTo = position.line
+        const linesUpTo = this._lines.slice(0, lineUpTo)
+        const line = this._lines[lineUpTo]
+        const sliced = this._splitLine(line, position.column)
+        linesUpTo.push(sliced.start)
+        return { linesUpTo: linesUpTo, lineBeforeMerge: sliced.start }
+    }
+
+    /**
+ * 
+ * @param {Position} position 
+ */
+    _e(position) {
+        const lineUpTo = position.line
+        const linesUpTo = this._lines.slice(lineUpTo, this._lines.length)
+        const line = this._lines[lineUpTo]
+        const sliced = this._splitLine(line, position.column)
+        linesUpTo.push(sliced.end)
+        return linesUpTo
     }
 }

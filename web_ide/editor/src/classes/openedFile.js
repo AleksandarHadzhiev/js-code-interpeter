@@ -13,8 +13,9 @@ import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { TextEditsObserver } from "./TextEditsObserver.js";
-import { getPosition } from "../functions/textOperations.js";
+import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
+import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
 
 export default class OepenedFile {
 
@@ -94,13 +95,20 @@ export default class OepenedFile {
         )
         this.editsObserver.setTrigger(this.fileContent)
         document.getElementById('writer').addEventListener('input', (e) => {
-            if (e.data !== null) {
-                const position = getPosition(this.fileContent.lines())
-                const edit = this.editsObserver.notify(e.data, position)
-                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-                this._repositionCarot(edit, leftOffset)
-                this.reload()
-            }
+            const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
+            const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
+            if (start && end)
+                if (e.data !== null) {
+                    console.log(start)
+                    console.log(end)
+                    const selectionRange = new TextSelectionRnage(start, end)
+                    selectionRange.reformIntoToPosition(this.contentElement)
+                    const position = getPosition(this.fileContent.lines())
+                    const edit = this.editsObserver.notify(e.data, position)
+                    const leftOffset = calculateWidthForText(this.contentElement, edit.text)
+                    this._repositionCarot(edit, leftOffset)
+                    this.reload()
+                }
         })
 
         document.getElementById('writer').addEventListener('keydown', (e) => {

@@ -108,11 +108,12 @@ export default class OepenedFile {
             if (e.key.toLowerCase() === "enter") {
                 // Line insertion
                 const position = getPosition(this.fileContent.lines())
-                const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
-                const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
+                this.editsObserver.notify('\n', position)
+                // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
+                // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
                 const caret = document.getElementById('caret')
                 const topOffset = calculateTopOffset(position.line + 1)
-                caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
+                caret.style = `top: ${topOffset}px; left: ${0}px;`
                 this.reload()
                 console.log(this.fileContent)
             }

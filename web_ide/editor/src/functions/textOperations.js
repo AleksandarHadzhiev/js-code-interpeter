@@ -10,3 +10,12 @@ export function getPosition(lines) {
     const position = findCaretCurrentPositionInTextV2(caret, lines, content)
     return position
 }
+
+
+export function checkIfThereIsMarker() {
+    const marker = document.getElementById('marker')
+    if (marker) {
+        return true
+    }
+    return false
+}

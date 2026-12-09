@@ -14,6 +14,7 @@ import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { TextEditsObserver } from "./TextEditsObserver.js";
 import { getPosition } from "../functions/textOperations.js";
+import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 
 export default class OepenedFile {
 
@@ -110,7 +111,8 @@ export default class OepenedFile {
                 const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
                 const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
                 const caret = document.getElementById('caret')
-                caret.style = `top: ${caret.offsetTop}px; left: ${leftOffset}px;`
+                const topOffset = calculateTopOffset(position.line + 1)
+                caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
                 this.reload()
                 console.log(this.fileContent)
             }

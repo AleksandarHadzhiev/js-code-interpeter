@@ -239,7 +239,15 @@ export default class TextDataStructure {
             this._lines = linesUpTo.concat(linesAfter)
             return { line: postionRange.start.line, text: lineBeforeMerge }
         }
-
+        else {
+            console.log("HMM")
+            const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
+            const { linesAfter, linesAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
+            linesUpTo[linesUpTo.length - 1] += text
+            linesUpTo[linesUpTo.length - 1] += linesAfterMerge
+            this._lines = linesUpTo.concat(linesAfter)
+            return { line: postionRange.start.line, text: lineBeforeMerge }
+        }
     }
 
     /**

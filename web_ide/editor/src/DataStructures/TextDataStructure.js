@@ -294,4 +294,24 @@ export default class TextDataStructure {
         linesUpTo[linesUpTo.length - 1] += textAsLines.shift()
         return textAsLines
     }
+
+    /**
+     * 
+     * @param {[String]} lines 
+     * @param {String} lineAfterMerge 
+     */
+    _temp2(lines, lineAfterMerge) {
+        lines[lines.length - 1] += lineAfterMerge
+    }
+
+    /**
+     * 
+     * @param {[String]} linesUpTo 
+     * @param {[String]} textAsLines 
+     */
+    _temp3(linesUpTo, textAsLines) {
+        textAsLines.forEach(line => {
+            linesUpTo.push(line)
+        });
+    }
 }

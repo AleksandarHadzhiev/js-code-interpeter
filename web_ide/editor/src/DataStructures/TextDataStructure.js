@@ -131,19 +131,18 @@ export default class TextDataStructure {
         const line = this._getLineAtIndex(position.line)
         const slicedLine = this._splitLine(line, position.column)
         const linesUpTo = this._lines.slice(0, position.line)
-        this._pushNewLines(slicedLine, linesUpTo)
+        this._insertNewLines([slicedLine.start, slicedLine.end], linesUpTo)
         this._joinLinesBackTogether(position, linesUpTo)
         return slicedLine
     }
 
     /**
      * 
-     * @param {SlicedText} slicedLine 
+     * @param {[String]} linesToInsert
      * @param {[]} linesUpTo 
      */
-    _pushNewLines(slicedLine, linesUpTo) {
-        linesUpTo.push(slicedLine.start)
-        linesUpTo.push(slicedLine.end)
+    _insertNewLines(linesToInsert, linesUpTo) {
+        linesUpTo.push(...linesToInsert);
     }
 
     /**

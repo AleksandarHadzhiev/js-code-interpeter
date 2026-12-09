@@ -17,7 +17,7 @@ export class TextSelectionRnage {
     /**
      * 
      * @param {HTMLElement} contentElement 
-     * @param {TextPositionRange}
+     * @returns {TextPositionRange}
      */
     translateSelectionRangeIntoTextPositionRange(contentElement) {
         const startingPoint = this._turnPointIntoPosition(this.startingSelectionPosition, contentElement)

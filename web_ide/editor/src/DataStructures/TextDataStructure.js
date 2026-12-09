@@ -139,8 +139,8 @@ export default class TextDataStructure {
     _getLinesToInsert(slicedLine, text) {
         const linesToInsert = [slicedLine.start]
         const linesInTextToInsert = text.split('\n')
+        linesInTextToInsert[linesInTextToInsert.length - 1] = `${linesInTextToInsert[linesInTextToInsert.length - 1]}${slicedLine.end}`
         linesToInsert.push(...linesInTextToInsert)
-        linesToInsert.push(slicedLine.end)
         return linesToInsert
     }
 

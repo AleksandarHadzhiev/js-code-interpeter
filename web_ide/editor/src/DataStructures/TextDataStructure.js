@@ -124,7 +124,7 @@ export default class TextDataStructure {
         else {
             const newLine = slicedLine.join(text)
             this._lines[position.line] = newLine
-            return { line: position.line, text: slicedLine.start }
+            return { line: position.line, text: `${slicedLine.start}${text}` }
         }
     }
 

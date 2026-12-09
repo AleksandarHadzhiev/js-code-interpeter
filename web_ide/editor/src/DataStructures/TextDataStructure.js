@@ -239,23 +239,12 @@ export default class TextDataStructure {
             return { line: postionRange.start.line, text: lineBeforeMerge }
         }
         else {
-            console.log("HMM")
-            if (text.includes('\n')) {
-                const textAsLines = this._temp(text, linesUpTo)
-                const textToSpot = linesUpTo[linesUpTo.length - 1]
-                this._temp3(linesUpTo, textAsLines)
-                this._temp2(linesUpTo, lineAfterMerge)
-                this._lines = linesUpTo.concat(linesAfter)
-                return { line: postionRange.start.line, text: textToSpot }
-            }
-            else {
-                const textAsLines = this._temp(text, linesUpTo)
-                const textToSpot = linesUpTo[linesUpTo.length - 1]
-                this._temp3(linesUpTo, textAsLines)
-                this._temp2(linesUpTo, lineAfterMerge)
-                this._lines = linesUpTo.concat(linesAfter)
-                return { line: postionRange.start.line, text: textToSpot }
-            }
+            const textAsLines = this._temp(text, linesUpTo)
+            const textToSpot = linesUpTo[linesUpTo.length - 1]
+            this._temp3(linesUpTo, textAsLines)
+            this._temp2(linesUpTo, lineAfterMerge)
+            this._lines = linesUpTo.concat(linesAfter)
+            return { line: postionRange.start.line, text: textToSpot }
         }
     }
 

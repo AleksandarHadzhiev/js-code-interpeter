@@ -243,10 +243,22 @@ export default class TextDataStructure {
             console.log("HMM")
             const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
             const { linesAfter, linesAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
-            linesUpTo[linesUpTo.length - 1] += text
-            linesUpTo[linesUpTo.length - 1] += linesAfterMerge
-            this._lines = linesUpTo.concat(linesAfter)
-            return { line: postionRange.start.line, text: lineBeforeMerge }
+            if (text.includes('\n')) {
+                const textAsLines = text.split('\n')
+                const firstLine = textAsLines[0]
+                linesUpTo[linesUpTo.length - 1] += firstLine
+                const textToSpot = linesUpTo[linesUpTo.length - 1]
+                textAsLines[textAsLines.length - 1] += linesAfterMerge
+                const linesAfterText = linesUpTo.concat(textAsLines)
+                this._lines = linesAfterText.concat(linesAfter)
+                return { line: postionRange.start.line, text: textToSpot }
+            }
+            else {
+                linesUpTo[linesUpTo.length - 1] += text
+                linesUpTo[linesUpTo.length - 1] += linesAfterMerge
+                this._lines = linesUpTo.concat(linesAfter)
+                return { line: postionRange.start.line, text: lineBeforeMerge }
+            }
         }
     }
 

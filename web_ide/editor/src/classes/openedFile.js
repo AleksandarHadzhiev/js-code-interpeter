@@ -16,7 +16,7 @@ import { TextEditsObserver } from "./TextEditsObserver.js";
 import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
-
+import { clearMarker } from "../functions/textOperations.js";
 export default class OepenedFile {
 
     /**
@@ -112,6 +112,10 @@ export default class OepenedFile {
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
+
+            if (start) {
+                clearMarker()
+            }
         })
 
         document.getElementById('writer').addEventListener('keydown', (e) => {
@@ -139,6 +143,9 @@ export default class OepenedFile {
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
+            }
+            if (start) {
+                clearMarker()
             }
         })
 

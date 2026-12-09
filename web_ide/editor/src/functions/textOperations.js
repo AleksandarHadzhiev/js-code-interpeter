@@ -19,3 +19,10 @@ export function checkIfThereIsMarker() {
     }
     return false
 }
+
+export function clearMarker() {
+    const marker = document.getElementById('marker')
+    if (marker) {
+        marker.remove()
+    }
+}

@@ -130,6 +130,13 @@ export default class OepenedFile {
                 this.reload()
             }
         })
+
+        window.addEventListener('mouseup', (e) => {
+            if (checkIfThereIsMarker()) {
+                document.getElementById('writer').focus()
+            }
+        })
+
         this._setUpListeners()
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)

@@ -107,11 +107,11 @@ export default class TextDataStructure {
         const line = this._getLineAtIndex(position.line)
         const slicedLine = this._splitLine(line, position.column)
         if (text.includes('\n')) {
-            const linesToInsert = this._getLinesToInsert(slicedLine, text)
+            const { linesToInsert, lastLineBeforeMerge } = this._getLinesToInsert(slicedLine, text)
             const linesUpTo = this._lines.slice(0, position.line)
-            this._insertNewLines(linesToInsert.linesToInsert, linesUpTo)
+            this._insertNewLines(linesToInsert, linesUpTo)
             this._joinLinesBackTogether(position, linesUpTo)
-            return { line: linesUpTo.length - 1, text: linesToInsert.lastLineBeforeMerge }
+            return { line: linesUpTo.length - 1, text: lastLineBeforeMerge }
         }
         else {
             const newLine = slicedLine.join(text)

@@ -2,7 +2,7 @@ import MarkedLineCoordinates from "./markedLineCoordinates.js"
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
 import { StartingPoint } from "../dtos/caretDTOs.js"
 import MarkedPoint from "./MarkedPoint.js"
-
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 
 export default class LineColoriser {
     /**
@@ -36,7 +36,7 @@ export default class LineColoriser {
         let leftOffset = 0
         let width = calculateWidthForText(this.contentElement, lines[lineOfStartingPoint])
         this.startingMarkedPoint = new MarkedPoint(leftOffset, topOffset, width, lineOfStartingPoint)
-        topOffset = lineOfReleasingPoint * 28.8
+        topOffset = calculateTopOffset(lineOfReleasingPoint)
         width = calculateWidthForText(this.contentElement, lines[lineOfReleasingPoint])
         this.endingMarkedPoint = new MarkedPoint(leftOffset, topOffset, width, lineOfReleasingPoint)
         return this.coordinatesToHighlight

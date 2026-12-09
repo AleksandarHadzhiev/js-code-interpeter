@@ -57,3 +57,32 @@ export function findCaretCurrentPositionInText(caret, textToWorkWith, content) {
 
     return index
 }
+
+/**
+ * 
+ * @param {HTMLElement} caret 
+ * @param {[String]} lines
+ * @param {HTMLElement} content
+ */
+export function findCaretCurrentPositionInTextV2(caret, lines, content) {
+    const topOffset = caret.offsetTop
+    const leftOffset = caret.offsetLeft
+    let indexInLine = 0
+    let lineId = 0
+    const isZero = topOffset == 0 && leftOffset == 0
+    if (isZero == false) {
+        lineId = Math.round(topOffset / 28.8)
+        if (lineId != 0) {
+            const lineText = lines[lineId]
+            const fullTextWidth = calculateWidthForText(content, lineText)
+            indexInLine = turnWidthToIndexForText(leftOffset, fullTextWidth, lineText.length)
+        }
+        else {
+            const lineText = lines[lineId]
+            const fullTextWidth = calculateWidthForText(content, lineText)
+            indexInLine = turnWidthToIndexForText(leftOffset, fullTextWidth, lineText.length)
+        }
+    }
+
+    return { "line": lineId, "column": indexInLine }
+}

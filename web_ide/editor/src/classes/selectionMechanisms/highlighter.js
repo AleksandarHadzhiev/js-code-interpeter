@@ -3,6 +3,7 @@ import { StartingPoint } from "../dtos/caretDTOs.js"
 import { CaretLeftOffsetDTO } from "../dtos/caretDTOs.js"
 import calculateTotalLeftOffsetOfCaretInTheLine from "../calculators/caretLeftOffsetCalculator.js"
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 
 const Operation = {
     ADD: "+",
@@ -41,7 +42,7 @@ export default class Highlighter {
         let leftOffset = 0
         let width = calculateWidthForText(this.contentElement, lines[lineOfStartingPoint])
         this.startingPoint = new StartingPoint(lineOfStartingPoint, topOffset, leftOffset, lines[lineOfStartingPoint])
-        topOffset = lineOfReleasingPoint * 28.8
+        topOffset = calculateTopOffset(lineOfReleasingPoint)
         width = calculateWidthForText(this.contentElement, lines[lineOfReleasingPoint])
         this.endingPoint = new StartingPoint(lineOfReleasingPoint, topOffset, leftOffset, lines[lineOfReleasingPoint])
         this.customMarker.buildForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines)

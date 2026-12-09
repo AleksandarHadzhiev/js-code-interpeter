@@ -1,3 +1,4 @@
+import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js"
 import { WindowSection, MousePosition } from "./selectionMechanisms/enums.js"
 
 export default class MousePositionDefiner {
@@ -72,7 +73,7 @@ export default class MousePositionDefiner {
     */
     _defineSectionOfTextSelection(event, mouseYPositionBasedOnPage) {
         const mouseXPosition = event.pageX
-        const maxTopOffsetForSelection = this.textLengthInLines * 28.8
+        const maxTopOffsetForSelection = calculateTopOffset(this.textLengthInLines)
         const pointWhenBottomBegins = this.height + this.topOffset
         const maxRightMousePositionForCentreTextSelection = this.widthOfScreen - this.widthOfUnSelectableAreaOnTheRight
         if (mouseYPositionBasedOnPage > maxTopOffsetForSelection) {

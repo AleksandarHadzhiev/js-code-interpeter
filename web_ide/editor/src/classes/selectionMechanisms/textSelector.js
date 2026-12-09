@@ -5,6 +5,7 @@ import CaretBuilder from "./caretBuilder.js"
 import MarkedPoint from "./MarkedPoint.js"
 import ContentScrollingHandler from "../scrollingMechanisms/ContentScrollingHandler.js"
 import TextFetcher from "./textFetcher.js"
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 
 export default class TextSelector {
     /**
@@ -162,11 +163,11 @@ export default class TextSelector {
      * @param {MarkedPoint} startingPoint 
      */
     _handleCaretPositioningWhenHorizontalDistanceIsEqualBetweenPointsAndMouse(caretBuilder, lineId, endingPoint, startingPoint) {
-        let point = new MarkedPoint(lineId * 28.8, endingPoint.left, endingPoint.width, lineId)
+        let point = new MarkedPoint(calculateTopOffset(lineId), endingPoint.left, endingPoint.width, lineId)
         if (this.mousePosition == MousePosition.LEFT)
-            point = new MarkedPoint(lineId * 28.8, startingPoint.left, startingPoint.width, lineId)
+            point = new MarkedPoint(calculateTopOffset(lineId), startingPoint.left, startingPoint.width, lineId)
         else if (this.mousePosition == MousePosition.RIGHT)
-            point = new MarkedPoint(lineId * 28.8, endingPoint.left + endingPoint.width, 0, lineId)
+            point = new MarkedPoint(calculateTopOffset(lineId), endingPoint.left + endingPoint.width, 0, lineId)
         caretBuilder.buildCaretForTextSelection(point, this.mousePosition, this.xForMouseInEditor)
     }
 

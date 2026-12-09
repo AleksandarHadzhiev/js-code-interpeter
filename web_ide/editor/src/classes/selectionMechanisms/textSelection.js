@@ -5,7 +5,7 @@ import CaretBuilder from "./caretBuilder.js"
 import MarkedPoint from "./MarkedPoint.js"
 import ContentScrollingHandler from "../scrollingMechanisms/ContentScrollingHandler.js"
 import TextFetcher from "./textFetcher.js"
-
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 
 export default class TextSelection {
     /**
@@ -140,7 +140,7 @@ export default class TextSelection {
     */
     _defineSectionOfTextSelection(event, mouseYPositionBasedOnPage) {
         this.mouseXPosition = event.pageX
-        const maxTopOffsetForSelection = this.lastTextLine * 28.8
+        const maxTopOffsetForSelection = calculateTopOffset(this.lastTextLine)
         const horizontalScroll = (this.scrollHandler.leftOffset - 75) * -1
         this.xForMouseInEditor = this.mouseXPosition - this.contentElementOffsetLeft + horizontalScroll
         const pointWhenBottomBegins = this.heightOfElementBasedOnVisibleLinesOnTheScreen + this.loaderOffset
@@ -256,11 +256,11 @@ export default class TextSelection {
      * @param {MarkedPoint} startingPoint 
      */
     _handleCaretPositioningWhenHorizontalDistanceIsEqualBetweenPointsAndMouse(caretBuilder, lineId, endingPoint, startingPoint) {
-        let point = new MarkedPoint(lineId * 28.8, endingPoint.left, endingPoint.width, lineId)
+        let point = new MarkedPoint(calculateTopOffset(lineId), endingPoint.left, endingPoint.width, lineId)
         if (this.mousePosition == MousePosition.LEFT)
-            point = new MarkedPoint(lineId * 28.8, startingPoint.left, startingPoint.width, lineId)
+            point = new MarkedPoint(calculateTopOffset(lineId), startingPoint.left, startingPoint.width, lineId)
         else if (this.mousePosition == MousePosition.RIGHT)
-            point = new MarkedPoint(lineId * 28.8, endingPoint.left + endingPoint.width, 0, lineId)
+            point = new MarkedPoint(calculateTopOffset(lineId), endingPoint.left + endingPoint.width, 0, lineId)
         caretBuilder.buildCaretForTextSelection(point, this.mousePosition, this.xForMouseInEditor)
     }
 

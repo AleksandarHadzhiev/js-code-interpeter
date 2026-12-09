@@ -12,8 +12,8 @@ class Position {
 
 class SlicedText {
     constructor(start, end) {
-        this.start = start
-        this.end = end
+        this._start = start
+        this._end = end
     }
 
     /**
@@ -22,8 +22,18 @@ class SlicedText {
      * @returns {String} 
      */
     join(text) {
-        return `${this.start}${text}${this.end}`
+        return `${this._start}${text}${this._end}`
     }
+
+    /**
+     * @returns {String}
+     */
+    get start() { return this._start }
+
+    /**
+     * @returns {String}
+     */
+    get end() { return this._end }
 }
 
 export default class TextDataStructure {
@@ -31,6 +41,11 @@ export default class TextDataStructure {
         this._lines = this._splitTextIntoLines(text)
     }
 
+    /**
+     * 
+     * @param {String} text 
+     * @returns {[]}
+     */
     _splitTextIntoLines(text) {
         const lines = text.split('\n')
         this.lastLine = lines.length
@@ -57,25 +72,52 @@ export default class TextDataStructure {
      * It should receive line where the insertion will be done and index at that line
      * @param {Position} position
      * @param {String} text 
+     * @returns {{line: Number, text: String}}
      */
     insertText(position, text) {
         // Make sure it is in actual line of the text
-        if (position.line == 0 || position.line > this.lastLine) return false
+        if (position.line < 0 || position.line > this.lastLine) return false
         // Simple text insertion is just adding text at certain poistion.
-        this._insertTextByTyping(position, text)
-
+        let edit = null
+        if (text !== '\n') {
+            edit = this._insertTextByTyping(position, text)
+            this.lastLine = this._lines.length
+            return {
+                line: edit.line,
+                text: edit.text
+            }
+        }
+        else if (text === '\n') {
+            edit = this._insertNewLine(position)
+            this.lastLine = this._lines.length
+            return {
+                line: edit.line,
+                text: ''
+            }
+        }
     }
 
     /**
      * It should receive line where the insertion will be done and index at that line
      * @param {Position} position
      * @param {String} text 
+     * @returns {{line: Number, text: String}}
      */
     _insertTextByTyping(position, text) {
         const line = this._getLineAtIndex(position.line)
         const slicedLine = this._splitLine(line, position.column)
-        const newLine = slicedLine.join(text)
-        this._lines[position.line] = newLine
+        if (text.includes('\n')) {
+            const linesToInsert = this._getLinesToInsert(slicedLine, text)
+            const linesUpTo = this._lines.slice(0, position.line)
+            this._insertNewLines(linesToInsert.linesToInsert, linesUpTo)
+            this._joinLinesBackTogether(position, linesUpTo)
+            return { line: linesUpTo.length - 1, text: linesToInsert.lastLineBeforeMerge }
+        }
+        else {
+            const newLine = slicedLine.join(text)
+            this._lines[position.line] = newLine
+            return { line: position.line, text: slicedLine.start }
+        }
     }
 
     /**
@@ -97,4 +139,50 @@ export default class TextDataStructure {
         return new SlicedText(start, end)
     }
 
+    /**
+     * 
+     * @param {SlicedText} slicedLine 
+     * @param {String} text 
+     * @returns 
+     */
+    _getLinesToInsert(slicedLine, text) {
+        const linesToInsert = [slicedLine.start]
+        const linesInTextToInsert = text.split('\n')
+        const lastLinebeforeMerge = linesInTextToInsert[linesInTextToInsert.length - 1]
+        linesInTextToInsert[linesInTextToInsert.length - 1] = `${lastLinebeforeMerge}${slicedLine.end}`
+        linesToInsert.push(...linesInTextToInsert)
+        return { linesToInsert: linesToInsert, lastLineBeforeMerge: lastLinebeforeMerge }
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     */
+    _insertNewLine(position) {
+        const line = this._getLineAtIndex(position.line)
+        const slicedLine = this._splitLine(line, position.column)
+        const linesUpTo = this._lines.slice(0, position.line)
+        this._insertNewLines([slicedLine.start, slicedLine.end], linesUpTo)
+        this._joinLinesBackTogether(position, linesUpTo)
+        return { line: linesUpTo.length - 1, text: '' }
+    }
+
+    /**
+     * 
+     * @param {[String]} linesToInsert
+     * @param {[]} linesUpTo 
+     */
+    _insertNewLines(linesToInsert, linesUpTo) {
+        linesUpTo.push(...linesToInsert);
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     * @param {[]} linesUpTo 
+     */
+    _joinLinesBackTogether(position, linesUpTo) {
+        const linesAfter = this._lines.slice(position.line + 1, this._lines.length)
+        this._lines = linesUpTo.concat(linesAfter)
+    }
 }

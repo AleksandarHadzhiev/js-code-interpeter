@@ -150,6 +150,7 @@ export default class LinesLoader {
             if (isSameIndex && isSameElement && isSameLine) {
                 const lineSelector = new LineSelector(event, this.contentElement)
                 lineSelector.selectLine()
+                document.getElementById('writer').focus()
             }
         })
         return lineElement
@@ -197,7 +198,6 @@ export default class LinesLoader {
             this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
             this.reloadDisplayedLines()
             this.previousLastVisibleLine = this.lastVisibleLine
-            this.textDataStructure.insertText({ "line": 1, "column": "1" }, "a")
         }
     }
 

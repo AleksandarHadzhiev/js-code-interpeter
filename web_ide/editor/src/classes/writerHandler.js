@@ -2,18 +2,19 @@ import SearchReplaceHandler from "./searchReplace/searchReplaceHandler.js"
 import { findCaretCurrentPositionInText } from "./calculators/caretLeftOffsetCalculator.js"
 import CaretBuilder from "./selectionMechanisms/caretBuilder.js"
 import CodeChangesHistoryHandler from "./codeChangesHistoryHandler.js"
+import TextDataStructure from "../DataStructures/TextDataStructure.js"
 
 export default class CodeWriter {
     /**
      * 
-     * @param {String} textToWorkWith 
+     * @param {TextDataStructure} textDataStructure
      * @param {HTMLElement} contentElement 
      * @param {SearchReplaceHandler} searchReplaceHandler 
      * @param {CaretBuilder} caretBuilder 
      * @param {CodeChangesHistoryHandler} codeChangesHistoryHandler 
      */
-    constructor(textToWorkWith, contentElement, searchReplaceHandler, caretBuilder, codeChangesHistoryHandler) {
-        this.textToWorkWith = textToWorkWith
+    constructor(textDataStructure, contentElement, searchReplaceHandler, caretBuilder, codeChangesHistoryHandler) {
+        this.textDataStructure = textDataStructure
         this.contentElement = contentElement
         this.searchReplaceHandler = searchReplaceHandler
         this.caret = document.getElementById('caret')
@@ -48,20 +49,21 @@ export default class CodeWriter {
      * @param {{text: String, starting: Number, ending: Number}} selectedText
      */
     insertText(textToInsert, selectedText) {
-        this.codeChangesHistoryHandler.updateFirstPositionOfCaret()
-        if (selectedText != null) {
-            this._replaceTextBetweenIndexes(selectedText, textToInsert)
-        }
-        else {
-            const indexInText = findCaretCurrentPositionInText(this.caret, this.textToWorkWith, this.contentElement)
-            const textBefore = this.textToWorkWith.substring(0, indexInText)
-            const textAfter = this.textToWorkWith.substring(indexInText, this.textToWorkWith.length)
-            const newIndexForCaret = indexInText + textToInsert.length
-            this.textToWorkWith = `${textBefore}${textToInsert}${textAfter}`
-            this.searchReplaceHandler.updateText(this.textToWorkWith)
-            this._moveCaretOneIndexFurther(newIndexForCaret)
-        }
-        this.codeChangesHistoryHandler.insertChange(this.textToWorkWith)
+        // this.codeChangesHistoryHandler.updateFirstPositionOfCaret()
+        // if (selectedText != null) {
+        //     this._replaceTextBetweenIndexes(selectedText, textToInsert)
+        // }
+        // else {
+        //     const indexInText = findCaretCurrentPositionInText(this.caret, this.textToWorkWith, this.contentElement)
+        //     const textBefore = this.textToWorkWith.substring(0, indexInText)
+        //     const textAfter = this.textToWorkWith.substring(indexInText, this.textToWorkWith.length)
+        //     const newIndexForCaret = indexInText + textToInsert.length
+        //     this.textToWorkWith = `${textBefore}${textToInsert}${textAfter}`
+        //     this.searchReplaceHandler.updateText(this.textToWorkWith)
+        //     this._moveCaretOneIndexFurther(newIndexForCaret)
+        // }
+        // this.codeChangesHistoryHandler.insertChange(this.textToWorkWith)
+        const indexInText = findCaretCurrentPositionInText(this.caret, this.textToWorkWith, this.contentElement)
     }
 
     /**

@@ -12,6 +12,9 @@ import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
+import { TextEditsObserver } from "./TextEditsObserver.js";
+import { getPosition } from "../functions/textOperations.js";
+import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 
 export default class OepenedFile {
 
@@ -73,6 +76,7 @@ export default class OepenedFile {
         this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
         this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
         this.fileContent = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(this.fileName))
+        this.editsObserver = new TextEditsObserver()
         this.codeLoader = new CodeLoader(
             this.screen, this.screenHeight, this.loaderElementResizeObserver, this.lineNumerationElement, this.lineContentElement, this.lineContentResizeObserver
         )
@@ -88,6 +92,32 @@ export default class OepenedFile {
             resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
+        this.editsObserver.setTrigger(this.fileContent)
+        document.getElementById('writer').addEventListener('input', (e) => {
+            if (e.data !== null) {
+                const position = getPosition(this.fileContent.lines())
+                const edit = this.editsObserver.notify(e.data, position)
+                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
+                const caret = document.getElementById('caret')
+                caret.style = `top: ${calculateTopOffset(edit.line)}px; left: ${leftOffset}px;`
+                this.reload()
+            }
+        })
+
+        document.getElementById('writer').addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === "enter") {
+                // Line insertion
+                const position = getPosition(this.fileContent.lines())
+                const edit = this.editsObserver.notify('\n', position)
+                // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
+                // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
+                const caret = document.getElementById('caret')
+                const topOffset = calculateTopOffset(edit.line)
+                caret.style = `top: ${topOffset}px; left: ${0}px;`
+                this.reload()
+                console.log(this.fileContent)
+            }
+        })
         this._setUpListeners()
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)

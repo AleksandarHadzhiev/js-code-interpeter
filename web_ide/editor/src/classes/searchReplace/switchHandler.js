@@ -1,3 +1,4 @@
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
 import { BarHorizontalHandler, BarVerticalHandler } from "../scrollingMechanisms/BarHandler.js"
 import ContentScrollingHandler from "../scrollingMechanisms/ContentScrollingHandler.js"
@@ -108,7 +109,7 @@ export default class SwitchHandler {
         let highlighterElement = document.getElementById(`${lineId}-highlighter`)
         const textBeforeSearch = lines.pop()
         const leftOffset = calculateWidthForText(this.content, textBeforeSearch)
-        let topOffset = lineId * 28.8
+        let topOffset = calculateTopOffset(lineId)
         if (highlighterElement == null) {
             const percentage = (topOffset / this.loaderHandler.height) * 100
             this.loaderHandler.scrollWithPercentage(percentage)
@@ -120,7 +121,7 @@ export default class SwitchHandler {
         const lineHighlighter = this._buildLineHighlighter(lineId, topOffset)
         const widths = this._calculateWidthsLine()
         widths.forEach((width, index) => {
-            let coordinates = new Coordinates(width, 0, index * 28.8)
+            let coordinates = new Coordinates(width, 0, calculateTopOffset(index))
             if (index == 0) {
                 coordinates = new Coordinates(width, leftOffset, 0)
             }

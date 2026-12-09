@@ -3,6 +3,7 @@ import LinesLoader from "../scrollingMechanisms/LinesLoader.js";
 import SwitchHandler from "./switchHandler.js";
 import Coordinates from "./coordinates.js";
 import { findCaretCurrentPositionInText } from "../calculators/caretLeftOffsetCalculator.js";
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js";
 
 export default class SearchHandler {
     /**
@@ -195,7 +196,7 @@ export default class SearchHandler {
                 const textBefore = text.substring(0, match.index)
                 let lineId = textBefore.split('\n').length - 1
                 lineId = this.firstVisibleLine + lineId
-                const topOffset = lineId * 28.8
+                const topOffset = calculateTopOffset(lineId)
                 const lineHighlighter = this._buildLineHighlighter(lineId, topOffset)
                 const lineElement = document.getElementById(String(lineId))
                 lineElement.offsetWidth
@@ -203,7 +204,7 @@ export default class SearchHandler {
                 const widthForFirstLine = calculateWidthForText(this.lineContent, lineElement.textContent)
                 const leftOffset = widthForFirstLine - widths[0]
                 widths.forEach((width, index) => {
-                    let coordinates = new Coordinates(width, leftOffset, index * 28.8)
+                    let coordinates = new Coordinates(width, leftOffset, calculateTopOffset(index))
                     if (index != 0) coordinates.left = 0
                     const higlight = this._buildHighlight(coordinates, lineHighlighter)
                     lineHighlighter.appendChild(higlight)
@@ -269,7 +270,7 @@ export default class SearchHandler {
     _highlightTextForLine(lineELement, textToSearchFor, width) {
         const lineText = lineELement.textContent.toLowerCase()
         const lineId = lineELement.id
-        const topOffset = lineId * 28.8
+        const topOffset = calculateTopOffset(lineId)
         const matchesOnLine = lineText.matchAll(textToSearchFor)
         const lineHighlighter = this._buildLineHighlighter(lineId, topOffset)
         matchesOnLine.forEach((match, index) => {

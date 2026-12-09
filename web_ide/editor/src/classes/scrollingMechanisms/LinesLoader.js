@@ -198,7 +198,6 @@ export default class LinesLoader {
             this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
             this.reloadDisplayedLines()
             this.previousLastVisibleLine = this.lastVisibleLine
-            this.textDataStructure.insertText({ "line": 1, "column": "1" }, "a")
         }
     }
 

@@ -1,4 +1,5 @@
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 import MarkedPoint from "./MarkedPoint.js"
 import { MousePosition } from "./enums.js"
 
@@ -16,7 +17,7 @@ export default class CaretBuilder {
         const caretElement = this._buildCaret()
         const lineElement = document.getElementById(String(lineId))
         const left = calculateWidthForText(contentElement, lineElement.textContent)
-        caretElement.style = `top: ${lineId * 28.8}px; left: ${left}px;`
+        caretElement.style = `top: ${calculateTopOffset(lineId)}px; left: ${left}px;`
         this.caretPlacer.prepend(caretElement)
         caretElement.dispatchEvent(new Event('moved'))
     }
@@ -94,7 +95,7 @@ export default class CaretBuilder {
         const lineId = lines.length - 1
         const text = lines[lineId]
         const left = calculateWidthForText(contentElement, text)
-        caretElement.style = `top: ${lineId * 28.8}px; left: ${left}px;`
+        caretElement.style = `top: ${calculateTopOffset(lineId)}px; left: ${left}px;`
         this.caretPlacer.prepend(caretElement)
         caretElement.dispatchEvent(new Event('moved'))
     }

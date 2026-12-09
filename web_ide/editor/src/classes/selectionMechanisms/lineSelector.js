@@ -1,4 +1,5 @@
 import CaretBuilder from "./caretBuilder.js"
+import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 
 export default class LineSelector {
     /**
@@ -38,7 +39,7 @@ export default class LineSelector {
     selectLineForClickOnEmptySpace(lineId, contentElement) {
         const caretBuilder = new CaretBuilder()
         const selector = this._buildSelector()
-        this._positionSelectorBasedonTarget(selector, lineId * 28.8)
+        this._positionSelectorBasedonTarget(selector, calculateTopOffset(lineId))
         caretBuilder.buildCaretForLineSelectionOnClickingEmptySpace(lineId, contentElement)
         this.contentElement.prepend(selector)
     }

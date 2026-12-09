@@ -1,6 +1,7 @@
 import ScrollOnCaretMovement from "./scrollingMechanisms/scrollOnCaretMovement.js"
 import calculateWidthForText from "./calculators/widthOfTextCalculator.js"
 import turnWidthToIndexForText from "./calculators/offsetToTextCalculator.js"
+import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js"
 
 export default class CaretMover {
 
@@ -311,7 +312,7 @@ export default class CaretMover {
     }
 
     _moveCaretDownALine(topOffset) {
-        if (topOffset < 2000 * 28.8) {
+        if (topOffset < calculateTopOffset(2000)) {
             const lineId = Math.round(topOffset / 28.8)
             const newLineId = lineId + 1
             const lineElement = document.getElementById(String(newLineId))
@@ -328,7 +329,7 @@ export default class CaretMover {
         if (lastVisibleLine - newLineId <= 5 && lastVisibleLine - newLineId > 0) {
             const difference = lastVisibleLine - lineId
             const lines = 5 - difference
-            this.scroller.updateTopOffset(lines * 28.8)
+            this.scroller.updateTopOffset(calculateTopOffset(lines))
         }
     }
 }

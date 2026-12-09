@@ -112,7 +112,6 @@ export default class OepenedFile {
                 // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
                 this._repositionCarot(edit, 0)
                 this.reload()
-                console.log(this.fileContent)
             }
             else if (e.key.toLowerCase() === "backspace") {
                 const position = getPosition(this.fileContent.lines())

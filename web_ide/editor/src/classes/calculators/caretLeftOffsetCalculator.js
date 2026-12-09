@@ -75,14 +75,13 @@ export function findCaretCurrentPositionInTextV2(caret, lines, content) {
         if (lineId != 0) {
             const lineText = lines[lineId]
             const fullTextWidth = calculateWidthForText(content, lineText)
-            indexInLine = turnWidthToIndexForText(leftOffset, fullTextWidth, lineText.length)
+            indexInLine = fullTextWidth > 0 ? turnWidthToIndexForText(leftOffset, fullTextWidth, lineText.length) : fullTextWidth
         }
         else {
             const lineText = lines[lineId]
             const fullTextWidth = calculateWidthForText(content, lineText)
-            indexInLine = turnWidthToIndexForText(leftOffset, fullTextWidth, lineText.length)
+            indexInLine = fullTextWidth > 0 ? turnWidthToIndexForText(leftOffset, fullTextWidth, lineText.length) : fullTextWidth
         }
     }
-
     return { "line": lineId, "column": indexInLine }
 }

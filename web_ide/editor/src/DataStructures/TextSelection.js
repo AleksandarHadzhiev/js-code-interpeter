@@ -18,15 +18,20 @@ export class TextSelectionRnage {
      * @param {HTMLElement} contentElement 
      */
     reformIntoToPosition(contentElement) {
-        let line = this.startingSelectionPosition.lineId
-        let text = this.startingSelectionPosition.fullText
+        const startingPoint = this._turnPointIntoPosition(this.startingSelectionPosition, contentElement)
+        const endingPoint = this._turnPointIntoPosition(this.endingSelectionPosition, contentElement)
+    }
+
+    /**
+     * 
+     * @param {StartingPoint} point 
+     * @param {HTMLElement} contentElement
+     */
+    _turnPointIntoPosition(point, contentElement) {
+        let line = point.lineId
+        let text = point.fullText
         let fullWidth = calculateWidthForText(contentElement, text)
-        let column = turnWidthToIndexForText(this.startingSelectionPosition.leftOffset, fullWidth, text.length)
-        console.log(line, column)
-        line = this.endingSelectionPosition.lineId
-        text = this.endingSelectionPosition.fullText
-        fullWidth = calculateWidthForText(contentElement, text)
-        column = turnWidthToIndexForText(this.endingSelectionPosition.leftOffset, fullWidth, text.length)
-        console.log(line, column)
+        let column = turnWidthToIndexForText(point.leftOffset, fullWidth, text.length)
+        return { line: line, column: column }
     }
 }

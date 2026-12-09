@@ -99,8 +99,6 @@ export default class OepenedFile {
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (start && end)
                 if (e.data !== null) {
-                    console.log(start)
-                    console.log(end)
                     const selectionRange = new TextSelectionRnage(start, end)
                     selectionRange.reformIntoToPosition(this.contentElement)
                     const position = getPosition(this.fileContent.lines())

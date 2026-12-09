@@ -97,15 +97,17 @@ export default class OepenedFile {
         document.getElementById('writer').addEventListener('input', (e) => {
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
-
             if (e.data !== null) {
+                let positionRange = null
                 if (start && end) {
                     const selectionRange = new TextSelectionRnage(start, end)
-                    const positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
-                    console.log(positionRange)
+                    positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
-                const position = getPosition(this.fileContent.lines())
-                const edit = this.editsObserver.notify(e.data, position)
+                else {
+                    const position = getPosition(this.fileContent.lines())
+                    positionRange = { start: position, end: null }
+                }
+                const edit = this.editsObserver.notify(e.data, positionRange)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()

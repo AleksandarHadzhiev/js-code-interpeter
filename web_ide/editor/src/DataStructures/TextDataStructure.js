@@ -231,22 +231,17 @@ export default class TextDataStructure {
      * @param {String} text 
      */
     editOnTextSelection(postionRange, text) {
+        const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
+        const { linesAfter, linesAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
         if (text === "backspace") {
-            // Easier just remove
-            const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
-            const { linesAfter, linesAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
             linesUpTo[linesUpTo.length - 1] += linesAfterMerge
             this._lines = linesUpTo.concat(linesAfter)
             return { line: postionRange.start.line, text: lineBeforeMerge }
         }
         else {
             console.log("HMM")
-            const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
-            const { linesAfter, linesAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
             if (text.includes('\n')) {
-                const textAsLines = text.split('\n')
-                const firstLine = textAsLines[0]
-                linesUpTo[linesUpTo.length - 1] += firstLine
+                const textAsLines = this._temp(text, linesUpTo)
                 const textToSpot = linesUpTo[linesUpTo.length - 1]
                 textAsLines[textAsLines.length - 1] += linesAfterMerge
                 const linesAfterText = linesUpTo.concat(textAsLines)
@@ -254,10 +249,12 @@ export default class TextDataStructure {
                 return { line: postionRange.start.line, text: textToSpot }
             }
             else {
-                linesUpTo[linesUpTo.length - 1] += text
+                const textAsLines = this._temp(text, linesUpTo)
+                const textToSpot = linesUpTo[linesUpTo.length - 1]
                 linesUpTo[linesUpTo.length - 1] += linesAfterMerge
-                this._lines = linesUpTo.concat(linesAfter)
-                return { line: postionRange.start.line, text: lineBeforeMerge }
+                const linesAfterText = linesUpTo.concat(textAsLines)
+                this._lines = linesAfterText.concat(linesAfter)
+                return { line: postionRange.start.line, text: textToSpot }
             }
         }
     }
@@ -285,5 +282,16 @@ export default class TextDataStructure {
         const line = this._lines[lineUpTo]
         const sliced = this._splitLine(line, position.column)
         return { linesAfter: linesAfter, linesAfterMerge: sliced.end }
+    }
+
+    /**
+     * 
+     * @param {String} text 
+     * @param {[String]} linesUpTo 
+     */
+    _temp(text, linesUpTo) {
+        const textAsLines = text.split('\n')
+        linesUpTo[linesUpTo.length - 1] += textAsLines.shift()
+        return textAsLines
     }
 }

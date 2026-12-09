@@ -16,7 +16,7 @@ import { TextEditsObserver } from "./TextEditsObserver.js";
 import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
-
+import { clearMarker } from "../functions/textOperations.js";
 export default class OepenedFile {
 
     /**
@@ -97,38 +97,55 @@ export default class OepenedFile {
         document.getElementById('writer').addEventListener('input', (e) => {
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
-
             if (e.data !== null) {
+                let positionRange = null
                 if (start && end) {
                     const selectionRange = new TextSelectionRnage(start, end)
-                    const positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
-                    console.log(positionRange)
+                    positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
-                const position = getPosition(this.fileContent.lines())
-                const edit = this.editsObserver.notify(e.data, position)
+                else {
+                    const position = getPosition(this.fileContent.lines())
+                    positionRange = { start: position, end: null }
+                }
+                const edit = this.editsObserver.notify(e.data, positionRange)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
+
+            if (start) {
+                clearMarker()
+            }
         })
 
         document.getElementById('writer').addEventListener('keydown', (e) => {
-            if (e.key.toLowerCase() === "enter") {
-                // Line insertion
+            const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
+            const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
+            let positionRange = null
+            if (start && end) {
+                const selectionRange = new TextSelectionRnage(start, end)
+                positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
+            }
+            else {
                 const position = getPosition(this.fileContent.lines())
-                const edit = this.editsObserver.notify('\n', position)
+                positionRange = { start: position, end: null }
+            }
+            console.log(positionRange)
+            if (e.key.toLowerCase() === "enter") {
+                const edit = this.editsObserver.notify('\n', positionRange)
                 // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
                 // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
                 this._repositionCarot(edit, 0)
                 this.reload()
             }
             else if (e.key.toLowerCase() === "backspace") {
-                const position = getPosition(this.fileContent.lines())
-                const edit = this.editsObserver.notify('backspace', position)
-                console.log(edit)
+                const edit = this.editsObserver.notify('backspace', positionRange)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
+            }
+            if (start && !e.ctrlKey) {
+                clearMarker()
             }
         })
 

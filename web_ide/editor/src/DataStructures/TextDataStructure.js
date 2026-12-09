@@ -1,4 +1,4 @@
-import { Position } from "./TextPosition.js"
+import { Position, TextPositionRange } from "./TextPosition.js"
 
 class SlicedText {
     constructor(start, end) {
@@ -223,5 +223,75 @@ export default class TextDataStructure {
         this._joinLinesBackTogether(position, linesUpTo)
         this.lastLine = this._lines.length
         return { line: position.line - 1, text: lineBeforeMerge }
+    }
+
+    /**
+     * 
+     * @param {TextPositionRange} postionRange 
+     * @param {String} text 
+     */
+    editOnTextSelection(postionRange, text) {
+        const { linesUpTo, lineBeforeMerge } = this._sliceToStartTextPostion(postionRange.start)
+        const { linesAfter, lineAfterMerge } = this._sliceToEndTextPostion(postionRange.end)
+        let textToSpot = ""
+        if (text === "backspace") {
+            linesUpTo[linesUpTo.length - 1] += lineAfterMerge
+            textToSpot = lineBeforeMerge
+        }
+        else {
+            const textAsLines = this._turnTheTextToLines(text, linesUpTo)
+            textToSpot = linesUpTo[linesUpTo.length - 1]
+            this._mergeBothListsTogether(linesUpTo, textAsLines)
+            linesUpTo[linesUpTo.length - 1] += lineAfterMerge
+        }
+        this._lines = linesUpTo.concat(linesAfter)
+        return { line: postionRange.start.line, text: textToSpot }
+    }
+
+    /**
+     * 
+     * @param {Position} position 
+     */
+    _sliceToStartTextPostion(position) {
+        const lineUpTo = position.line
+        const linesUpTo = this._lines.slice(0, lineUpTo)
+        const line = this._lines[lineUpTo]
+        const sliced = this._splitLine(line, position.column)
+        linesUpTo.push(sliced.start)
+        return { linesUpTo: linesUpTo, lineBeforeMerge: sliced.start }
+    }
+
+    /**
+ * 
+ * @param {Position} position 
+ */
+    _sliceToEndTextPostion(position) {
+        const lineUpTo = position.line
+        const linesAfter = this._lines.slice(lineUpTo + 1, this._lines.length)
+        const line = this._lines[lineUpTo]
+        const sliced = this._splitLine(line, position.column)
+        return { linesAfter: linesAfter, lineAfterMerge: sliced.end }
+    }
+
+    /**
+     * 
+     * @param {String} text 
+     * @param {[String]} linesUpTo 
+     */
+    _turnTheTextToLines(text, linesUpTo) {
+        const textAsLines = text.split('\n')
+        linesUpTo[linesUpTo.length - 1] += textAsLines.shift()
+        return textAsLines
+    }
+
+    /**
+     * 
+     * @param {[String]} linesUpTo 
+     * @param {[String]} textAsLines 
+     */
+    _mergeBothListsTogether(linesUpTo, textAsLines) {
+        textAsLines.forEach(line => {
+            linesUpTo.push(line)
+        });
     }
 }

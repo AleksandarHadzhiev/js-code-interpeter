@@ -12,8 +12,8 @@ class Position {
 
 class SlicedText {
     constructor(start, end) {
-        this.start = start
-        this.end = end
+        this._start = start
+        this._end = end
     }
 
     /**
@@ -22,8 +22,10 @@ class SlicedText {
      * @returns {String} 
      */
     join(text) {
-        return `${this.start}${text}${this.end}`
+        return `${this._start}${text}${this._end}`
     }
+
+    get start() { return this._start }
 }
 
 export default class TextDataStructure {
@@ -64,8 +66,8 @@ export default class TextDataStructure {
         // Make sure it is in actual line of the text
         if (position.line < 0 || position.line > this.lastLine) return false
         // Simple text insertion is just adding text at certain poistion.
-        this._insertTextByTyping(position, text)
-
+        const slicedLine = this._insertTextByTyping(position, text)
+        return `${slicedLine.start}${text}`
     }
 
     /**
@@ -78,6 +80,7 @@ export default class TextDataStructure {
         const slicedLine = this._splitLine(line, position.column)
         const newLine = slicedLine.join(text)
         this._lines[position.line] = newLine
+        return slicedLine
     }
 
     /**

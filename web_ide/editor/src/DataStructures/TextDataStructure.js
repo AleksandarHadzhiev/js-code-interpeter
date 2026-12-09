@@ -1,14 +1,4 @@
-class Position {
-    /**
-     * 
-     * @param {Number} line 
-     * @param {Number} column 
-     */
-    constructor(line, column) {
-        this.line = line
-        this.column = column
-    }
-}
+import { Position } from "./TextPosition.js"
 
 class SlicedText {
     constructor(start, end) {

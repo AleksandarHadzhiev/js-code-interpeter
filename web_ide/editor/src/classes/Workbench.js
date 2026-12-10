@@ -1,11 +1,11 @@
 import ProjectFile from "./projectFile.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
-import { SplitView } from "./SplitView.js";
+import { SplitterModel } from "./SplitterMode.js";
 
 export class Workbench {
     constructor() {
         this.name = "WORKBENCH"
-        this.splits = [new SplitView()]
+        this.splits = [new SplitterModel()]
         this.activeSplit = this.splits[0]
         this.activeView = null
     }
@@ -26,7 +26,7 @@ export class Workbench {
      */
     _checkForEditorInSplits(projectFile) {
         this.splits.forEach((split) => {
-            const editor = split.focusEditor(projectFile)
+            const editor = split.openSplitter(projectFile)
             if (editor) this.activeView = editor
         })
         return this.activeView
@@ -37,7 +37,8 @@ export class Workbench {
     * @param {ProjectFile} projectFile 
     */
     openNewSplit(projectFile) {
-        const split = new SplitView()
+        const split = new SplitterModel()
+        split.openSplitter(projectFile)
         this.splits.push(split)
         this.activeSplit = split
         return this.activeSplit

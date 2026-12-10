@@ -99,7 +99,7 @@ export default class OepenedFile {
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (e.data !== null) {
                 let positionRange = null
-                if (start && end && checkIfThereIsMarker()) {
+                if (start && end) {
                     const selectionRange = new TextSelectionRnage(start, end)
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }

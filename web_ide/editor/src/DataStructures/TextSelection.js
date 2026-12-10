@@ -43,7 +43,7 @@ export class TextSelectionRnage {
         let line = point.lineId
         let text = point.fullText
         let fullWidth = calculateWidthForText(contentElement, text)
-        let column = turnWidthToIndexForText(point.leftOffset, fullWidth, text.length)
+        let column = turnWidthToIndexForText(point.leftOffset, fullWidth, text.length - 1)
         return { line: line, column: column }
     }
 

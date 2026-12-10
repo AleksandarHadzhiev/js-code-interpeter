@@ -12,10 +12,10 @@ export class WorkbenchModel {
      * @param {ProjectFile} projectFile
      */
     openEditor(projectFile) {
-        const editor = this.workbench.openEditor(projectFile)
-        console.log(editor)
-        openNewSplit(this.element)
-        // openEditor(this.element)
+        // const editor = this.workbench.openEditor(projectFile)
+        // console.log(editor)
+        // openNewSplit(this.element)
+        // // openEditor(this.element)
     }
 
     /**

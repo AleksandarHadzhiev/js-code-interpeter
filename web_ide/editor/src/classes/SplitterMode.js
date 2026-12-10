@@ -10,13 +10,14 @@ export class SplitterModel {
 
     /**
      * @param {ProjectFile} projectFile
+     * @param {String} backgroundColor 
      */
-    openSplitter(projectFile) {
+    openSplitter(projectFile, backgroundColor) {
         if (!this.splitter) {
-            this.splitView = new SplitView()
+            this.splitView = new SplitView(backgroundColor)
             this.splitter = new Splitter()
         }
         this.splitter.focusEditor(projectFile)
-        this.splitView.focusEditor(projectFile)
+        return this.splitView
     }
 }

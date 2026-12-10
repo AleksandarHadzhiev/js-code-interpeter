@@ -1,26 +1,23 @@
-import ProjectFile from "./projectFile.js"
-import TextDataStructure from "../DataStructures/TextDataStructure.js"
-import { CodeEditor } from "./codeEditor.js"
-
 export class SplitView {
-    constructor() {
-        this.editors = new Map()
-        this.currentEditor = null
-    }
-
     /**
      * 
-     * @param {ProjectFile} projectFile 
-     * @returns {TextDataStructure}
+     * @param {String} backgroundColor 
      */
-    focusEditor(projectFile) {
-        if (this.editors.get(projectFile.name) == null) {
-            this.currentEditor = new CodeEditor().focusEditor(projectFile)
-            this.editors.set(projectFile.name, this.currentEditor)
-        }
-        else {
-            this.currentEditor = this.editors.get(projectFile.name)
-        }
-        return this.currentEditor
+    constructor(backgroundColor) {
+        // What should the view do??
+        // 1. It should get the sizes which the split can take.
+        // 2. It should update the sizes to the element its related to.
+        this.heightInPercentage = 100
+        this.widthInPercentage = 100
+        this.backgroundColor = backgroundColor
+        this._id = ""
     }
+
+    set id(id) {
+        this._id = id
+    }
+
+    get id() { return this._id }
+
+
 }

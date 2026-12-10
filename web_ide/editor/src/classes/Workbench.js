@@ -1,6 +1,7 @@
 import ProjectFile from "./projectFile.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { SplitterModel } from "./SplitterMode.js";
+import { SplitView } from "./SplitView.js";
 
 export class Workbench {
     constructor() {
@@ -35,12 +36,14 @@ export class Workbench {
     /**
     * 
     * @param {ProjectFile} projectFile 
+    * @returns {SplitView}
     */
     openNewSplit(projectFile) {
         const split = new SplitterModel()
-        split.openSplitter(projectFile)
         this.splits.push(split)
-        this.activeSplit = split
+        console.log(this.splits)
+        const backgroundColor = this.splits.length % 2 ? "red" : "blue"
+        this.activeSplit = split.openSplitter(projectFile, backgroundColor)
         return this.activeSplit
     }
 

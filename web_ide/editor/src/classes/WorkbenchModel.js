@@ -16,4 +16,14 @@ export class WorkbenchModel {
         console.log(editor)
         openEditor(this.element)
     }
+
+    /**
+     * @param {ProjectFile} projectFile
+     */
+    openSplit(projectFile) {
+        // const editor = this.workbench.openEditor(projectFile)
+        // console.log(editor)
+        // openEditor(this.element)
+        console.log(projectFile)
+    }
 }

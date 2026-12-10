@@ -1,4 +1,3 @@
-import CodePanel from "./codePanel.js";
 import ProjectFile from "./projectFile.js";
 import { WorkbenchModel } from "./WorkbenchModel.js";
 
@@ -8,7 +7,6 @@ export default class FileLoaderObserver {
      * @param {WorkbenchModel} workbench 
      */
     constructor(workbench) {
-        // this.codePanel = codePanel
         this.workbench = workbench
     }
 
@@ -17,7 +15,14 @@ export default class FileLoaderObserver {
      * @param {ProjectFile} projectFile 
      */
     updateCodePanelOnLoadingNewFile(projectFile) {
-        // this.codePanel.updateForFile(projectFile)
         this.workbench.openEditor(projectFile)
+    }
+
+    /**
+     * 
+     * @param {ProjectFile} projectFile 
+     */
+    _tempName(projectFile) {
+        this.workbench.openSplit(projectFile)
     }
 } 

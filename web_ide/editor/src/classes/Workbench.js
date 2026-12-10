@@ -6,7 +6,7 @@ import { SplitView } from "./SplitView.js";
 export class Workbench {
     constructor() {
         this.name = "WORKBENCH"
-        this.splits = [new SplitterModel()]
+        this.splits = []
         this.activeSplit = this.splits[0]
         this.activeView = null
     }

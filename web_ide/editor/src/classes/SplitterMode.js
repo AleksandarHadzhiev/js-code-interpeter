@@ -20,4 +20,12 @@ export class SplitterModel {
         this.splitter.focusEditor(projectFile)
         return this.splitView
     }
+
+    /**
+     * 
+     * @param {Number} width 
+     */
+    _temp(width) {
+        this.splitView.setWidthInPercentage(width)
+    }
 }

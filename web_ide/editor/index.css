@@ -111,7 +111,7 @@ html::selection {
 }
 
 .workbench {
-    display: block;
+    display: flex;
     position: absolute;
     left: var(--width-for-menu);
     top: 0%;

@@ -1,6 +1,7 @@
 import { Workbench } from "./Workbench.js";
 import { openEditor, openNewSplit } from "../components/workbenchContainer.js";
 import ProjectFile from "./projectFile.js";
+import { SplitView } from "./SplitView.js";
 
 export class WorkbenchModel {
     constructor() {
@@ -22,8 +23,20 @@ export class WorkbenchModel {
      * @param {ProjectFile} projectFile
      */
     openSplit(projectFile) {
-        const split = this.workbench.openNewSplit(projectFile)
-        console.log(split)
-        openNewSplit(this.element)
+        const { splits, split } = this.workbench.openNewSplit(projectFile)
+        this._resizeSplits(splits)
+        console.log(splits)
+        openNewSplit(this.element, split)
+    }
+
+    /**
+     * 
+     * @param {[SplitView]} splits 
+     */
+    _resizeSplits(splits) {
+        const widthInPercentage = 100 / splits.length
+        splits.forEach((split) => {
+            split.widthInPercentage = widthInPercentage
+        })
     }
 }

@@ -7,17 +7,28 @@ export class SplitView {
         // What should the view do??
         // 1. It should get the sizes which the split can take.
         // 2. It should update the sizes to the element its related to.
-        this.heightInPercentage = 100
-        this.widthInPercentage = 100
+        this._heightInPercentage = 100
+        this._widthInPercentage = 100
         this.backgroundColor = backgroundColor
-        this._id = ""
+        this._element = null
     }
 
-    set id(id) {
-        this._id = id
+    /**
+     * @param {HTMLElement} element 
+     */
+    set element(element) {
+        this._element = element
     }
 
-    get id() { return this._id }
+    get element() { return this._element }
 
-
+    set widthInPercentage(width) {
+        this._widthInPercentage = width
+        this._element.style = `
+            width: ${width}%; 
+            height: ${this._heightInPercentage}%; 
+            border: white 2px solid;
+            background-color: ${this.backgroundColor};
+            `
+    }
 }

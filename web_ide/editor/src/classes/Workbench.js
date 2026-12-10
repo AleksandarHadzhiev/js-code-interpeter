@@ -36,15 +36,14 @@ export class Workbench {
     /**
     * 
     * @param {ProjectFile} projectFile 
-    * @returns {SplitView}
+    * @returns {{ splits: [SplitView], split: SplitView }}
     */
     openNewSplit(projectFile) {
         const split = new SplitterModel()
         this.splits.push(split)
-        console.log(this.splits)
         const backgroundColor = this.splits.length % 2 ? "red" : "blue"
         this.activeSplit = split.openSplitter(projectFile, backgroundColor)
-        return this.activeSplit
+        return { splits: this.splits, split: this.activeSplit }
     }
 
 }

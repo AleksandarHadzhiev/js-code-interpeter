@@ -10,15 +10,16 @@ export default class LineBUilder {
     /**
      * 
      * @param {Number} index 
+     * @param {Number} id 
      * @returns {HTMLElement}
      */
-    buildLine(index) {
-        let lineElement = document.getElementById(`${index}`)
+    buildLine(index, id) {
+        let lineElement = document.getElementById(`${index}-${id}`)
         if (lineElement)
             lineElement.innerHTML = this._buildWordsForLine()
         else {
             lineElement = document.createElement('div')
-            lineElement.setAttribute('id', String(index))
+            lineElement.setAttribute('id', `${index}-${id}`)
             lineElement.innerHTML = this._buildWordsForLine()
             lineElement.classList.add('line')
         }

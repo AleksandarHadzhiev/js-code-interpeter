@@ -5,8 +5,9 @@ export class SplitView {
     /**
      * 
      * @param {String} backgroundColor 
+     * @param {Number} id 
      */
-    constructor(backgroundColor) {
+    constructor(backgroundColor, id) {
         // What should the view do??
         // 1. It should get the sizes which the split can take.
         // 2. It should update the sizes to the element its related to.
@@ -15,7 +16,8 @@ export class SplitView {
         this.backgroundColor = backgroundColor
         this._element = null
         this.items = []
-        this.activeItem = new ItemView()
+        this.activeItem = new ItemView(id)
+        this._id = id
     }
 
     /**

@@ -7,7 +7,7 @@ export class Workbench {
     constructor() {
         this.name = "WORKBENCH"
         this.splits = []
-        this.activeSplit = this.splits[0]
+        this.activeSplit = null
         this.activeView = null
     }
 
@@ -39,7 +39,8 @@ export class Workbench {
     * @returns {{ splits: [SplitterModel], split: SplitView }}
     */
     openNewSplit(projectFile) {
-        const split = new SplitterModel()
+        console.log(this.splits.length)
+        const split = new SplitterModel(this.splits.length)
         this.splits.push(split)
         const backgroundColor = this.splits.length % 2 ? "red" : "blue"
         this.activeSplit = split.openSplitter(projectFile, backgroundColor)

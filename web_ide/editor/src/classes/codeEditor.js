@@ -7,7 +7,8 @@ import ProjectFile from "./projectFile.js"
 export class CodeEditor {
     constructor() {
         // what do you need for you to make sense, you need to take the responsibilities of the OpenedFile
-        this.data = null
+        this.textStructure = null
+        this.longestLine = ""
     }
 
     /**
@@ -16,8 +17,10 @@ export class CodeEditor {
      * @returns 
      */
     focusEditor(projectFile) {
-        if (this.data == null)
-            this.data = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
+        if (this.textStructure == null) {
+            this.textStructure = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
+            this.longestLine = projectFile.longestLine
+        }
         return this
     }
 

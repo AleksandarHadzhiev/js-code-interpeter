@@ -3,9 +3,13 @@ import { Splitter } from "./Splitter.js"
 import { SplitView } from "./SplitView.js"
 
 export class SplitterModel {
-    constructor() {
+    /**
+     * @param {Number} id
+     */
+    constructor(id) {
         this.splitView = null
         this.splitter = null
+        this.id = id
     }
 
     /**
@@ -14,7 +18,7 @@ export class SplitterModel {
      */
     openSplitter(projectFile, backgroundColor) {
         if (!this.splitter) {
-            this.splitView = new SplitView(backgroundColor)
+            this.splitView = new SplitView(backgroundColor, this.id)
             this.splitter = new Splitter()
         }
         const contentToLoad = this.splitter.focusEditor(projectFile)

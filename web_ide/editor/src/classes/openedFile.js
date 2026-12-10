@@ -112,7 +112,6 @@ export default class OepenedFile {
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
-
             if (start) {
                 clearMarker()
             }
@@ -142,8 +141,6 @@ export default class OepenedFile {
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
-            }
-            if (start && !e.ctrlKey) {
                 clearMarker()
             }
         })

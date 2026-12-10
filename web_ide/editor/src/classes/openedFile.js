@@ -130,7 +130,6 @@ export default class OepenedFile {
                 const position = getPosition(this.fileContent.lines())
                 positionRange = { start: position, end: null }
             }
-            console.log(positionRange)
             if (e.key.toLowerCase() === "enter") {
                 const edit = this.editsObserver.notify('\n', positionRange)
                 // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)

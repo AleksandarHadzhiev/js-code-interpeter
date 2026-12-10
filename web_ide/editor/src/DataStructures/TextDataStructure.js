@@ -195,6 +195,9 @@ export default class TextDataStructure {
         if (position.line > 0) {
             return this._removeLine(position)
         }
+        if (position.line == 0) {
+            return { line: position.line, text: "" }
+        }
     }
 
     /**

@@ -1,17 +1,11 @@
-
-
-class CustomWorkbenchContainer extends HTMLElement {
-    constructor() {
-        super()
-        const testObject = this._buildObjectToTestResizingMechanicsWithSIdebar()
-        this.appendChild(testObject)
-    }
-
-    _buildObjectToTestResizingMechanicsWithSIdebar() {
-        const container = document.createElement('div')
-        container.style = `width: 80%; height: 80%; background-color: blue;`
-        return container
-    }
+import { CustomEditorContainer } from "./editorContainer.js"
+/**
+ * 
+ * @param {HTMLElement} workbench 
+ */
+export function openEditor(workbench) {
+    // const customEditor = new CustomEditorContainer()
+    const div = document.createElement('div')
+    div.style = `width: 100%; height: 100%; background-color:100%; border: white solid 1px;`
+    workbench.appendChild(div)
 }
-
-customElements.define('custom-workbench-container', CustomWorkbenchContainer)

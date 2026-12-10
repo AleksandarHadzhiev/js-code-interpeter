@@ -34,12 +34,14 @@ export default class LinesLoader {
     /**
      * 
      * @param {TextDataStructure} text 
+     * @param {Number} id
      */
-    loadContentForText(text) {
+    loadContentForText(text, id) {
         this.textDataStructure = text
         const linesElements = this.lineNumerationElement.childNodes
-        if (linesElements.length <= 0)
-            this._buildLines()
+        if (linesElements.length <= 0) {
+            this._buildLines(id)
+        }
         else {
             this._reloadLinesOnLoadingNewText(linesElements)
         }
@@ -76,29 +78,35 @@ export default class LinesLoader {
     }
 
 
-    _buildLines() {
+    /**
+     * 
+     * @param {Number} id 
+     */
+    _buildLines(id) {
         for (let index = this.firstVisibleLine; index < this.lastVisibleLine; index++) {
-            this._buildLineForIndex(index)
+            this._buildLineForIndex(index, id)
         }
     }
 
     /**
      * 
      * @param {Number} index 
+     * @param {Number} id 
      */
-    _buildLineForIndex(index) {
+    _buildLineForIndex(index, id) {
         const line = new Line(index, this.textDataStructure.lines())
-        this._addNumerationElementToSection(line)
-        this._addLineContentToContent(line)
+        this._addNumerationElementToSection(line, id)
+        this._addLineContentToContent(line, id)
     }
 
     /**
      * 
      * @param {Line} line 
+     * @param {Number} id 
      */
-    _addNumerationElementToSection(line) {
-        const lineNumeration = this._buildLineNumerationElementForLine(line)
-        if (document.getElementById(`numeration-${line.index}`) == null) {
+    _addNumerationElementToSection(line, id) {
+        const lineNumeration = this._buildLineNumerationElementForLine(line, id)
+        if (document.getElementById(`numeration-${line.index}-${id}`) == null) {
             this.lineNumerationElement.appendChild(lineNumeration)
         }
     }
@@ -106,12 +114,13 @@ export default class LinesLoader {
     /**
      * 
      * @param {Line} line 
+     * @param {Number} id 
      * @returns {HTMLElement}
      */
-    _buildLineNumerationElementForLine(line) {
+    _buildLineNumerationElementForLine(line, id) {
         const lineNumeration = document.createElement('span')
         lineNumeration.classList.add('numeration')
-        lineNumeration.setAttribute('id', `numeration-${line.index}`)
+        lineNumeration.setAttribute('id', `numeration-${line.index}-${id}`)
         lineNumeration.style = `top:${line.index * this.lineHeightInPixels}px;`
         lineNumeration.textContent = line.numeration
         return lineNumeration
@@ -120,10 +129,11 @@ export default class LinesLoader {
     /**
      * 
      * @param {Line} line 
+     * @param {Number} id
      */
-    _addLineContentToContent(line) {
-        const lineContent = this._buildLineWithContent(line)
-        if (document.getElementById(`${line.index}`) == null) {
+    _addLineContentToContent(line, id) {
+        const lineContent = this._buildLineWithContent(line, id)
+        if (document.getElementById(`${line.index}-${id}`) == null) {
             this.lineContentElement.appendChild(lineContent)
         }
     }
@@ -131,11 +141,12 @@ export default class LinesLoader {
     /**
      * 
      * @param {Line} line 
+     * @param {Number} id 
      * @returns {HTMLElement}
      */
-    _buildLineWithContent(line) {
+    _buildLineWithContent(line, id) {
         const builder = new LineBUilder(line.content)
-        const lineElement = builder.buildLine(line.index)
+        const lineElement = builder.buildLine(line.index, id)
         lineElement.classList.add('line-content')
         lineElement.style = `top:${line.index * this.lineHeightInPixels}px;`
         lineElement.addEventListener('mousedown', (event) => {

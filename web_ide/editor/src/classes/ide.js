@@ -7,6 +7,8 @@ import CodePanelResizer from "./codePanelResizer.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
 import ScreenResizer from "./screenResizer.js";
 import FileLoaderObserver from "./fileLoaderObserver.js";
+import WorkbenchResizer from "./WorkbenchResizer.js";
+import { WorkbenchModel } from "./WorkbenchModel.js";
 
 export default class IntegratedDevelopmentEnvironment {
     constructor() {
@@ -17,8 +19,13 @@ export default class IntegratedDevelopmentEnvironment {
         this.defaultSidebarPanelWidth = this.menuElement.offsetWidth
         this.resizeDraggerOberver = new ResizeDraggerObserver()
         this.screenResizerObserver = new ScreenResizerObserver()
-        this.codePanel = new CodePanel(this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
-        this.fileLoaderObserver = new FileLoaderObserver(this.codePanel)
+        this.workbenchModel = new WorkbenchModel()
+        this.workbenchResizer = new WorkbenchResizer(this.defaultSidebarPanelWidth, this.screenWidth)
+        // this.codePanel = new CodePanel(this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
+        this.fileLoaderObserver = new FileLoaderObserver(this.workbenchModel)
         this.sidebar = new Sidebar(this.fileLoaderObserver, this.menuElement, this.defaultSidebarPanelWidth, this.resizeDraggerOberver)
+        this.screenResizer = new ScreenResizer(this.screenResizerObserver, this.screen)
+        this.resizeDraggerOberver.addResizeListener(this.workbenchResizer)
+        this.screenResizerObserver.addScreenResizeListener(this.workbenchResizer)
     }
 }

@@ -1,8 +1,15 @@
 import CustomHorizontalScrollbar from "./scrollbars/horizontal.js"
 import CustomVerticalScrollbar from "./scrollbars/vertical.js"
-class CustomEditorContainer extends HTMLElement {
-    constructor() {
+export class CustomEditorContainer extends HTMLElement {
+    /**
+     * 
+     * @param {Number} id 
+     */
+    constructor(id) {
         super()
+        this._id = id
+        console.log(id)
+        console.log(this._id)
         const container = this._buildEditor()
         this.appendChild(container)
     }
@@ -75,13 +82,16 @@ class CustomEditorContainer extends HTMLElement {
 
     _buildLineNumeration() {
         const lineNumeration = document.createElement('div')
-        lineNumeration.setAttribute('id', 'line-numeration')
+        lineNumeration.setAttribute('class', 'line-numeration')
+        lineNumeration.setAttribute('id', `line-numeration-${this._id}`)
+
         return lineNumeration
     }
 
     _buildLineContent() {
         const lineContent = document.createElement('div')
-        lineContent.setAttribute('id', 'line-content')
+        lineContent.setAttribute('class', 'line-content-parent')
+        lineContent.setAttribute('id', `line-content-parent-${this._id}`)
         return lineContent
     }
 }

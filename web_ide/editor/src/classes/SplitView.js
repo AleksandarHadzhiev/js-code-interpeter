@@ -1,3 +1,5 @@
+import { ItemView } from "./ItemView"
+
 export class SplitView {
     /**
      * 
@@ -11,6 +13,7 @@ export class SplitView {
         this.widthInPercentage = 100
         this.backgroundColor = backgroundColor
         this._element = null
+        this.items = []
     }
 
     /**
@@ -19,6 +22,7 @@ export class SplitView {
     set element(element) {
         this._element = element
         this._updateStyle()
+        this.items.push(new ItemView(element))
     }
 
     get element() { return this._element }

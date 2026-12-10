@@ -99,7 +99,7 @@ export default class OepenedFile {
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (e.data !== null) {
                 let positionRange = null
-                if (start && end) {
+                if (start && end && checkIfThereIsMarker()) {
                     const selectionRange = new TextSelectionRnage(start, end)
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
@@ -112,7 +112,6 @@ export default class OepenedFile {
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
             }
-
             if (start) {
                 clearMarker()
             }
@@ -142,8 +141,6 @@ export default class OepenedFile {
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
-            }
-            if (start && !e.ctrlKey) {
                 clearMarker()
             }
         })

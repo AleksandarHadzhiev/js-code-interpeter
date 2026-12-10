@@ -27,7 +27,7 @@ export default class WorkbenchResizer {
     }
 
     updateScreenSizes(newWidth) {
-        this.width = newWidth - this.leftOffset
+        this.width = newWidth - this.leftOffset - this.defaultMenuWidth
         this.screenWidth = newWidth
         this.content.style = `
                 left: ${this.leftOffset + this.defaultMenuWidth}px;

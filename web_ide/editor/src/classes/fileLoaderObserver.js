@@ -1,11 +1,11 @@
 import CodePanel from "./codePanel.js";
 import ProjectFile from "./projectFile.js";
-import { Workbench } from "./Workbench.js";
+import { WorkbenchModel } from "./WorkbenchModel.js";
 
 export default class FileLoaderObserver {
     /**
      * 
-     * @param {Workbench} workbench 
+     * @param {WorkbenchModel} workbench 
      */
     constructor(workbench) {
         // this.codePanel = codePanel

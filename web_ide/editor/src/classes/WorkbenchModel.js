@@ -3,12 +3,8 @@ import { openEditor } from "../components/workbenchContainer.js";
 import ProjectFile from "./projectFile.js";
 
 export class WorkbenchModel {
-    /**
-     * 
-     * @param {Workbench} workbench 
-     */
-    constructor(workbench) {
-        this.workbench = workbench
+    constructor() {
+        this.workbench = new Workbench()
         this.element = document.getElementById('workbench')
     }
 
@@ -17,6 +13,6 @@ export class WorkbenchModel {
      */
     openEditor(projectFile) {
         this.workbench.openEditor(projectFile)
-        openEditor(this.workbench)
+        openEditor(this.element)
     }
 }

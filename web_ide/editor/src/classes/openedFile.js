@@ -99,7 +99,7 @@ export default class OepenedFile {
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (e.data !== null) {
                 let positionRange = null
-                if (start && end) {
+                if (start && end && checkIfThereIsMarker()) {
                     const selectionRange = new TextSelectionRnage(start, end)
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
@@ -122,7 +122,7 @@ export default class OepenedFile {
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             let positionRange = null
-            if (start && end) {
+            if (start && end && checkIfThereIsMarker()) {
                 const selectionRange = new TextSelectionRnage(start, end)
                 positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
             }
@@ -130,7 +130,6 @@ export default class OepenedFile {
                 const position = getPosition(this.fileContent.lines())
                 positionRange = { start: position, end: null }
             }
-            console.log(positionRange)
             if (e.key.toLowerCase() === "enter") {
                 const edit = this.editsObserver.notify('\n', positionRange)
                 // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)

@@ -17,7 +17,9 @@ export class SplitterModel {
             this.splitView = new SplitView(backgroundColor)
             this.splitter = new Splitter()
         }
-        this.splitter.focusEditor(projectFile)
+        const contentToLoad = this.splitter.focusEditor(projectFile)
+        console.log(contentToLoad)
+        this.splitView.passContent(contentToLoad)
         return this.splitView
     }
 

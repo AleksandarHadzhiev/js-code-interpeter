@@ -25,7 +25,6 @@ export class WorkbenchModel {
     openSplit(projectFile) {
         const { splits, split } = this.workbench.openNewSplit(projectFile)
         this._resizeSplits(splits)
-        console.log(splits)
         openNewSplit(this.element, split)
     }
 
@@ -37,7 +36,6 @@ export class WorkbenchModel {
 
         const widthInPercentage = 100 / splits.length
         splits.forEach((split) => {
-            console.log(split)
             split._temp(widthInPercentage)
         })
     }

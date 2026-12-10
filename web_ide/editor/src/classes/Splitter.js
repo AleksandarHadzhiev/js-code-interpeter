@@ -11,7 +11,7 @@ export class Splitter {
     /**
      * 
      * @param {ProjectFile} projectFile 
-     * @returns {TextDataStructure}
+     * @returns {CodeEditor}
      */
     focusEditor(projectFile) {
         if (this.editors.get(projectFile.name) == null) {

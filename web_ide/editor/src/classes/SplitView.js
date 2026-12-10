@@ -1,4 +1,5 @@
-import { ItemView } from "./ItemView"
+import { CodeEditor } from "./codeEditor.js"
+import { ItemView } from "./ItemView.js"
 
 export class SplitView {
     /**
@@ -14,6 +15,7 @@ export class SplitView {
         this.backgroundColor = backgroundColor
         this._element = null
         this.items = []
+        this.activeItem = new ItemView()
     }
 
     /**
@@ -22,7 +24,8 @@ export class SplitView {
     set element(element) {
         this._element = element
         this._updateStyle()
-        this.items.push(new ItemView(element))
+        this.activeItem.element = element
+        this.items.push(this.activeItem)
     }
 
     get element() { return this._element }
@@ -31,9 +34,7 @@ export class SplitView {
      * @param {Number} width 
      */
     setWidthInPercentage(width) {
-        console.log(width)
         this.widthInPercentage = width
-        console.log(this.widthInPercentage)
         if (this._element)
             this._updateStyle()
     }
@@ -45,5 +46,14 @@ export class SplitView {
             border: white 2px solid;
             background-color: ${this.backgroundColor};
             `
+    }
+
+    /**
+     * 
+     * @param {CodeEditor} editor 
+     */
+    passContent(editor) {
+        console.log(editor)
+        this.activeItem.editor = editor
     }
 }

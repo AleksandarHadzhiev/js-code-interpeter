@@ -18,7 +18,7 @@ export class CodeEditor {
     focusEditor(projectFile) {
         if (this.data == null)
             this.data = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
-        return this.data
+        return this
     }
 
 }

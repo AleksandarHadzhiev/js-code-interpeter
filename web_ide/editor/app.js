@@ -587,5 +587,5 @@
 
 import IntegratedDevelopmentEnvironment from "./src/classes/ide.js"
 
-// const ide = new IntegratedDevelopmentEnvironment()
+const ide = new IntegratedDevelopmentEnvironment()
 

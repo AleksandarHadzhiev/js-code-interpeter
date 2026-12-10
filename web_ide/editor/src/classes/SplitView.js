@@ -1,5 +1,6 @@
 import ProjectFile from "./projectFile.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js"
+import ContentPicker from "./contentPicker.js";
 
 export class SplitView {
     constructor() {

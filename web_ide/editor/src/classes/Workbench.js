@@ -1,12 +1,12 @@
 import ProjectFile from "./projectFile.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
-import ContentPicker from "./contentPicker.js";
+import { SplitView } from "./SplitView.js";
 
 export class Workbench {
     constructor() {
         this.name = "WORKBENCH"
-        this.editors = new Map()
-        this.currentEditor = null
+        this.splits = [new SplitView()]
+        this.activeView = null
     }
 
     /**
@@ -15,14 +15,20 @@ export class Workbench {
      * @returns {TextDataStructure}
      */
     openEditor(projectFile) {
-        if (this.editors.get(projectFile.name) == null) {
-            this.currentEditor = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
-            this.editors.set(projectFile.name, this.currentEditor)
-        }
-        else {
-            this.currentEditor = this.editors.get(projectFile.name)
-        }
-        return this.currentEditor
+        return this._checkForEditorInSplits(projectFile)
+    }
+
+    /**
+     * 
+     * @param {ProjectFile} projectFile 
+     * @returns {TextDataStructure}
+     */
+    _checkForEditorInSplits(projectFile) {
+        this.splits.forEach((split) => {
+            const editor = split.focusEditor(projectFile)
+            if (editor) this.activeView = editor
+        })
+        return this.activeView
     }
 
 }

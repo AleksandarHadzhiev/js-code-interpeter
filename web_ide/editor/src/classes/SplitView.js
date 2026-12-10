@@ -1,6 +1,6 @@
 import ProjectFile from "./projectFile.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js"
-import ContentPicker from "./contentPicker.js";
+import { CodeEditor } from "./codeEditor.js"
 
 export class SplitView {
     constructor() {
@@ -15,7 +15,7 @@ export class SplitView {
      */
     focusEditor(projectFile) {
         if (this.editors.get(projectFile.name) == null) {
-            this.currentEditor = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
+            this.currentEditor = new CodeEditor().focusEditor(projectFile)
             this.editors.set(projectFile.name, this.currentEditor)
         }
         else {

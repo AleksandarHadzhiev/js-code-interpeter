@@ -12,7 +12,8 @@ export class WorkbenchModel {
      * @param {ProjectFile} projectFile
      */
     openEditor(projectFile) {
-        this.workbench.openEditor(projectFile)
+        const editor = this.workbench.openEditor(projectFile)
+        console.log(editor)
         openEditor(this.element)
     }
 }

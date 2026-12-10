@@ -31,9 +31,10 @@ export default class CodeLoader {
     /**
      * @param {TextDataStructure} fileContent 
      * @param {String} longestLine 
+     * @param {Number} id
      */
-    loadContentFromFileWithName(fileContent, longestLine) {
-        this.linesLoader.loadContentForText(fileContent)
+    loadContentFromFileWithName(fileContent, longestLine, id) {
+        this.linesLoader.loadContentForText(fileContent, id)
         // this.loaderElementResizeObserver.notifyListeners(this.linesLoader.getMaxLines())
         // const width = calculateWidthForText(this.lineContentElement, longestLine) + this.bufferZoneForLineContent
         // this.lineElementResizeObserver.notifyListeners(width)

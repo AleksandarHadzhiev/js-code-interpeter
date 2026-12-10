@@ -55,7 +55,6 @@ export class SplitView {
      * @param {CodeEditor} editor 
      */
     passContent(editor) {
-        console.log(editor)
         this.activeItem.editor = editor
     }
 }

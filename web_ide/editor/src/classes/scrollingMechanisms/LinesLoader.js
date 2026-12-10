@@ -34,12 +34,14 @@ export default class LinesLoader {
     /**
      * 
      * @param {TextDataStructure} text 
+     * @param {Number} id
      */
-    loadContentForText(text) {
+    loadContentForText(text, id) {
         this.textDataStructure = text
         const linesElements = this.lineNumerationElement.childNodes
-        if (linesElements.length <= 0)
-            this._buildLines()
+        if (linesElements.length <= 0) {
+            this._buildLines(id)
+        }
         else {
             this._reloadLinesOnLoadingNewText(linesElements)
         }
@@ -76,29 +78,35 @@ export default class LinesLoader {
     }
 
 
-    _buildLines() {
+    /**
+     * 
+     * @param {Number} id 
+     */
+    _buildLines(id) {
         for (let index = this.firstVisibleLine; index < this.lastVisibleLine; index++) {
-            this._buildLineForIndex(index)
+            this._buildLineForIndex(index, id)
         }
     }
 
     /**
      * 
      * @param {Number} index 
+     * @param {Number} id 
      */
-    _buildLineForIndex(index) {
+    _buildLineForIndex(index, id) {
         const line = new Line(index, this.textDataStructure.lines())
-        this._addNumerationElementToSection(line)
+        this._addNumerationElementToSection(line, id)
         this._addLineContentToContent(line)
     }
 
     /**
      * 
      * @param {Line} line 
+     * @param {Number} id 
      */
-    _addNumerationElementToSection(line) {
+    _addNumerationElementToSection(line, id) {
         const lineNumeration = this._buildLineNumerationElementForLine(line)
-        if (document.getElementById(`numeration-${line.index}`) == null) {
+        if (document.getElementById(`numeration-${line.index}-${id}`) == null) {
             this.lineNumerationElement.appendChild(lineNumeration)
         }
     }

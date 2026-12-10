@@ -1,6 +1,6 @@
 import CustomHorizontalScrollbar from "./scrollbars/horizontal.js"
 import CustomVerticalScrollbar from "./scrollbars/vertical.js"
-class CustomEditorContainer extends HTMLElement {
+export class CustomEditorContainer extends HTMLElement {
     constructor() {
         super()
         const container = this._buildEditor()

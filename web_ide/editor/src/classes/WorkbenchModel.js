@@ -1,5 +1,5 @@
 import { Workbench } from "./Workbench.js";
-import { openEditor } from "../components/workbenchContainer.js";
+import { openEditor, openNewSplit } from "../components/workbenchContainer.js";
 import ProjectFile from "./projectFile.js";
 
 export class WorkbenchModel {
@@ -14,16 +14,16 @@ export class WorkbenchModel {
     openEditor(projectFile) {
         const editor = this.workbench.openEditor(projectFile)
         console.log(editor)
-        openEditor(this.element)
+        openNewSplit(this.element)
+        // openEditor(this.element)
     }
 
     /**
      * @param {ProjectFile} projectFile
      */
     openSplit(projectFile) {
-        // const editor = this.workbench.openEditor(projectFile)
-        // console.log(editor)
-        // openEditor(this.element)
-        console.log(projectFile)
+        const split = this.workbench.openNewSplit(projectFile)
+        console.log(split)
+        openNewSplit(this.element)
     }
 }

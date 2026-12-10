@@ -3,9 +3,11 @@ import { CustomEditorContainer } from "./editorContainer.js"
 /**
  * 
  * @param {HTMLElement} splitView 
+ * @param {Number} id
  */
-export function openEditor(splitView) {
-    const customEditor = new CustomEditorContainer()
+export function openEditor(splitView, id) {
+    console.log(splitView._id)
+    const customEditor = new CustomEditorContainer(id)
     splitView.appendChild(customEditor)
 }
 
@@ -16,7 +18,9 @@ export function openEditor(splitView) {
  */
 export function openNewSplit(workbench, splitView) {
     const split = document.createElement('div')
-    openEditor(split)
-    splitView.element = split
+    console.log(split, splitView)
+    openEditor(split, splitView._id)
     workbench.appendChild(split)
+    splitView.element = split
+
 }

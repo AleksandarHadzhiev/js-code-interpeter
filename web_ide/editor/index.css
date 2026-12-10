@@ -131,7 +131,7 @@ html::selection {
 }
 
 .editor-container {
-    position: absolute;
+    position: relative;
     background-color: black;
     width: 100%;
     height: 100%;
@@ -164,7 +164,7 @@ html::selection {
     height: 100%;
 }
 
-#line-numeration {
+.line-numeration {
     position: absolute;
     background-color: black;
     width: var(--width-for-menu);
@@ -173,7 +173,7 @@ html::selection {
     user-select: none;
 }
 
-#line-content {
+.line-content-parent {
     position: absolute;
     left: var(--width-for-menu);
     width: calc(100% - var(--width-for-menu));

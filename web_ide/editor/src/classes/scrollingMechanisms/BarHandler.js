@@ -36,6 +36,7 @@ export class BarVerticalHandler {
     updateHeights(scrollbarHeight, barHeight) {
         this.scrollbarHeight = scrollbarHeight
         this.barHeight = barHeight
+        console.log(barHeight)
         this.percentageOfScroll = (this.topOffset / this.maxTopOffset) * 100
         this.maxTopOffset = this._defineMaxTopOffsetForBar()
         this.scrollBasedOnPercentage(this.percentageOfScroll)
@@ -50,6 +51,7 @@ export class BarVerticalHandler {
      * @param {Number} percentage 
      */
     scrollBasedOnPercentage(percentage) {
+        console.log(percentage)
         const offset = this._calculateTopOffsetBasedOnPercentage(percentage)
         this.scrollWithOffset(offset)
     }
@@ -60,6 +62,7 @@ export class BarVerticalHandler {
      */
     scrollWithOffset(offset) {
         this.topOffset = offset > this.maxTopOffset ? this.maxTopOffset : offset < this.minTopOffset ? this.minTopOffset : offset
+        console.log(offset)
         this.bar.style = `top: ${this.topOffset}px;`
     }
 
@@ -68,6 +71,7 @@ export class BarVerticalHandler {
      * @param {Number} percentage 
      */
     _calculateTopOffsetBasedOnPercentage(percentage) {
+        console.log(this.maxTopOffset)
         const offset = this.maxTopOffset * (percentage / 100)
         return offset
     }

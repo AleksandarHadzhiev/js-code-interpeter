@@ -71,8 +71,10 @@ export default class VerticalScroller {
      * @param {Number} offset 
      */
     scrollWithOffset(offset) {
+        console.log(offset)
         this.loaderHandler.scrollWithOffset(offset)
         const percentage = this.loaderHandler.getPercentageOfScroll()
+        console.log(percentage)
         this.barVerticalHandler.scrollBasedOnPercentage(percentage)
         this.codeLoader.updateVisibleLinesOnVerticalScrolling(this.loaderHandler.topOffset)
     }

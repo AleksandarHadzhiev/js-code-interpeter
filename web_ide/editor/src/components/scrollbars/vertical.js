@@ -15,6 +15,7 @@ export default class CustomVerticalScrollbar {
     _buildScrollbarVertical() {
         const scrollbar = document.createElement('div')
         scrollbar.setAttribute('id', `scrollbar-vertical-${this.id}`)
+        scrollbar.classList.add(`scrollbar-vertical`)
         const bar = this._buildBarVertical()
         scrollbar.appendChild(bar)
         return scrollbar
@@ -23,6 +24,7 @@ export default class CustomVerticalScrollbar {
     _buildBarVertical() {
         const bar = document.createElement('div')
         bar.setAttribute('id', `bar-vertical-${this.id}`)
+        bar.classList.add(`bar-vertical`)
         return bar
     }
 }

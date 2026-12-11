@@ -61,17 +61,17 @@ export default class OepenedFile {
     }
 
     tunrOn() {
-        this.isInUse = true
-        this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-        this.editor.setIsInUse(this.isInUse)
+        // this.isInUse = true
+        // this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+        // this.editor.setIsInUse(this.isInUse)
     }
 
     turnOff() {
-        this.isInUse = false
-        if (this.codePanelScrollerLoader) {
-            this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-            this.editor.setIsInUse(this.isInUse)
-        }
+        // this.isInUse = false
+        // if (this.codePanelScrollerLoader) {
+        //     this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+        //     this.editor.setIsInUse(this.isInUse)
+        // }
     }
 
     _loadOpenedFile(resizeDraggerObserver, screenResizerObserver, id) {
@@ -159,6 +159,15 @@ export default class OepenedFile {
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)
         this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine, id)
+
+        writer.addEventListener('app:focus', (event) => {
+            this.triggeredId = event.detail.id
+            if (this.triggeredId == this.id)
+                this.isInUse = true
+            else this.isInUse = false
+            this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+            this.editor.setIsInUse(this.isInUse)
+        })
     }
 
     _setUpListeners() {

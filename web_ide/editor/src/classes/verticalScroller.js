@@ -26,7 +26,7 @@ export default class VerticalScroller {
         this.barVerticalHandler = new BarVerticalHandler(
             screenHeight, this.barHeight, this.barElement
         )
-        this.isInUse = true
+        this.isInUse = false
         this.barElement.addEventListener('mousedown', () => {
             this.isScrolling = true
             this.scrollbarAreaElementVertical.style.pointerEvents = "all"

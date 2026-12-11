@@ -29,7 +29,7 @@ export default class CodePanelScrollerLoader {
         this.screenHeight = screenHeight
         this.loaderHeight = 0
         this.lineContentWidth = screenWidth
-        this.isInUse = true
+        this.isInUse = false
         this.horizontalBar = document.getElementById('scrollable-area-horizontal')
         this.verticalBar = document.getElementById(`scrollable-area-vertical-${id}`)
         this.customHorizontalScrollbar = new CustomHorizontalScrollbar()

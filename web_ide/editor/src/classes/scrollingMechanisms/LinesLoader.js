@@ -20,6 +20,7 @@ export default class LinesLoader {
         this.previousLastVisibleLine = this.lastVisibleLine
         this.lineHeightInPixels = minLineHeight
         this.textDataStructure = null
+        this.id = 0
     }
 
     /**
@@ -38,6 +39,7 @@ export default class LinesLoader {
      */
     loadContentForText(text, id) {
         this.textDataStructure = text
+        this.id = id
         const linesElements = this.lineNumerationElement.childNodes
         if (linesElements.length <= 0) {
             this._buildLines(id)
@@ -160,7 +162,7 @@ export default class LinesLoader {
             const isSameLine = range.startContainer.parentElement.parentElement.offsetTop == range.endContainer.parentElement.parentElement.offsetTop
             if (isSameIndex && isSameElement && isSameLine) {
                 const lineSelector = new LineSelector(event, this.contentElement)
-                lineSelector.selectLine()
+                lineSelector.selectLine(this.id)
                 document.getElementById('writer').focus()
             }
         })

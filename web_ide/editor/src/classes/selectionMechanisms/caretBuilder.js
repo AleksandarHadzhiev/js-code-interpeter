@@ -4,9 +4,13 @@ import MarkedPoint from "./MarkedPoint.js"
 import { MousePosition } from "./enums.js"
 
 export default class CaretBuilder {
-    constructor() {
+    /**
+     * 
+     * @param {Number} id 
+     */
+    constructor(id) {
         this.caretPlacer = document.getElementById('caret-placer')
-        this.lineContentElement = document.getElementById('line-content')
+        this.lineContentElement = document.getElementById(`line-content-parent-${id}`)
     }
 
     /**

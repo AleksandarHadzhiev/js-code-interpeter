@@ -18,7 +18,6 @@ export default class LineSelector {
     selectLine(id) {
         const targetElement = this.mouseEvent.currentTarget
         const topOffset = targetElement.offsetTop
-        console.log(topOffset)
         const selector = this._buildSelector()
         this._positionSelectorBasedonTarget(selector, topOffset)
         const caretBuilder = new CaretBuilder(id)

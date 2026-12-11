@@ -53,6 +53,7 @@ export class CodeEditor {
         })
 
         writer.addEventListener('keydown', (e) => {
+
             if (this.triggeredId !== this.id) return
             if (this.contentElement == null) this.contentElement = document.getElementById(`content-${this.id}`)
 
@@ -71,9 +72,9 @@ export class CodeEditor {
             positionRange = { start: position, end: null }
             if (e.key.toLowerCase() === "enter") {
                 const edit = this.editsObserver.notify('\n', positionRange)
-                const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
-                const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
-                this._repositionCarot(edit, leftOffset)
+                // const caretPositionAfterInsert = this.editsObserver.notify('\n', positionRange)
+                // const leftOffset = calculateWidthForText(this.contentElement, edit)
+                this._repositionCarot(edit, 0)
                 this.reload()
             }
             else if (e.key.toLowerCase() === "backspace") {

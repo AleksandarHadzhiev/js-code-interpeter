@@ -45,18 +45,19 @@ export default class LinesLoader {
             this._buildLines(id)
         }
         else {
-            this._reloadLinesOnLoadingNewText(linesElements)
+            this._reloadLinesOnLoadingNewText(linesElements, id)
         }
     }
 
     /**
      * 
      * @param {Number} topOffset 
+     * @param {Number} id 
      */
-    reloadLines(topOffset) {
+    reloadLines(topOffset, id) {
         this.firstVisibleLine = Math.floor(topOffset / this.lineHeightInPixels)
         this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
-        this.loadLines()
+        this.loadLines(id)
         this.previousLastVisibleLine = this.lastVisibleLine
     }
 
@@ -73,10 +74,14 @@ export default class LinesLoader {
         this.previousLastVisibleLine = this.lastVisibleLine
     }
 
-    loadLines() {
+    /**
+     * @param {Number} id
+     */
+    loadLines(id) {
+        console.log(id)
         this.lineNumerationElement.replaceChildren()
         this.lineContentElement.replaceChildren()
-        this._buildLines()
+        this._buildLines(id)
     }
 
 
@@ -252,12 +257,12 @@ export default class LinesLoader {
         lineElement.textContent = newId + 1
     }
 
-    _updateContentForIdWithNewId(lineId, newId) {
-        const lineContent = document.getElementById(`${lineId}-${this.id}`)
+    _updateContentForIdWithNewId(lineId, newId, id) {
+        const lineContent = document.getElementById(`${lineId}-${id}`)
         const line = new Line(newId, this.textDataStructure.lines())
         const newInnerHTML = new LineBUilder(line.content)._buildWordsForLine()
         lineContent.innerHTML = newInnerHTML
-        lineContent.setAttribute('id', `${newId}-${this.id}`)
+        lineContent.setAttribute('id', `${newId}-${id}`)
         lineContent.style = `top:${newId * this.lineHeightInPixels}px;`
     }
 
@@ -270,7 +275,7 @@ export default class LinesLoader {
     _emptyLineContent(lineId, newId) {
         const lineContent = document.getElementById(`${lineId}-${this.id}`)
         lineContent.innerHTML = ""
-        lineContent.setAttribute('id', `${newId}`)
+        lineContent.setAttribute('id', `${newId}-${this.id}`)
         lineContent.style = `pointer-events: none; top:${newId * this.lineHeightInPixels}px;`
     }
 
@@ -288,14 +293,12 @@ export default class LinesLoader {
         });
     }
 
-    _reloadLinesOnLoadingNewText(linesElements) {
+    _reloadLinesOnLoadingNewText(linesElements, id) {
         linesElements.forEach((lineElement, index) => {
             const linkWithView = String(lineElement.id).replace('numeration-', '')
             const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
-            console.log(lineId)
-            console.log(newId)
             const newId = this.firstVisibleLine + index
-            this._updateContentForIdWithNewId(lineId, newId)
+            this._updateContentForIdWithNewId(lineId, newId, id)
             this._updateLineNumerationWithNewId(lineElement, newId)
         });
     }

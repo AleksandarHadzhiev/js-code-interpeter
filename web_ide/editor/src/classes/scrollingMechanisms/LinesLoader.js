@@ -78,7 +78,6 @@ export default class LinesLoader {
      * @param {Number} id
      */
     loadLines(id) {
-        console.log(id)
         this.lineNumerationElement.replaceChildren()
         this.lineContentElement.replaceChildren()
         this._buildLines(id)

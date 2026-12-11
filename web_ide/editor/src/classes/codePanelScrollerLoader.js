@@ -19,7 +19,7 @@ export default class CodePanelScrollerLoader {
      */
     constructor(id, menuWidth, lineNumerationtWidth, screenWidth, screenHeight, codeLoader, loaderHandler, lineContentElement, loaderElementResizeObserver) {
         this.id = id
-        this.editorView = document.getElementById('editor-view')
+        this.editorView = document.getElementById(`editor-view-${id}`)
         this.barVerticalWidth = 25
         this.offseLeftForScrollbar = menuWidth + this.barVerticalWidth
         this.leftOffset = menuWidth
@@ -31,10 +31,10 @@ export default class CodePanelScrollerLoader {
         this.lineContentWidth = screenWidth
         this.isInUse = true
         this.horizontalBar = document.getElementById('scrollable-area-horizontal')
-        this.verticalBar = document.getElementById('scrollable-area-vertical')
+        this.verticalBar = document.getElementById(`scrollable-area-vertical-${id}`)
         this.customHorizontalScrollbar = new CustomHorizontalScrollbar()
-        this.customVerticalScrollbar = new CustomVerticalScrollbar()
-        this.codePanelScroller = new CodePanelScroller(
+        this.customVerticalScrollbar = new CustomVerticalScrollbar(id)
+        this.codePanelScroller = new CodePanelScroller(id,
             codeLoader, loaderHandler, lineNumerationtWidth,
             loaderElementResizeObserver, lineContentElement
         )

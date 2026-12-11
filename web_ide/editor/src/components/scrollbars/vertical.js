@@ -1,8 +1,12 @@
 export default class CustomVerticalScrollbar {
+    constructor(id) {
+        this.id = id
+    }
     buildScrollableAreaVertical() {
         const scrollablearea = document.createElement('div')
         scrollablearea.classList.add('scrollable-area-vertical')
-        scrollablearea.setAttribute('id', 'scrollable-area-vertical')
+        console.log(this.id)
+        scrollablearea.setAttribute('id', `scrollable-area-vertical-${this.id}`)
         const scrollbar = this._buildScrollbarVertical()
         scrollablearea.appendChild(scrollbar)
         return scrollablearea
@@ -10,7 +14,7 @@ export default class CustomVerticalScrollbar {
 
     _buildScrollbarVertical() {
         const scrollbar = document.createElement('div')
-        scrollbar.setAttribute('id', 'scrollbar-vertical')
+        scrollbar.setAttribute('id', `scrollbar-vertical-${this.id}`)
         const bar = this._buildBarVertical()
         scrollbar.appendChild(bar)
         return scrollbar
@@ -18,7 +22,7 @@ export default class CustomVerticalScrollbar {
 
     _buildBarVertical() {
         const bar = document.createElement('div')
-        bar.setAttribute('id', 'bar-vertical')
+        bar.setAttribute('id', `bar-vertical-${this.id}`)
         return bar
     }
 }

@@ -24,7 +24,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildEditorView() {
         const editorView = document.createElement('div')
         editorView.classList.add('editor-view')
-        editorView.setAttribute('id', 'editor-view')
+        editorView.setAttribute('id', `editor-view-${this._id}`)
         const interpreterScreen = this._buildInterpeterScreen()
         // const scrollableAreaVertical = new CustomVerticalScrollbar().buildScrollableAreaVertical()
         // const scrollbarAreaHorizontal = new CustomHorizontalScrollbar().buildScrollableAreaHorizontal()

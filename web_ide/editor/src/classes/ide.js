@@ -19,9 +19,8 @@ export default class IntegratedDevelopmentEnvironment {
         this.defaultSidebarPanelWidth = this.menuElement.offsetWidth
         this.resizeDraggerOberver = new ResizeDraggerObserver()
         this.screenResizerObserver = new ScreenResizerObserver()
-        this.workbenchModel = new WorkbenchModel()
+        this.workbenchModel = new WorkbenchModel(this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
         this.workbenchResizer = new WorkbenchResizer(this.defaultSidebarPanelWidth, this.screenWidth)
-        // this.codePanel = new CodePanel(this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
         this.fileLoaderObserver = new FileLoaderObserver(this.workbenchModel)
         this.sidebar = new Sidebar(this.fileLoaderObserver, this.menuElement, this.defaultSidebarPanelWidth, this.resizeDraggerOberver)
         this.screenResizer = new ScreenResizer(this.screenResizerObserver, this.screen)

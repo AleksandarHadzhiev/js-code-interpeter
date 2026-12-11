@@ -16,13 +16,13 @@ export class SplitterModel {
      * @param {ProjectFile} projectFile
      * @param {String} backgroundColor 
      */
-    openSplitter(projectFile, backgroundColor) {
+    openSplitter(projectFile, backgroundColor, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
         if (!this.splitter) {
-            this.splitView = new SplitView(backgroundColor, this.id)
+            this.splitView = new SplitView(backgroundColor, this.id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
             this.splitter = new Splitter()
         }
         const contentToLoad = this.splitter.focusEditor(projectFile, this.id)
-        this.splitView.passContent(contentToLoad)
+        this.splitView.passContent(contentToLoad, projectFile)
         return this.splitView
     }
 

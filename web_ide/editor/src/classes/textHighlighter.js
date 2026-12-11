@@ -12,6 +12,7 @@ import ContentScrollingHandler from "./scrollingMechanisms/ContentScrollingHandl
 
 export default class TextHighlighter {
     /**
+     * @param {Number} id 
      * @param {LoaderHandler} loaderHandler 
      * @param {CodePanelScrollerLoader} codePanelScrollerLoader 
      * @param {LinesLoader} linesLoader 
@@ -24,15 +25,16 @@ export default class TextHighlighter {
      * @param {ResizeDraggerObserver} resizeDraggerObserver 
      * @param {ScreenResizerObserver} screenResizerObserver 
      */
-    constructor(loaderHandler, codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
+    constructor(id, loaderHandler, codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
+        this.id = id
         this.loaderHandler = loaderHandler
         this.codePanelScrollerLoader = codePanelScrollerLoader
-        this.placer = document.getElementById('caret-placer')
+        this.placer = document.getElementById(`caret-placer-${id}`)
         this.linesLoader = linesLoader
         this.contentElement = contentElement
         this.leftOffset = contentElement.offsetLeft
         this.mousePositionDefiner = new MousePositionDefiner(lineNumerationWidth, defaultMenuWidth, screen, screenHeight, this.leftOffset, linesLoader.maxLines)
-        this.textSelector = new TextSelector(offsetTop, this.contentElement, linesLoader.maxLines)
+        this.textSelector = new TextSelector(offsetTop, this.contentElement, linesLoader.maxLines, id)
         this.mouseYPosition = 0
         this.startingRange = null
         this.endingRange = null
@@ -82,7 +84,7 @@ export default class TextHighlighter {
         const id = range.startContainer.parentElement.parentElement.id
         const topOffset = range.startContainer.parentElement.parentElement.offsetTop
         this.startingRange = {
-            lineId: Number(id),
+            lineId: Number(id.substring(0, id.indexOf("-"))),
             topOffset: topOffset,
             leftOffset: offset,
             fullText: range.startContainer.parentElement.parentElement.textContent
@@ -124,6 +126,7 @@ export default class TextHighlighter {
             this._clearIntervals()
             this._buildMarker()
             this.textSelector.selectText(
+                this.id,
                 this.mouseYPosition,
                 this.linesLoader.firstVisibleLine,
                 this.linesLoader.lastVisibleLine,

@@ -38,11 +38,12 @@ export default class LineSelector {
 
 
     /**
+     * @param {Number} id 
      * @param {Number} lineId
      * @param {HTMLElement} contentElement
      */
-    selectLineForClickOnEmptySpace(lineId, contentElement) {
-        const caretBuilder = new CaretBuilder()
+    selectLineForClickOnEmptySpace(id, lineId, contentElement) {
+        const caretBuilder = new CaretBuilder(id)
         const selector = this._buildSelector()
         this._positionSelectorBasedonTarget(selector, calculateTopOffset(lineId))
         caretBuilder.buildCaretForLineSelectionOnClickingEmptySpace(lineId, contentElement)

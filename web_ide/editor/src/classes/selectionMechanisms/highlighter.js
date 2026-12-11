@@ -20,14 +20,16 @@ export default class Highlighter {
     /**
      * 
      * @param {HTMLElement} contentElement 
+     * @param {Number} id 
      */
-    constructor(contentElement) {
+    constructor(contentElement, id) {
         this.startingPoint = null
         this.endingRange = null
         this.endingPoint = null
         this.customMarker = new CustomContentMarker(contentElement)
         this.contentElement = contentElement
         this.lineHeight = 28.8
+        this.id = id
     }
 
     /**
@@ -41,10 +43,10 @@ export default class Highlighter {
         let topOffset = 0
         let leftOffset = 0
         let width = calculateWidthForText(this.contentElement, lines[lineOfStartingPoint])
-        this.startingPoint = new StartingPoint(lineOfStartingPoint, topOffset, leftOffset, lines[lineOfStartingPoint])
+        this.startingPoint = new StartingPoint(this.id, lineOfStartingPoint, topOffset, leftOffset, lines[lineOfStartingPoint])
         topOffset = calculateTopOffset(lineOfReleasingPoint)
         width = calculateWidthForText(this.contentElement, lines[lineOfReleasingPoint])
-        this.endingPoint = new StartingPoint(lineOfReleasingPoint, topOffset, leftOffset, lines[lineOfReleasingPoint])
+        this.endingPoint = new StartingPoint(this.id, lineOfReleasingPoint, topOffset, leftOffset, lines[lineOfReleasingPoint])
         this.customMarker.buildForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines)
     }
 
@@ -99,7 +101,7 @@ export default class Highlighter {
         let endingPoint = null
         if (lastVisibleLine > lastTextLine) {
             const lineElement = document.getElementById(lastTextLine)
-            endingPoint = new StartingPoint(
+            endingPoint = new StartingPoint(this.id,
                 lastTextLine,
                 Number(lineElement.offsetTop),
                 0,
@@ -108,7 +110,7 @@ export default class Highlighter {
         }
         else {
             let lineElementBasedOnMouuse = this._buildLineForMousePositionOnY(mouseYPositionBasedOnPage, lastVisibleLine, firstVisibleLine)
-            endingPoint = new StartingPoint(
+            endingPoint = new StartingPoint(this.id,
                 Number(lineElementBasedOnMouuse.id),
                 Number(lineElementBasedOnMouuse.offsetTop),
                 0,
@@ -182,6 +184,9 @@ export default class Highlighter {
         const commonContainer = this.endingRange.commonAncestorContainer
         const lineForEndContainer = this.endingRange.endContainer.parentElement.parentElement
         const lineForStartContainer = this.endingRange.startContainer.parentElement.parentElement
+        let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
+        let endLineId = Number(lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-')))
+
         let isSelectable = true
         if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
             return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
@@ -189,10 +194,10 @@ export default class Highlighter {
         else if (this._isSpecialCaseFromContentToEmptySpace(commonContainer)) {
             return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)
         }
-        if (isNaN(Number(lineForStartContainer.id)) == false && isNaN(Number(lineForEndContainer.id)) == false) {
+        if (isNaN(endLineId) == false && isNaN(startLineId) == false) {
             isSelectable = true
         }
-        else if (commonContainer.id !== "line-content") {
+        else if (String(commonContainer.id).includes("line-content-parent")) {
             if (isNaN(Number(commonContainer.id)) || commonContainer.id == "") {
                 isSelectable = false
             }
@@ -204,7 +209,7 @@ export default class Highlighter {
             const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
             const distanceBetweenMouseXAndStartContainerX = mouseXPosition > startContainerPoint.leftOffset ? mouseXPosition - startContainerPoint.leftOffset : startContainerPoint.leftOffset - mouseXPosition
             const distanceBetweenMouseXAndEndContainerX = mouseXPosition > endContainerPoint.leftOffset ? mouseXPosition - endContainerPoint.leftOffset : endContainerPoint.leftOffset - mouseXPosition
-            if (Number(lineForStartContainer.id) < Number(lineForEndContainer.id) && this.startingPoint.lineId == Number(lineForEndContainer.id)) {
+            if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
                 endingPoint = startContainerPoint
             }
             else if (distanceBetweenMouseLineIdAndIdOfEndLine < distanceBetweenMouseLineIdAndIdOfStartLine) {
@@ -264,7 +269,7 @@ export default class Highlighter {
         if (line) {
             const topOffset = line.offsetTop
             const width = calculateWidthForText(this.contentElement, line.textContent)
-            return new StartingPoint(
+            return new StartingPoint(this.id,
                 lineId, topOffset, width, line.textContent
             )
         }
@@ -292,6 +297,7 @@ export default class Highlighter {
     _buildPointBasedOnContainerAndOffset(container, offset) {
         let leftOffsetDTO = new CaretLeftOffsetDTO(container.parentElement, container.parentElement.offsetLeft, offset)
         let id = container.parentElement.parentElement.id
+
         let topOffset = container.parentElement.parentElement.offsetTop
         let fullText = container.parentElement.parentElement.textContent
         if (isNaN(container.id) == false) {
@@ -300,8 +306,10 @@ export default class Highlighter {
             topOffset = container.offsetTop
             fullText = container.textContent
         }
+        id = Number(id.substring(0, id.indexOf('-')))
+
         const leftOffset = calculateTotalLeftOffsetOfCaretInTheLine(leftOffsetDTO, this.contentElement)
-        return new StartingPoint(Number(id), topOffset, leftOffset, fullText)
+        return new StartingPoint(this.id, Number(id), topOffset, leftOffset, fullText)
     }
 
     /**

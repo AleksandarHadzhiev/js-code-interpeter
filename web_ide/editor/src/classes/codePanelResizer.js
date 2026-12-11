@@ -4,9 +4,10 @@ export default class CodePanelResizer {
      * @param {Number} defaultMenuWidth 
      * @param {Number} screenWidth 
      * @param {HTMLElement} screen 
+     * @param {HTMLElement} contentElement
      */
-    constructor(defaultMenuWidth, screenWidth, screen) {
-        this.content = document.getElementById('content')
+    constructor(defaultMenuWidth, screenWidth, screen, contentElement) {
+        this.content = contentElement
         this.screenWidth = screenWidth
         this.defaultMenuWidth = defaultMenuWidth
         this.defaultWidth = this.screenWidth - defaultMenuWidth

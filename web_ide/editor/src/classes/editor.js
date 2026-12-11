@@ -9,6 +9,7 @@ import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 
 export default class Editor {
     /**
+     * @param {Number} id 
      * @param {LoaderHandler} loaderHandler 
      * @param {CodePanelScrollerLoader} codePanelScrollerLoader
      * @param {HTMLElement} contentElement
@@ -22,10 +23,11 @@ export default class Editor {
      * @param {HTMLElement} lineContentElement
      * @param {Number} lineNumerationWidth 
      */
-    constructor(loaderHandler, codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, resizeDraggerObserver, screen, screenResizerObserver, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
+    constructor(id, loaderHandler, codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, resizeDraggerObserver, screen, screenResizerObserver, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
         this.offsetTop = document.getElementById('navigation').offsetHeight
 
         this.textHighlighter = new TextHighlighter(
+            id,
             loaderHandler,
             codePanelScrollerLoader,
             linesLoader,

@@ -1,5 +1,6 @@
 import { CodeEditor } from "./codeEditor.js"
 import { ItemView } from "./ItemView.js"
+import ProjectFile from "./projectFile.js"
 
 export class SplitView {
     /**
@@ -7,7 +8,12 @@ export class SplitView {
      * @param {String} backgroundColor 
      * @param {Number} id 
      */
-    constructor(backgroundColor, id) {
+    constructor(
+        backgroundColor, id,
+        defaultSidebarPanelWidth,
+        resizeDraggerOberver,
+        screenResizerObserver
+    ) {
         // What should the view do??
         // 1. It should get the sizes which the split can take.
         // 2. It should update the sizes to the element its related to.
@@ -16,7 +22,7 @@ export class SplitView {
         this.backgroundColor = backgroundColor
         this._element = null
         this.items = []
-        this.activeItem = new ItemView(id)
+        this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this._id = id
     }
 
@@ -53,8 +59,10 @@ export class SplitView {
     /**
      * 
      * @param {CodeEditor} editor 
+     * @param {ProjectFile} projectFIle 
      */
-    passContent(editor) {
+    passContent(editor, projectFIle) {
         this.activeItem.editor = editor
+        this.activeItem.file = projectFIle
     }
 }

@@ -4,8 +4,8 @@ import ProjectFile from "./projectFile.js";
 import { SplitterModel } from "./SplitterMode.js";
 
 export class WorkbenchModel {
-    constructor() {
-        this.workbench = new Workbench()
+    constructor(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
+        this.workbench = new Workbench(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this.element = document.getElementById('workbench')
     }
 

@@ -8,17 +8,18 @@ import CodePanelObserver from "./codePanelObserver.js";
 
 export default class CodePanel {
     /**
+     * @param {Number} id 
      * @param {Number} menuWidth 
      * @param {ResizeDraggerObserver} resizeDraggerObserver 
      * @param {ScreenResizerObserver} screenResizerObserver
      */
-    constructor(menuWidth, resizeDraggerObserver, screenResizerObserver) {
+    constructor(id, menuWidth, resizeDraggerObserver, screenResizerObserver) {
         this.screen = document.getElementById('screen')
-        this.contentElement = document.getElementById('content')
+        this.contentElement = document.getElementById(`content-${id}`)
         this.screenWidth = this.screen.offsetWidth
         this.loaderElement = document.getElementById('loader')
-        this.lineNumerationElement = document.getElementById('line-numeration')
-        this.lineContentElement = document.getElementById('line-content')
+        this.lineNumerationElement = document.getElementById(`line-numeration-${id}`)
+        this.lineContentElement = document.getElementById(`line-content-parent-${id}`)
         this.lineContentResizeObserver = new LineContentElementResizeObseever()
         this.lineContentWidth = this.lineContentElement.offsetWidth
         this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
@@ -28,9 +29,10 @@ export default class CodePanel {
             this.lineNumerationElement, this.lineContentElement,
             this.lineContentResizeObserver, resizeDraggerObserver, screenResizerObserver)
         this.screenResizer = new ScreenResizer(screenResizerObserver, this.screen)
-        this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen)
+        this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen, this.contentElement)
         resizeDraggerObserver.addResizeListener(this.codePanelResizer)
         screenResizerObserver.addScreenResizeListener(this.codePanelResizer)
+        this.id = id
     }
 
     /**
@@ -38,6 +40,6 @@ export default class CodePanel {
      * @param {ProjectFile} projectFile 
      */
     updateForFile(projectFile) {
-        this.codePanelObserver.openFile(projectFile)
+        this.codePanelObserver.openFile(projectFile, this.contentElement, this.id)
     }
 }

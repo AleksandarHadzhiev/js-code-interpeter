@@ -267,7 +267,7 @@ export default class LinesLoader {
     }
 
     _emptyLineContent(lineId, newId) {
-        const lineContent = document.getElementById(`${lineId}`)
+        const lineContent = document.getElementById(`${lineId}-${this.id}`)
         lineContent.innerHTML = ""
         lineContent.setAttribute('id', `${newId}`)
         lineContent.style = `pointer-events: none; top:${newId * this.lineHeightInPixels}px;`

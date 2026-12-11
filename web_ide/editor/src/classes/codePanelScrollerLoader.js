@@ -7,6 +7,7 @@ import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 
 export default class CodePanelScrollerLoader {
     /**
+     * @param {Number} id
      * @param {Number} menuWidth
      * @param {Number} lineNumerationtWidth
      * @param {Number} screenWidth 
@@ -16,7 +17,8 @@ export default class CodePanelScrollerLoader {
      * @param {HTMLElement} lineContentElement
      * @param {LoaderElementResizeObserver} loaderElementResizeObserver
      */
-    constructor(menuWidth, lineNumerationtWidth, screenWidth, screenHeight, codeLoader, loaderHandler, lineContentElement, loaderElementResizeObserver) {
+    constructor(id, menuWidth, lineNumerationtWidth, screenWidth, screenHeight, codeLoader, loaderHandler, lineContentElement, loaderElementResizeObserver) {
+        this.id = id
         this.editorView = document.getElementById('editor-view')
         this.barVerticalWidth = 25
         this.offseLeftForScrollbar = menuWidth + this.barVerticalWidth
@@ -66,8 +68,8 @@ export default class CodePanelScrollerLoader {
         this.screenWidth = newWidth
         this.screenHeight = newHeight
         this.codePanelWidth = this.screenWidth - this.leftOffset
-        this._changeVisibilityForHorizontalScrollbar()
-        this._changeVisibilityForVerticalScrollbar()
+        this._changeVisibilityForHorizontalScrollbar(this.id)
+        this._changeVisibilityForVerticalScrollbar(this.id)
     }
 
     updateHeight(height) {

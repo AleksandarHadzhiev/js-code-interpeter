@@ -1,6 +1,7 @@
 import ProjectFile from "./projectFile.js"
-import TextDataStructure from "../DataStructures/TextDataStructure.js"
 import { CodeEditor } from "./codeEditor.js"
+import OepenedFile from "./openedFile.js"
+import CodePanel from "./codePanel.js"
 
 export class Splitter {
 

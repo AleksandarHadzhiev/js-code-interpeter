@@ -9,7 +9,7 @@ import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 
 export default class TextSelection {
     /**
-     * 
+     * @param {Number} id 
      * @param {Number} offsetTopOfContentScreen 
      * @param {Number} lineNumerationScrollWidth 
      * @param {Number} contentElementScrollHeight 
@@ -19,13 +19,14 @@ export default class TextSelection {
      * @param {Number} maxLines 
      * @param {ContentScrollingHandler} contentScrollHandler
      */
-    constructor(offsetTopOfContentScreen, lineNumerationScrollWidth, contentElementScrollHeight, contentElementScrollWidth, contentElement, contentElementOffsetLeft, maxLines, contentScrollHandler) {
+    constructor(id, offsetTopOfContentScreen, lineNumerationScrollWidth, contentElementScrollHeight, contentElementScrollWidth, contentElement, contentElementOffsetLeft, maxLines, contentScrollHandler) {
+        this.id = id
         this.offsetTopOfContentScreen = offsetTopOfContentScreen
         this.totalWidthOfScreen = contentElementScrollWidth + lineNumerationScrollWidth
         this.heightOfElementBasedOnVisibleLinesOnTheScreen = contentElementScrollHeight
         this.windowSectionScrollig = null
         this.mousePosition = null
-        this.highlighter = new Highlighter(contentElement)
+        this.highlighter = new Highlighter(contentElement, id)
         this.contentElement = contentElement
         this.loaderOffset = 0
         this.mouseXPosition = 0
@@ -205,7 +206,7 @@ export default class TextSelection {
      * @param {Number} mouseYPositionBasedOnPage 
      */
     _buildCaretForTextSelection(mouseYPositionBasedOnPage) {
-        const caretBuilder = new CaretBuilder()
+        const caretBuilder = new CaretBuilder(this.id)
         if (this.highlighter.endingPoint != null)
             this._buildCaret(caretBuilder, mouseYPositionBasedOnPage)
     }

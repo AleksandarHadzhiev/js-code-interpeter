@@ -229,7 +229,8 @@ export default class LinesLoader {
     _refreshlinesOnScrollingDown() {
         const linesElements = this.lineNumerationElement.childNodes
         linesElements.forEach(lineElement => {
-            const lineId = Number(String(lineElement.id).replace('numeration-', ''))
+            const linkWithView = String(lineElement.id).replace('numeration-', '')
+            const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
             if (lineId < this.firstVisibleLine) {
                 const distance = this.previousLastVisibleLine - lineId
                 const newId = this.firstVisibleLine + distance - 1
@@ -276,7 +277,9 @@ export default class LinesLoader {
     _refreshLinesOnScrollingUp() {
         const linesElements = this.lineNumerationElement.childNodes
         linesElements.forEach(lineElement => {
-            const lineId = Number(String(lineElement.id).replace('numeration-', ''))
+            const linkWithView = String(lineElement.id).replace('numeration-', '')
+            const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
+            console.log(lineId)
             if (lineId >= this.lastVisibleLine) {
                 const distance = this.previousLastVisibleLine - lineId
                 const newId = this.firstVisibleLine + distance - 1
@@ -290,6 +293,8 @@ export default class LinesLoader {
         linesElements.forEach((lineElement, index) => {
             const linkWithView = String(lineElement.id).replace('numeration-', '')
             const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
+            console.log(lineId)
+            console.log(newId)
             const newId = this.firstVisibleLine + index
             this._updateContentForIdWithNewId(lineId, newId)
             this._updateLineNumerationWithNewId(lineElement, newId)

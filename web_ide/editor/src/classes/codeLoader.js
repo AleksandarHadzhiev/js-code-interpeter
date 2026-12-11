@@ -35,10 +35,10 @@ export default class CodeLoader {
      */
     loadContentFromFileWithName(fileContent, longestLine, id) {
         this.linesLoader.loadContentForText(fileContent, id)
-        // this.loaderElementResizeObserver.notifyListeners(this.linesLoader.getMaxLines())
-        // const width = calculateWidthForText(this.lineContentElement, longestLine) + this.bufferZoneForLineContent
-        // this.lineElementResizeObserver.notifyListeners(width)
-        // this.codeIsLoaded = true
+        this.loaderElementResizeObserver.notifyListeners(this.linesLoader.getMaxLines())
+        const width = calculateWidthForText(this.lineContentElement, longestLine) + this.bufferZoneForLineContent
+        this.lineElementResizeObserver.notifyListeners(width)
+        this.codeIsLoaded = true
     }
 
     /**

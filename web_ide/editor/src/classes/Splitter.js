@@ -11,12 +11,13 @@ export class Splitter {
 
     /**
      * 
-     * @param {ProjectFile} projectFile 
+     * @param {ProjectFile} projectFile
+     * @param {Number} id  
      * @returns {CodeEditor}
      */
-    focusEditor(projectFile) {
+    focusEditor(projectFile, id) {
         if (this.editors.get(projectFile.name) == null) {
-            this.currentEditor = new CodeEditor().focusEditor(projectFile)
+            this.currentEditor = new CodeEditor().focusEditor(projectFile, id)
             this.editors.set(projectFile.name, this.currentEditor)
         }
         else {

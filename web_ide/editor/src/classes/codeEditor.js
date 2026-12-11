@@ -45,7 +45,6 @@ export class CodeEditor {
                 const edit = this.editsObserver.notify(e.data, positionRange)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
-                console.log(this.id)
                 this.reload()
             }
             // if (start) {

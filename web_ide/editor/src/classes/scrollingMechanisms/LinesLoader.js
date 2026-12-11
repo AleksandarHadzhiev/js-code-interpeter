@@ -38,6 +38,7 @@ export default class LinesLoader {
      * @param {Number} id
      */
     loadContentForText(text, id) {
+        this.contentElement = document.getElementById(`content-${id}`)
         this.textDataStructure = text
         this.id = id
         const linesElements = this.lineNumerationElement.childNodes

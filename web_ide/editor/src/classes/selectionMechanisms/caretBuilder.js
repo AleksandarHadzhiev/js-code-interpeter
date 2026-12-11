@@ -9,8 +9,9 @@ export default class CaretBuilder {
      * @param {Number} id 
      */
     constructor(id) {
-        this.caretPlacer = document.getElementById('caret-placer')
+        this.caretPlacer = document.getElementById(`caret-placer-${id}`)
         this.lineContentElement = document.getElementById(`line-content-parent-${id}`)
+        this.id = id
     }
 
     /**

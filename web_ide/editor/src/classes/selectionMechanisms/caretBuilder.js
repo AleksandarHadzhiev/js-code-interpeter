@@ -81,12 +81,12 @@ export default class CaretBuilder {
 
     _buildCaret() {
         let caretElement = document.getElementById('caret')
-        if (caretElement == null) {
-            caretElement = document.createElement('div')
-            caretElement.classList.add('caret')
-            caretElement.setAttribute('id', 'caret')
+        if (caretElement) {
+            caretElement.remove()
         }
-        else if (caretElement.className == "hidden") caretElement.className = "caret"
+        caretElement = document.createElement('div')
+        caretElement.classList.add('caret')
+        caretElement.setAttribute('id', 'caret')
         return caretElement
     }
 

@@ -28,11 +28,12 @@ export default class LineSelector {
 
     _buildSelector() {
         let selector = document.getElementById('line-selector')
-        if (selector == null) {
-            selector = document.createElement('div')
-            selector.classList.add('line-selector')
-            selector.setAttribute('id', 'line-selector')
+        if (selector) {
+            selector.remove()
         }
+        selector = document.createElement('div')
+        selector.classList.add('line-selector')
+        selector.setAttribute('id', 'line-selector')
         return selector
     }
 

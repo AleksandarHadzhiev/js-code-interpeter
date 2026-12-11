@@ -51,5 +51,6 @@ export default class CodePanelObserver {
                 this.resizeDraggerObserver, this.screenResizerObserver, contentElement)
             this.openedFiles.set(projectFile.name, this.currentFile)
         }
+        this.currentFile.reload()
     }
 }

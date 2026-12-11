@@ -98,7 +98,14 @@ export default class OepenedFile {
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
         this.editsObserver.setTrigger(this.fileContent)
+        writer.addEventListener('app:focus', (event) => {
+            this.triggeredId = event.detail.id
+        })
+
         document.getElementById('writer').addEventListener('input', (e) => {
+            if (this.triggeredId !== this.id) return
+
+            this.contentElement = document.getElementById(`content-${this.id}`)
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (e.data !== null) {
@@ -108,10 +115,11 @@ export default class OepenedFile {
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
                 else {
-                    const position = getPosition(this.fileContent.lines())
+                    const position = getPosition(this.fileContent.lines(), this.contentElement)
                     positionRange = { start: position, end: null }
                 }
                 const edit = this.editsObserver.notify(e.data, positionRange)
+                console.log(this.contentElement)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
@@ -122,6 +130,10 @@ export default class OepenedFile {
         })
 
         document.getElementById('writer').addEventListener('keydown', (e) => {
+
+            if (this.triggeredId !== this.id) return
+
+            this.contentElement = document.getElementById(`content-${this.id}`)
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             let positionRange = null
@@ -130,7 +142,7 @@ export default class OepenedFile {
                 positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
             }
             else {
-                const position = getPosition(this.fileContent.lines())
+                const position = getPosition(this.fileContent.lines(), this.contentElement)
                 positionRange = { start: position, end: null }
             }
             if (e.key.toLowerCase() === "enter") {

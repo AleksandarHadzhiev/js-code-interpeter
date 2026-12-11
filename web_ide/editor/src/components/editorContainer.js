@@ -45,7 +45,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildLoader() {
         const loader = document.createElement('div')
         loader.classList.add('loader')
-        loader.setAttribute('id', 'loader')
+        loader.setAttribute('id', `loader-${this._id}`)
         const contentElement = this._buildContent()
         loader.appendChild(contentElement)
         return loader

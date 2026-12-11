@@ -41,7 +41,7 @@ export default class OepenedFile {
     ) {
         this.isInUse = false
         this.menuWidth = menuWidth
-        this.loaderElement = document.getElementById('loader')
+        this.loaderElement = document.getElementById(`loader-${id}`)
         this.contentElement = contentElement
         this.loaderElementResizeObserver = new LoaderElementResizeObserver()
         this.lineElementResizeObserver = lineContentResizeObserver

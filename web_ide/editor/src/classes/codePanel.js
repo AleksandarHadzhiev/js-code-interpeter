@@ -17,7 +17,7 @@ export default class CodePanel {
         this.screen = document.getElementById('screen')
         this.contentElement = document.getElementById(`content-${id}`)
         this.screenWidth = this.screen.offsetWidth
-        this.loaderElement = document.getElementById('loader')
+        this.loaderElement = document.getElementById(`loader-${id}`)
         this.lineNumerationElement = document.getElementById(`line-numeration-${id}`)
         this.lineContentElement = document.getElementById(`line-content-parent-${id}`)
         this.lineContentResizeObserver = new LineContentElementResizeObseever()

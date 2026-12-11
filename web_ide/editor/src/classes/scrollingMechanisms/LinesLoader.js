@@ -279,7 +279,6 @@ export default class LinesLoader {
         linesElements.forEach(lineElement => {
             const linkWithView = String(lineElement.id).replace('numeration-', '')
             const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
-            console.log(lineId)
             if (lineId >= this.lastVisibleLine) {
                 const distance = this.previousLastVisibleLine - lineId
                 const newId = this.firstVisibleLine + distance - 1

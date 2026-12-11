@@ -34,6 +34,7 @@ export default class CodeLoader {
      * @param {Number} id
      */
     loadContentFromFileWithName(fileContent, longestLine, id) {
+        this.id = id
         this.linesLoader.loadContentForText(fileContent, id)
         this.loaderElementResizeObserver.notifyListeners(this.linesLoader.getMaxLines())
         const width = calculateWidthForText(this.lineContentElement, longestLine) + this.bufferZoneForLineContent
@@ -75,6 +76,6 @@ export default class CodeLoader {
      * @param {Number} topOffset 
      */
     reloadLines(topOffset) {
-        this.linesLoader.reloadLines(topOffset)
+        this.linesLoader.reloadLines(topOffset, this.id)
     }
 }

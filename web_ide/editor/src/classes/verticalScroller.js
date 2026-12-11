@@ -13,7 +13,6 @@ export default class VerticalScroller {
      */
     constructor(id, screenHeight, codeLoader, loaderHandler, screenWidth) {
         this.id = id
-        console.log(id)
         this.scrollbarAreaElementVertical = document.getElementById(`scrollable-area-vertical-${id}`)
         this.widthOfAllowedAreaForScrolling = this.scrollbarAreaElementVertical.offsetWidth
         this.barElement = document.getElementById(`bar-vertical-${id}`)
@@ -71,10 +70,8 @@ export default class VerticalScroller {
      * @param {Number} offset 
      */
     scrollWithOffset(offset) {
-        console.log(offset)
         this.loaderHandler.scrollWithOffset(offset)
         const percentage = this.loaderHandler.getPercentageOfScroll()
-        console.log(percentage)
         this.barVerticalHandler.scrollBasedOnPercentage(percentage)
         this.codeLoader.updateVisibleLinesOnVerticalScrolling(this.loaderHandler.topOffset)
     }

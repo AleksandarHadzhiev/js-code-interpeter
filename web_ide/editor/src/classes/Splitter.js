@@ -3,6 +3,7 @@ import TextDataStructure from "../DataStructures/TextDataStructure.js"
 import { CodeEditor } from "./codeEditor.js"
 
 export class Splitter {
+
     constructor() {
         this.editors = new Map()
         this.currentEditor = null

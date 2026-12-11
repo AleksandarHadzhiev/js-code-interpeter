@@ -8,8 +8,6 @@ export class CustomEditorContainer extends HTMLElement {
     constructor(id) {
         super()
         this._id = id
-        console.log(id)
-        console.log(this._id)
         const container = this._buildEditor()
         this.appendChild(container)
     }
@@ -17,6 +15,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildEditor() {
         const container = document.createElement('div')
         container.classList.add('editor-container')
+        container.setAttribute('id', `${this._id}`)
         const editorView = this._buildEditorView()
         container.appendChild(editorView)
         return container

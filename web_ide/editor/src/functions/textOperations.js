@@ -3,10 +3,10 @@ import { findCaretCurrentPositionInTextV2 } from "../classes/calculators/caretLe
 /**
  * 
  * @param {[String]} lines 
+ * @param {HTMLElement} content
  */
-export function getPosition(lines) {
+export function getPosition(lines, content) {
     const caret = document.getElementById('caret')
-    const content = document.getElementById('content')
     const position = findCaretCurrentPositionInTextV2(caret, lines, content)
     return position
 }

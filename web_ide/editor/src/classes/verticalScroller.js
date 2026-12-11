@@ -5,15 +5,17 @@ import CodeLoader from "./codeLoader.js"
 export default class VerticalScroller {
     /**
      * 
+     * @param {Number} id 
      * @param {Number} screenHeight 
      * @param {CodeLoader} codeLoader 
      * @param {LoaderHandler} loaderHandler 
      * @param {Number} screenWidth 
      */
-    constructor(screenHeight, codeLoader, loaderHandler, screenWidth) {
-        this.scrollbarAreaElementVertical = document.getElementById('scrollable-area-vertical')
+    constructor(id, screenHeight, codeLoader, loaderHandler, screenWidth) {
+        this.id = id
+        this.scrollbarAreaElementVertical = document.getElementById(`scrollable-area-vertical-${id}`)
         this.widthOfAllowedAreaForScrolling = this.scrollbarAreaElementVertical.offsetWidth
-        this.barElement = document.getElementById('bar-vertical')
+        this.barElement = document.getElementById(`bar-vertical-${id}`)
         this.barHeight = this.barElement.offsetHeight
         this.codeLoader = codeLoader
         this.screenWidth = screenWidth
@@ -23,7 +25,7 @@ export default class VerticalScroller {
         this.barVerticalHandler = new BarVerticalHandler(
             screenHeight, this.barHeight, this.barElement
         )
-        this.isInUse = true
+        this.isInUse = false
         this.barElement.addEventListener('mousedown', () => {
             this.isScrolling = true
             this.scrollbarAreaElementVertical.style.pointerEvents = "all"

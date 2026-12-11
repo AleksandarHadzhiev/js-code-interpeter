@@ -4,9 +4,14 @@ import MarkedPoint from "./MarkedPoint.js"
 import { MousePosition } from "./enums.js"
 
 export default class CaretBuilder {
-    constructor() {
-        this.caretPlacer = document.getElementById('caret-placer')
-        this.lineContentElement = document.getElementById('line-content')
+    /**
+     * 
+     * @param {Number} id 
+     */
+    constructor(id) {
+        this.caretPlacer = document.getElementById(`caret-placer-${id}`)
+        this.lineContentElement = document.getElementById(`line-content-parent-${id}`)
+        this.id = id
     }
 
     /**
@@ -76,12 +81,12 @@ export default class CaretBuilder {
 
     _buildCaret() {
         let caretElement = document.getElementById('caret')
-        if (caretElement == null) {
-            caretElement = document.createElement('div')
-            caretElement.classList.add('caret')
-            caretElement.setAttribute('id', 'caret')
+        if (caretElement) {
+            caretElement.remove()
         }
-        else if (caretElement.className == "hidden") caretElement.className = "caret"
+        caretElement = document.createElement('div')
+        caretElement.classList.add('caret')
+        caretElement.setAttribute('id', 'caret')
         return caretElement
     }
 

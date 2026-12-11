@@ -8,8 +8,6 @@ export class CustomEditorContainer extends HTMLElement {
     constructor(id) {
         super()
         this._id = id
-        console.log(id)
-        console.log(this._id)
         const container = this._buildEditor()
         this.appendChild(container)
     }
@@ -17,6 +15,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildEditor() {
         const container = document.createElement('div')
         container.classList.add('editor-container')
+        container.setAttribute('id', `${this._id}`)
         const editorView = this._buildEditorView()
         container.appendChild(editorView)
         return container
@@ -25,7 +24,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildEditorView() {
         const editorView = document.createElement('div')
         editorView.classList.add('editor-view')
-        editorView.setAttribute('id', 'editor-view')
+        editorView.setAttribute('id', `editor-view-${this._id}`)
         const interpreterScreen = this._buildInterpeterScreen()
         // const scrollableAreaVertical = new CustomVerticalScrollbar().buildScrollableAreaVertical()
         // const scrollbarAreaHorizontal = new CustomHorizontalScrollbar().buildScrollableAreaHorizontal()
@@ -46,7 +45,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildLoader() {
         const loader = document.createElement('div')
         loader.classList.add('loader')
-        loader.setAttribute('id', 'loader')
+        loader.setAttribute('id', `loader-${this._id}`)
         const contentElement = this._buildContent()
         loader.appendChild(contentElement)
         return loader
@@ -55,7 +54,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildContent() {
         const contentElemet = document.createElement('div')
         contentElemet.classList.add('content')
-        contentElemet.setAttribute('id', 'content')
+        contentElemet.setAttribute('id', `content-${this._id}`)
         const lineNumeration = this._buildLineNumeration()
         const lineContent = this._buildLineContent()
         const caretPlacer = this._buildCaretPlacer()
@@ -68,7 +67,8 @@ export class CustomEditorContainer extends HTMLElement {
     _buildCaretPlacer() {
         const caretPlacer = document.createElement('div')
         const caret = this._buildCaret()
-        caretPlacer.setAttribute('id', 'caret-placer')
+        caretPlacer.setAttribute('id', `caret-placer-${this._id}`)
+        caretPlacer.classList.add('caret-placer')
         caretPlacer.appendChild(caret)
         return caretPlacer
     }

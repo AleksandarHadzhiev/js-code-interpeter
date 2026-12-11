@@ -11,33 +11,39 @@ export default class LineSelector {
         this.contentElement = contentElement
     }
 
-    selectLine() {
+    /**
+     * 
+     * @param {Number} id 
+     */
+    selectLine(id) {
         const targetElement = this.mouseEvent.currentTarget
         const topOffset = targetElement.offsetTop
         const selector = this._buildSelector()
         this._positionSelectorBasedonTarget(selector, topOffset)
-        const caretBuilder = new CaretBuilder()
+        const caretBuilder = new CaretBuilder(id)
         caretBuilder.buildCaretForLineSelection(topOffset)
         this.contentElement.prepend(selector)
     }
 
     _buildSelector() {
         let selector = document.getElementById('line-selector')
-        if (selector == null) {
-            selector = document.createElement('div')
-            selector.classList.add('line-selector')
-            selector.setAttribute('id', 'line-selector')
+        if (selector) {
+            selector.remove()
         }
+        selector = document.createElement('div')
+        selector.classList.add('line-selector')
+        selector.setAttribute('id', 'line-selector')
         return selector
     }
 
 
     /**
+     * @param {Number} id 
      * @param {Number} lineId
      * @param {HTMLElement} contentElement
      */
-    selectLineForClickOnEmptySpace(lineId, contentElement) {
-        const caretBuilder = new CaretBuilder()
+    selectLineForClickOnEmptySpace(id, lineId, contentElement) {
+        const caretBuilder = new CaretBuilder(id)
         const selector = this._buildSelector()
         this._positionSelectorBasedonTarget(selector, calculateTopOffset(lineId))
         caretBuilder.buildCaretForLineSelectionOnClickingEmptySpace(lineId, contentElement)

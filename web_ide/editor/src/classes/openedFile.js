@@ -20,6 +20,7 @@ import { clearMarker } from "../functions/textOperations.js";
 export default class OepenedFile {
 
     /**
+     * @param {Number} id
      * @param {Number} menuWidth
      * @param {ProjectFile} projectFile 
      * @param {HTMLElement} screen 
@@ -29,17 +30,19 @@ export default class OepenedFile {
      * @param {LineContentElementResizeObseever} lineContentResizeObserver 
      * @param {ResizeDraggerObserver} resizeDraggerObserver
      * @param {ScreenResizerObserver} screenResizerObserver
+     * @param {HTMLElement} contentElement
     */
     constructor(
-        menuWidth, projectFile, screen, screenHeight,
+        id, menuWidth, projectFile, screen, screenHeight,
         lineNumerationElement, lineContentElement,
         lineContentResizeObserver,
-        resizeDraggerObserver, screenResizerObserver
+        resizeDraggerObserver, screenResizerObserver,
+        contentElement
     ) {
         this.isInUse = false
         this.menuWidth = menuWidth
-        this.loaderElement = document.getElementById('loader')
-        this.contentElement = document.getElementById('content')
+        this.loaderElement = document.getElementById(`loader-${id}`)
+        this.contentElement = contentElement
         this.loaderElementResizeObserver = new LoaderElementResizeObserver()
         this.lineElementResizeObserver = lineContentResizeObserver
         this.screen = screen
@@ -51,26 +54,27 @@ export default class OepenedFile {
         this.projectFile = projectFile
         this.lineContentResizer = new LineContentElementResizer(this.lineContentElement)
         if (this.fileName != "") {
-            this._loadOpenedFile(resizeDraggerObserver, screenResizerObserver)
+            this._loadOpenedFile(resizeDraggerObserver, screenResizerObserver, id)
             this.tunrOn()
         }
+        this.id = id
     }
 
     tunrOn() {
-        this.isInUse = true
-        this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-        this.editor.setIsInUse(this.isInUse)
+        // this.isInUse = true
+        // this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+        // this.editor.setIsInUse(this.isInUse)
     }
 
     turnOff() {
-        this.isInUse = false
-        if (this.codePanelScrollerLoader) {
-            this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-            this.editor.setIsInUse(this.isInUse)
-        }
+        // this.isInUse = false
+        // if (this.codePanelScrollerLoader) {
+        //     this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+        //     this.editor.setIsInUse(this.isInUse)
+        // }
     }
 
-    _loadOpenedFile(resizeDraggerObserver, screenResizerObserver) {
+    _loadOpenedFile(resizeDraggerObserver, screenResizerObserver, id) {
         this.resizeDraggerObserver = resizeDraggerObserver
         this.screenResizerObserver = screenResizerObserver
         this.screenWidth = this.screen.offsetWidth
@@ -84,17 +88,24 @@ export default class OepenedFile {
         this.loaderHandler = new LoaderHandler(
             this.codeLoader.height, this.screenHeight, this.loaderElement
         )
-        this.codePanelScrollerLoader = new CodePanelScrollerLoader(
+        this.codePanelScrollerLoader = new CodePanelScrollerLoader(id,
             this.menuWidth, this.lineNumerationWidth, this.screenWidth, this.screenHeight,
             this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver
         )
-        this.editor = new Editor(
+        this.editor = new Editor(id,
             this.loaderHandler, this.codePanelScrollerLoader, this.contentElement, this.menuWidth, this.screenWidth,
             resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
         this.editsObserver.setTrigger(this.fileContent)
+        writer.addEventListener('app:focus', (event) => {
+            this.triggeredId = event.detail.id
+        })
+
         document.getElementById('writer').addEventListener('input', (e) => {
+            if (this.triggeredId !== this.id) return
+
+            this.contentElement = document.getElementById(`content-${this.id}`)
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (e.data !== null) {
@@ -104,10 +115,11 @@ export default class OepenedFile {
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
                 else {
-                    const position = getPosition(this.fileContent.lines())
+                    const position = getPosition(this.fileContent.lines(), this.contentElement)
                     positionRange = { start: position, end: null }
                 }
                 const edit = this.editsObserver.notify(e.data, positionRange)
+                console.log(this.contentElement)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
@@ -118,6 +130,10 @@ export default class OepenedFile {
         })
 
         document.getElementById('writer').addEventListener('keydown', (e) => {
+
+            if (this.triggeredId !== this.id) return
+
+            this.contentElement = document.getElementById(`content-${this.id}`)
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             let positionRange = null
@@ -126,7 +142,7 @@ export default class OepenedFile {
                 positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
             }
             else {
-                const position = getPosition(this.fileContent.lines())
+                const position = getPosition(this.fileContent.lines(), this.contentElement)
                 positionRange = { start: position, end: null }
             }
             if (e.key.toLowerCase() === "enter") {
@@ -154,7 +170,16 @@ export default class OepenedFile {
         this._setUpListeners()
         const leftOffset = this.contentElement.offsetLeft
         this.codePanelScrollerLoader.updateProportions(leftOffset)
-        this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine)
+        this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine, id)
+
+        writer.addEventListener('app:focus', (event) => {
+            this.triggeredId = event.detail.id
+            if (this.triggeredId == this.id)
+                this.isInUse = true
+            else this.isInUse = false
+            this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+            this.editor.setIsInUse(this.isInUse)
+        })
     }
 
     _setUpListeners() {
@@ -181,7 +206,7 @@ export default class OepenedFile {
     }
 
     reload() {
-        this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine)
+        this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine, this.id)
         this.codePanelScrollerLoader.reloadPositioning()
     }
 }

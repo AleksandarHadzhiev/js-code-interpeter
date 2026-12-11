@@ -7,16 +7,18 @@ import HorizontalScroller from "./horizontalScroller.js"
 
 export default class CodePanelScroller {
     /**
+     * @param {Number} id
      * @param {CodeLoader} codeLoader
      * @param {LoaderHandler} loaderHandler
      * @param {Number} lineNumerationWidth
      * @param {LoaderElementResizeObserver} loaderElementResizeObserver
      * @param {HTMLElement} lineContentElement
      */
-    constructor(
+    constructor(id,
         codeLoader, loaderHandler, lineNumerationWidth,
         loaderElementResizeObserver,
         lineContentElement) {
+        this.id = id
         this.loaderHandler = loaderHandler
         this.codeLoader = codeLoader
         this.lineContentElement = lineContentElement
@@ -82,7 +84,7 @@ export default class CodePanelScroller {
      */
     setVerticalScroller(screenHeight, screenWidth) {
         this.verticalScroller = new VerticalScroller(
-            screenHeight, this.codeLoader, this.loaderHandler, screenWidth
+            this.id, screenHeight, this.codeLoader, this.loaderHandler, screenWidth
         )
     }
 

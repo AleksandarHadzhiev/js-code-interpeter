@@ -13,12 +13,13 @@ export default class TextSelector {
      * @param {Number} offsetTopOfContentScreen 
      * @param {HTMLElement} contentElement 
      * @param {Number} lastTextLine
+     * @param {Number} id
      */
-    constructor(offsetTopOfContentScreen, contentElement, lastTextLine) {
+    constructor(offsetTopOfContentScreen, contentElement, lastTextLine, id) {
         this.offsetTopOfContentScreen = offsetTopOfContentScreen
         this.windowSectionScrollig = null
         this.mousePosition = null
-        this.highlighter = new Highlighter(contentElement)
+        this.highlighter = new Highlighter(contentElement, id)
         this.contentElement = contentElement
         this.loaderOffset = 0
         this.xForMouseInEditor = 0
@@ -66,6 +67,7 @@ export default class TextSelector {
 
     /**
      * 
+     * @param {Number} id 
      * @param {Number} pageYMousePosition 
      * @param {Number} firstVisibleLine 
      * @param {Number} lastVisibleLine 
@@ -74,13 +76,13 @@ export default class TextSelector {
      * @param {Number} leftOffset
      * @param {Number} lastTextLine
      */
-    selectText(pageYMousePosition, firstVisibleLine, lastVisibleLine, mousePosition, event, leftOffset, lastTextLine) {
+    selectText(id, pageYMousePosition, firstVisibleLine, lastVisibleLine, mousePosition, event, leftOffset, lastTextLine) {
         this.lastTextLine = lastTextLine
         this.xForMouseInEditor = event.pageX - leftOffset
         this.mousePosition = mousePosition
         const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen
         this._highlightTextBasedOnMousePosition(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine)
-        this._buildCaretForTextSelection(mouseYPositionBasedOnPage)
+        this._buildCaretForTextSelection(mouseYPositionBasedOnPage, id)
     }
 
     /**
@@ -110,9 +112,10 @@ export default class TextSelector {
     /**
      * 
      * @param {Number} mouseYPositionBasedOnPage 
+     * @param {Number} id 
      */
-    _buildCaretForTextSelection(mouseYPositionBasedOnPage) {
-        const caretBuilder = new CaretBuilder()
+    _buildCaretForTextSelection(mouseYPositionBasedOnPage, id) {
+        const caretBuilder = new CaretBuilder(id)
         if (this.highlighter.endingPoint != null)
             this._buildCaret(caretBuilder, mouseYPositionBasedOnPage)
     }
@@ -126,7 +129,6 @@ export default class TextSelector {
         const lineId = Math.floor(mouseYPositionBasedOnPage / 28.8)
         const startingPoint = this.highlighter.customMarker.algorithm.startingMarkedPoint
         const endingPoint = this.highlighter.customMarker.algorithm.endingMarkedPoint
-
         if (lineId == endingPoint.lineId && endingPoint.lineId == startingPoint.lineId)
             this._handleCaretPositioningWhenCaretIsOnSameLineAsStartingAndEndingPoints(caretBuilder, startingPoint, endingPoint, lineId)
         else if (lineId == endingPoint.lineId)

@@ -13,13 +13,13 @@ export default class LinesLoader {
     constructor(maxVisibleLinesOnScreen, minLineHeight, lineContentElement, lineNumerationElement) {
         this.lineContentElement = lineContentElement
         this.lineNumerationElement = lineNumerationElement
-        this.contentElement = document.getElementById('content')
         this.firstVisibleLine = 0
         this.lastVisibleLine = this.firstVisibleLine + maxVisibleLinesOnScreen
         this.maxVisibleLinesOnScreen = maxVisibleLinesOnScreen
         this.previousLastVisibleLine = this.lastVisibleLine
         this.lineHeightInPixels = minLineHeight
         this.textDataStructure = null
+        this.id = 0
     }
 
     /**
@@ -37,24 +37,27 @@ export default class LinesLoader {
      * @param {Number} id
      */
     loadContentForText(text, id) {
+        this.contentElement = document.getElementById(`content-${id}`)
         this.textDataStructure = text
+        this.id = id
         const linesElements = this.lineNumerationElement.childNodes
         if (linesElements.length <= 0) {
             this._buildLines(id)
         }
         else {
-            this._reloadLinesOnLoadingNewText(linesElements)
+            this._reloadLinesOnLoadingNewText(linesElements, id)
         }
     }
 
     /**
      * 
      * @param {Number} topOffset 
+     * @param {Number} id 
      */
-    reloadLines(topOffset) {
+    reloadLines(topOffset, id) {
         this.firstVisibleLine = Math.floor(topOffset / this.lineHeightInPixels)
         this.lastVisibleLine = this.firstVisibleLine + this.maxVisibleLinesOnScreen
-        this.loadLines()
+        this.loadLines(id)
         this.previousLastVisibleLine = this.lastVisibleLine
     }
 
@@ -71,10 +74,13 @@ export default class LinesLoader {
         this.previousLastVisibleLine = this.lastVisibleLine
     }
 
-    loadLines() {
+    /**
+     * @param {Number} id
+     */
+    loadLines(id) {
         this.lineNumerationElement.replaceChildren()
         this.lineContentElement.replaceChildren()
-        this._buildLines()
+        this._buildLines(id)
     }
 
 
@@ -160,8 +166,13 @@ export default class LinesLoader {
             const isSameLine = range.startContainer.parentElement.parentElement.offsetTop == range.endContainer.parentElement.parentElement.offsetTop
             if (isSameIndex && isSameElement && isSameLine) {
                 const lineSelector = new LineSelector(event, this.contentElement)
-                lineSelector.selectLine()
+                lineSelector.selectLine(this.id)
                 document.getElementById('writer').focus()
+                document.getElementById('writer').dispatchEvent(new CustomEvent('app:focus', {
+                    detail: {
+                        id: this.id
+                    }
+                }))
             }
         })
         return lineElement
@@ -222,7 +233,8 @@ export default class LinesLoader {
     _refreshlinesOnScrollingDown() {
         const linesElements = this.lineNumerationElement.childNodes
         linesElements.forEach(lineElement => {
-            const lineId = Number(String(lineElement.id).replace('numeration-', ''))
+            const linkWithView = String(lineElement.id).replace('numeration-', '')
+            const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
             if (lineId < this.firstVisibleLine) {
                 const distance = this.previousLastVisibleLine - lineId
                 const newId = this.firstVisibleLine + distance - 1
@@ -239,37 +251,38 @@ export default class LinesLoader {
     }
 
     _updateLineNumerationWithNewId(lineElement, newId) {
-        lineElement.setAttribute('id', `numeration-${newId}`)
+        lineElement.setAttribute('id', `numeration-${newId}-${this.id}`)
         lineElement.style = `top:${newId * this.lineHeightInPixels}px;`
         lineElement.textContent = newId + 1
     }
 
-    _updateContentForIdWithNewId(lineId, newId) {
-        const lineContent = document.getElementById(`${lineId}`)
+    _updateContentForIdWithNewId(lineId, newId, id) {
+        const lineContent = document.getElementById(`${lineId}-${id}`)
         const line = new Line(newId, this.textDataStructure.lines())
         const newInnerHTML = new LineBUilder(line.content)._buildWordsForLine()
         lineContent.innerHTML = newInnerHTML
-        lineContent.setAttribute('id', `${newId}`)
+        lineContent.setAttribute('id', `${newId}-${id}`)
         lineContent.style = `top:${newId * this.lineHeightInPixels}px;`
     }
 
     _emptyLineNumeration(lineElement, newId) {
-        lineElement.setAttribute('id', `numeration-${newId}`)
+        lineElement.setAttribute('id', `numeration-${newId}-${this.id}`)
         lineElement.style = `top:${newId * this.lineHeightInPixels}px; pointer-events: none;`
         lineElement.textContent = ""
     }
 
     _emptyLineContent(lineId, newId) {
-        const lineContent = document.getElementById(`${lineId}`)
+        const lineContent = document.getElementById(`${lineId}-${this.id}`)
         lineContent.innerHTML = ""
-        lineContent.setAttribute('id', `${newId}`)
+        lineContent.setAttribute('id', `${newId}-${this.id}`)
         lineContent.style = `pointer-events: none; top:${newId * this.lineHeightInPixels}px;`
     }
 
     _refreshLinesOnScrollingUp() {
         const linesElements = this.lineNumerationElement.childNodes
         linesElements.forEach(lineElement => {
-            const lineId = Number(String(lineElement.id).replace('numeration-', ''))
+            const linkWithView = String(lineElement.id).replace('numeration-', '')
+            const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
             if (lineId >= this.lastVisibleLine) {
                 const distance = this.previousLastVisibleLine - lineId
                 const newId = this.firstVisibleLine + distance - 1
@@ -279,11 +292,12 @@ export default class LinesLoader {
         });
     }
 
-    _reloadLinesOnLoadingNewText(linesElements) {
+    _reloadLinesOnLoadingNewText(linesElements, id) {
         linesElements.forEach((lineElement, index) => {
-            const lineId = Number(String(lineElement.id).replace('numeration-', ''))
+            const linkWithView = String(lineElement.id).replace('numeration-', '')
+            const lineId = linkWithView.substring(0, linkWithView.indexOf('-'))
             const newId = this.firstVisibleLine + index
-            this._updateContentForIdWithNewId(lineId, newId)
+            this._updateContentForIdWithNewId(lineId, newId, id)
             this._updateLineNumerationWithNewId(lineElement, newId)
         });
     }

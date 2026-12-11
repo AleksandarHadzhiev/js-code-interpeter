@@ -35,13 +35,14 @@ export class SelectedTextDTO {
 
 export class StartingPoint {
     /**
-     * 
+     * @param {Number} editorId
      * @param {Number} lineId 
      * @param {Number} topOffset 
      * @param {Number} leftOffset 
      * @param {String} fullText 
      */
-    constructor(lineId, topOffset, leftOffset, fullText) {
+    constructor(editorId, lineId, topOffset, leftOffset, fullText) {
+        this.editorId = editorId
         this.lineId = lineId
         this.topOffset = topOffset
         this.leftOffset = leftOffset

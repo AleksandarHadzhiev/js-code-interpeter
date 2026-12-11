@@ -4,11 +4,14 @@ import { SplitterModel } from "./SplitterMode.js";
 import { SplitView } from "./SplitView.js";
 
 export class Workbench {
-    constructor() {
+    constructor(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
         this.name = "WORKBENCH"
         this.splits = []
         this.activeSplit = null
         this.activeView = null
+        this.defaultSidebarPanelWidth = defaultSidebarPanelWidth
+        this.resizeDraggerOberver = resizeDraggerOberver
+        this.screenResizerObserver = screenResizerObserver
     }
 
     /**
@@ -42,7 +45,7 @@ export class Workbench {
         const split = new SplitterModel(this.splits.length)
         this.splits.push(split)
         const backgroundColor = this.splits.length % 2 ? "red" : "blue"
-        this.activeSplit = split.openSplitter(projectFile, backgroundColor)
+        this.activeSplit = split.openSplitter(projectFile, backgroundColor, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
         return { splits: this.splits, split: this.activeSplit }
     }
 

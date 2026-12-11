@@ -20,7 +20,7 @@ export default class CodePanelObserver {
         resizeDraggerObserver, screenResizerObserver) {
         this.openedFiles = new Map()
         this.menuWidth = menuWidth
-        this.currentFile = new OepenedFile(menuWidth, new ProjectFile("", "", ""))
+        this.currentFile = new OepenedFile(0, menuWidth, new ProjectFile("", "", ""))
         this.screen = screen
         this.screenHeight = screenHeight
         this.lineNumerationElement = lineNumerationElement
@@ -32,8 +32,10 @@ export default class CodePanelObserver {
 
     /**
      * @param {ProjectFile} projectFile
+     * @param {HTMLElement} contentElement 
+     * @param {number} id
      */
-    openFile(projectFile) {
+    openFile(projectFile, contentElement, id) {
         let openedFile = this.openedFiles.get(projectFile.name)
         if (openedFile && this.currentFile.fileName != openedFile.fileName) {
             this.currentFile.turnOff()
@@ -43,11 +45,12 @@ export default class CodePanelObserver {
         }
         else if (openedFile == null) {
             this.currentFile.turnOff()
-            this.currentFile = new OepenedFile(this.menuWidth, projectFile,
+            this.currentFile = new OepenedFile(id, this.menuWidth, projectFile,
                 this.screen, this.screenHeight, this.lineNumerationElement,
                 this.lineContentElement, this.lineContentResizeObserver,
-                this.resizeDraggerObserver, this.screenResizerObserver)
+                this.resizeDraggerObserver, this.screenResizerObserver, contentElement)
             this.openedFiles.set(projectFile.name, this.currentFile)
         }
+        this.currentFile.reload()
     }
 }

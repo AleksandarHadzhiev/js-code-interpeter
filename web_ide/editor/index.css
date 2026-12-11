@@ -323,7 +323,7 @@ html::selection {
     width: 0px;
 }
 
-#caret-placer {
+.caret-placer {
     pointer-events: none;
     position: absolute;
     left: var(--width-for-menu);

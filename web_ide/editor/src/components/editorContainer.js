@@ -55,7 +55,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildContent() {
         const contentElemet = document.createElement('div')
         contentElemet.classList.add('content')
-        contentElemet.setAttribute('id', 'content')
+        contentElemet.setAttribute('id', `content-${this._id}`)
         const lineNumeration = this._buildLineNumeration()
         const lineContent = this._buildLineContent()
         const caretPlacer = this._buildCaretPlacer()
@@ -68,7 +68,8 @@ export class CustomEditorContainer extends HTMLElement {
     _buildCaretPlacer() {
         const caretPlacer = document.createElement('div')
         const caret = this._buildCaret()
-        caretPlacer.setAttribute('id', 'caret-placer')
+        caretPlacer.setAttribute('id', `caret-placer-${this._id}`)
+        caretPlacer.classList.add('caret-placer')
         caretPlacer.appendChild(caret)
         return caretPlacer
     }

@@ -18,6 +18,7 @@ export function openEditor(splitView, id) {
  */
 export function openNewSplit(workbench, splitView) {
     const split = document.createElement('div')
+    split.setAttribute('id', `split-${splitView._id}`)
     console.log(split, splitView)
     openEditor(split, splitView._id)
     workbench.appendChild(split)

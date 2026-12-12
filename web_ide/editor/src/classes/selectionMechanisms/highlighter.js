@@ -232,11 +232,14 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialcCaseStartingFromEmptySpace(commonContainer) {
-        if (commonContainer.id == 'content' && this.endingRange.startContainer.id == 'line-selector')
+        console.log(commonContainer)
+        console.log(commonContainer.id)
+        if (!commonContainer.id || !this.endingRange.startContainer.id) return false
+        if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('line-selector'))
             return true
-        else if (commonContainer.id == 'line-selector')
+        else if (commonContainer.id.includes('line-selector'))
             return true
-        else if (commonContainer.id == 'content' && this.endingRange.startContainer.id == 'container' && this.endingRange.endContainer.id == 'container')
+        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('container') && this.endingRange.endContainer.id.includes('container'))
             return true
         return false
     }
@@ -277,9 +280,10 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
-        if (commonContainer.id == "content" && this.endingRange.startContainer.id == "caret")
+        if (!commonContainer.id || !this.endingRange.startContainer.id) return false
+        if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))
             return true
-        else if (commonContainer.id == "content" && this.endingRange.startContainer.id == "caret-placer")
+        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret-placer'))
             return true
         return false
     }
@@ -293,7 +297,6 @@ export default class Highlighter {
     _buildPointBasedOnContainerAndOffset(container, offset) {
         let leftOffsetDTO = new CaretLeftOffsetDTO(container.parentElement, container.parentElement.offsetLeft, offset)
         let id = container.parentElement.parentElement.id
-
         let topOffset = container.parentElement.parentElement.offsetTop
         let fullText = container.parentElement.parentElement.textContent
         if (isNaN(container.id) == false) {

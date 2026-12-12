@@ -85,7 +85,7 @@ export default class MousePositionDefiner {
         else if (mouseYPositionBasedOnPage == 0 && this.windowSectionScrollig == WindowSection.TOP) {
             return MousePosition.TOP
         }
-        else if (mouseYPositionBasedOnPage > pointWhenBottomBegins || pointWhenBottomBegins - mouseYPositionBasedOnPage <= 12.4) {
+        else if (mouseYPositionBasedOnPage > pointWhenBottomBegins || pointWhenBottomBegins - mouseYPositionBasedOnPage <= 30) {
             this.windowSectionScrollig = WindowSection.BOTTOM
             return MousePosition.BOTTOM
         }
@@ -97,7 +97,7 @@ export default class MousePositionDefiner {
             this.windowSectionScrollig = WindowSection.TOP
             return MousePosition.TOP
         }
-        else if (mouseXPosition < this.leftOffset) {
+        else if (mouseXPosition < (this.leftOffset + (75 * 2))) {
             this.windowSectionScrollig = WindowSection.LEFT
             return MousePosition.LEFT
         }

@@ -26,7 +26,7 @@ export default class Highlighter {
         this.startingPoint = null
         this.endingRange = null
         this.endingPoint = null
-        this.customMarker = new CustomContentMarker(contentElement)
+        this.customMarker = new CustomContentMarker(contentElement, id)
         this.contentElement = contentElement
         this.lineHeight = 28.8
         this.id = id
@@ -100,7 +100,7 @@ export default class Highlighter {
     _buildReleasePoint(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine, lastTextLine) {
         let endingPoint = null
         if (lastVisibleLine > lastTextLine) {
-            const lineElement = document.getElementById(lastTextLine)
+            const lineElement = document.getElementById(`${lastTextLine}-${this.id}`)
             endingPoint = new StartingPoint(this.id,
                 lastTextLine,
                 Number(lineElement.offsetTop),
@@ -110,8 +110,10 @@ export default class Highlighter {
         }
         else {
             let lineElementBasedOnMouuse = this._buildLineForMousePositionOnY(mouseYPositionBasedOnPage, lastVisibleLine, firstVisibleLine)
+            const link = lineElementBasedOnMouuse.id
+            const lineId = link.substring(0, link.indexOf('-'))
             endingPoint = new StartingPoint(this.id,
-                Number(lineElementBasedOnMouuse.id),
+                Number(lineId),
                 Number(lineElementBasedOnMouuse.offsetTop),
                 0,
                 lineElementBasedOnMouuse.textContent
@@ -123,7 +125,7 @@ export default class Highlighter {
     _buildLineForMousePositionOnY(mouseYPositionBasedOnPage, lastVisibleLine, firstVisibleLine) {
         const y = mouseYPositionBasedOnPage
         let rowBasedOnMouseYPosition = Math.floor(y / this.lineHeight)
-        let lineElementBasedOnMouuse = document.getElementById(String(rowBasedOnMouseYPosition))
+        let lineElementBasedOnMouuse = document.getElementById(`${rowBasedOnMouseYPosition}-${this.id}`)
         while (lineElementBasedOnMouuse == null) {
             if (rowBasedOnMouseYPosition >= lastVisibleLine) {
                 rowBasedOnMouseYPosition -= 1
@@ -132,7 +134,7 @@ export default class Highlighter {
                 rowBasedOnMouseYPosition += 1
             }
             else { console.log("EDGE CASE") }
-            lineElementBasedOnMouuse = document.getElementById(String(rowBasedOnMouseYPosition))
+            lineElementBasedOnMouuse = document.getElementById(`${rowBasedOnMouseYPosition}-${this.id}`)
         }
         return lineElementBasedOnMouuse
     }
@@ -186,7 +188,6 @@ export default class Highlighter {
         const lineForStartContainer = this.endingRange.startContainer.parentElement.parentElement
         let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
         let endLineId = Number(lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-')))
-
         let isSelectable = true
         if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
             return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
@@ -207,8 +208,6 @@ export default class Highlighter {
             const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
             const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
             const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
-            const distanceBetweenMouseXAndStartContainerX = mouseXPosition > startContainerPoint.leftOffset ? mouseXPosition - startContainerPoint.leftOffset : startContainerPoint.leftOffset - mouseXPosition
-            const distanceBetweenMouseXAndEndContainerX = mouseXPosition > endContainerPoint.leftOffset ? mouseXPosition - endContainerPoint.leftOffset : endContainerPoint.leftOffset - mouseXPosition
             if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
                 endingPoint = startContainerPoint
             }
@@ -219,12 +218,9 @@ export default class Highlighter {
                 endingPoint = startContainerPoint
             }
             else {
-                if (distanceBetweenMouseXAndEndContainerX < distanceBetweenMouseXAndStartContainerX) {
+                if (endContainerPoint.leftOffset != this.startingPoint.leftOffset)
                     endingPoint = endContainerPoint
-                }
-                else {
-                    endingPoint = startContainerPoint
-                }
+                else endingPoint = startContainerPoint
             }
         }
         return endingPoint
@@ -236,11 +232,13 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialcCaseStartingFromEmptySpace(commonContainer) {
-        if (commonContainer.id == 'content' && this.endingRange.startContainer.id == 'line-selector')
+        if (this.startingPoint.fullText.trim() == "") return true
+        if (!commonContainer.id || !this.endingRange.startContainer.id) return false
+        if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('line-selector'))
             return true
-        else if (commonContainer.id == 'line-selector')
+        else if (commonContainer.id.includes('line-selector'))
             return true
-        else if (commonContainer.id == 'content' && this.endingRange.startContainer.id == 'container' && this.endingRange.endContainer.id == 'container')
+        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('container') && this.endingRange.endContainer.id.includes('container'))
             return true
         return false
     }
@@ -265,7 +263,7 @@ export default class Highlighter {
      */
     _handleEmptySpacePointCreation(mouseYPositionBasedOnPage) {
         const lineId = Math.floor(mouseYPositionBasedOnPage / this.lineHeight)
-        const line = document.getElementById(String(lineId))
+        const line = document.getElementById(`${lineId}-${this.id}`)
         if (line) {
             const topOffset = line.offsetTop
             const width = calculateWidthForText(this.contentElement, line.textContent)
@@ -281,9 +279,11 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
-        if (commonContainer.id == "content" && this.endingRange.startContainer.id == "caret")
+        if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return true
+        if (!commonContainer.id || !this.endingRange.startContainer.id) return false
+        if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))
             return true
-        else if (commonContainer.id == "content" && this.endingRange.startContainer.id == "caret-placer")
+        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret-placer'))
             return true
         return false
     }
@@ -297,7 +297,6 @@ export default class Highlighter {
     _buildPointBasedOnContainerAndOffset(container, offset) {
         let leftOffsetDTO = new CaretLeftOffsetDTO(container.parentElement, container.parentElement.offsetLeft, offset)
         let id = container.parentElement.parentElement.id
-
         let topOffset = container.parentElement.parentElement.offsetTop
         let fullText = container.parentElement.parentElement.textContent
         if (isNaN(container.id) == false) {
@@ -335,10 +334,10 @@ export default class Highlighter {
     }
 
     _getElementForVisibleLineAndOperationToExecute(visibleLine, operation) {
-        let elementForVisibleLine = document.getElementById(String(visibleLine))
+        let elementForVisibleLine = document.getElementById(`${visibleLine}-${this.id}`)
         while (elementForVisibleLine == null) {
             visibleLine = operation == Operation.ADD ? visibleLine + 1 : visibleLine - 1
-            elementForVisibleLine = document.getElementById(String(visibleLine))
+            elementForVisibleLine = document.getElementById(`${visibleLine}-${this.id}`)
         }
         return elementForVisibleLine
     }

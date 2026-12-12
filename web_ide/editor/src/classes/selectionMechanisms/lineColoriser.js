@@ -31,7 +31,7 @@ export default class LineColoriser {
     coloriseLinesForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines) {
         this.coordinatesToHighlight.clear()
         this._coloriseBetweenTwoLines(firstVisibleLine, lastVisibleLine)
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
         const lineOfStartingPoint = 0
         const lineOfReleasingPoint = lines.length - 1
         let topOffset = 0
@@ -53,7 +53,7 @@ export default class LineColoriser {
         this.coordinatesToHighlight.clear()
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfReleasingPoint = Number(this.endingPoint.lineId)
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
         if (lineOfStartingPoint >= firstVisibleLine && lineOfStartingPoint <= lastVisibleLine)
             this._coloriseLeftForStartingPointStillVisible(lineOfReleasingPoint, lineOfStartingPoint)
         else if (lineOfReleasingPoint > lineOfStartingPoint)
@@ -94,7 +94,7 @@ export default class LineColoriser {
 
     _colorsieForLeftWhenMouseIsOnearlinerLineThanStartingPoint(lineOfReleasingPoint, lineOfStartingPoint) {
         this._fullyColoriselinesBetweenTwoLines(lineOfReleasingPoint, lineOfStartingPoint - 1)
-        const lineElement = document.getElementById(String(lineOfReleasingPoint))
+        const lineElement = document.getElementById(`${lineOfReleasingPoint}-${this.editorId}`)
         let coordinates = this._calculateCoordinatesForLineAtIndex(lineElement)
         this._defineStartingMarkedPointBasedOnCoordinatesAndLineId(coordinates, lineOfReleasingPoint)
         coordinates = this._defineCoordinatesForStartingPointWithoutLeftOffset()
@@ -187,7 +187,8 @@ export default class LineColoriser {
      */
     coloriseLinesForTopInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfEndingPoint = Number(this.endingPoint.lineId)
         if (lineOfStartingPoint >= firstVisibleLine && lineOfStartingPoint <= lastVisibleLine) {
@@ -224,7 +225,7 @@ export default class LineColoriser {
      * @param {Number} lineOfStartingPoint 
      */
     _defineMarkedPointsForFirstVisibleLineAndStartingPointWithoutLeftOffset(firstVisibleLine, lineOfStartingPoint) {
-        const lineElement = document.getElementById(String(firstVisibleLine))
+        const lineElement = document.getElementById(`${firstVisibleLine}-${this.editorId}`)
         let coordinates = this._calculateCoordinatesForLineAtIndex(lineElement)
         this._defineStartingMarkedPointBasedOnCoordinatesAndLineId(coordinates, firstVisibleLine)
         coordinates = this._defineCoordinatesForStartingPointWithoutLeftOffset()
@@ -251,7 +252,7 @@ export default class LineColoriser {
      * @param {Number} firstVisibleLine 
      */
     _defineEndingPointMarkerForStartingPointNotVisibleButEarlierThanReleasePoint(firstVisibleLine) {
-        const line = document.getElementById(String(firstVisibleLine))
+        const line = document.getElementById(`${firstVisibleLine}-${this.editorId}`)
         this.endingMarkedPoint = new MarkedPoint(
             line.offsetTop,
             0,
@@ -269,7 +270,8 @@ export default class LineColoriser {
      */
     coloriseLinesForBottomInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine, lastTextLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfEndingPoint = Number(this.endingPoint.lineId)
         // - starting point is visible on the screen
@@ -327,7 +329,7 @@ export default class LineColoriser {
 
     _coloriseBetweenTwoLines(firstLine, lastLine) {
         for (let index = firstLine; index <= lastLine; index++) {
-            const lineElement = document.getElementById(String(index))
+            const lineElement = document.getElementById(`${index}-${this.editorId}`)
             if (lineElement) {
                 const coordinates = this._calculateCoordinatesForLineAtIndex(lineElement)
                 this.coordinatesToHighlight.set(index, coordinates)
@@ -345,10 +347,10 @@ export default class LineColoriser {
     }
 
     _filterLastVisibleLine(lastVisibleLine) {
-        let lastVisibleLineElement = document.getElementById(String(lastVisibleLine))
+        let lastVisibleLineElement = document.getElementById(`${lastVisibleLine}-${this.editorId}`)
         while (lastVisibleLineElement == null) {
             lastVisibleLine -= 1
-            lastVisibleLineElement = document.getElementById(String(lastVisibleLine))
+            lastVisibleLineElement = document.getElementById(`${lastVisibleLine}-${this.editorId}`)
         }
         return lastVisibleLine
     }
@@ -358,7 +360,7 @@ export default class LineColoriser {
      * @param {Number} lastVisibleLine 
      */
     _defineStartingPointMarkerForBottomTextSelection(lastVisibleLine) {
-        const line = document.getElementById(String(lastVisibleLine))
+        const line = document.getElementById(`${lastVisibleLine}-${this.editorId}`)
         const leftOffset = calculateWidthForText(this.contentElement, line.textContent)
         this.startingMarkedPoint = new MarkedPoint(
             line.offsetTop,
@@ -389,7 +391,8 @@ export default class LineColoriser {
      */
     coloriseLinesforRightBetweenFirstAndLastVisibleLine(firstVisibleLine, lastVisibleLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfReleasingPoint = Number(this.endingPoint.lineId)
 
@@ -545,8 +548,9 @@ export default class LineColoriser {
     _colorsieForReleasingPointEarlierWithStartingPointStillVisible() {
         this._fullyColoriselinesBetweenTwoLines(this.endingPoint.lineId + 1, this.startingPoint.lineId - 1)
         const width = calculateWidthForText(this.contentElement, this.endingPoint.fullText)
+        const isToGiveZeroLeftOffset = width === this.endingPoint.leftOffset
         let coordinates = new MarkedLineCoordinates(
-            this.endingPoint.leftOffset, this.endingPoint.topOffset, width - this.endingPoint.leftOffset
+            isToGiveZeroLeftOffset ? 0 : this.endingPoint.leftOffset, this.endingPoint.topOffset, isToGiveZeroLeftOffset ? width : width - this.endingPoint.leftOffset
         )
         this.coordinatesToHighlight.set(this.endingPoint.lineId, coordinates)
         this._defineStartingMarkedPointBasedOnCoordinatesAndLineId(coordinates, this.endingPoint.lineId)
@@ -613,7 +617,7 @@ export default class LineColoriser {
                 this.coordinatesToHighlight.set(this.endingMarkedPoint.lineId, this.endingMarkedPoint)
             }
             else if (index > this.startingMarkedPoint.lineId && index < this.endingMarkedPoint.lineId) {
-                const lineElement = document.getElementById(String(index))
+                const lineElement = document.getElementById(`${index}-${this.editorId}`)
                 const coordinates = this._calculateCoordinatesForLineAtIndex(lineElement)
                 this.coordinatesToHighlight.set(index, coordinates)
             }

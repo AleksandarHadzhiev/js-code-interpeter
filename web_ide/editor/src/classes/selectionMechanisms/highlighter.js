@@ -208,8 +208,6 @@ export default class Highlighter {
             const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
             const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
             const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
-            const distanceBetweenMouseXAndStartContainerX = mouseXPosition > startContainerPoint.leftOffset ? mouseXPosition - startContainerPoint.leftOffset : startContainerPoint.leftOffset - mouseXPosition
-            const distanceBetweenMouseXAndEndContainerX = mouseXPosition > endContainerPoint.leftOffset ? mouseXPosition - endContainerPoint.leftOffset : endContainerPoint.leftOffset - mouseXPosition
             if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
                 endingPoint = startContainerPoint
             }
@@ -220,12 +218,9 @@ export default class Highlighter {
                 endingPoint = startContainerPoint
             }
             else {
-                if (distanceBetweenMouseXAndEndContainerX < distanceBetweenMouseXAndStartContainerX) {
+                if (endContainerPoint.leftOffset != this.startingPoint.leftOffset)
                     endingPoint = endContainerPoint
-                }
-                else {
-                    endingPoint = startContainerPoint
-                }
+                else endingPoint = startContainerPoint
             }
         }
         return endingPoint

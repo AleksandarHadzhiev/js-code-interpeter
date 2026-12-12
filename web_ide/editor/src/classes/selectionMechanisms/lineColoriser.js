@@ -31,7 +31,7 @@ export default class LineColoriser {
     coloriseLinesForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines) {
         this.coordinatesToHighlight.clear()
         this._coloriseBetweenTwoLines(firstVisibleLine, lastVisibleLine)
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
         const lineOfStartingPoint = 0
         const lineOfReleasingPoint = lines.length - 1
         let topOffset = 0
@@ -187,7 +187,8 @@ export default class LineColoriser {
      */
     coloriseLinesForTopInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfEndingPoint = Number(this.endingPoint.lineId)
         if (lineOfStartingPoint >= firstVisibleLine && lineOfStartingPoint <= lastVisibleLine) {
@@ -269,7 +270,8 @@ export default class LineColoriser {
      */
     coloriseLinesForBottomInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine, lastTextLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfEndingPoint = Number(this.endingPoint.lineId)
         // - starting point is visible on the screen
@@ -389,7 +391,8 @@ export default class LineColoriser {
      */
     coloriseLinesforRightBetweenFirstAndLastVisibleLine(firstVisibleLine, lastVisibleLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfReleasingPoint = Number(this.endingPoint.lineId)
 

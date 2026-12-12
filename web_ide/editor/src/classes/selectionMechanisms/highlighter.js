@@ -232,8 +232,7 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialcCaseStartingFromEmptySpace(commonContainer) {
-        console.log(commonContainer)
-        console.log(commonContainer.id)
+        if (this.startingPoint.fullText.trim() == "") return true
         if (!commonContainer.id || !this.endingRange.startContainer.id) return false
         if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('line-selector'))
             return true

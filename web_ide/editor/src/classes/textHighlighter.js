@@ -154,6 +154,7 @@ export default class TextHighlighter {
                 this.codePanelScrollerLoader.codePanelScroller.verticalScroller.scrollWithOffset(-25)
             this._buildMarker()
             this.textSelector.selectText(
+                this.id,
                 this.mouseYPosition,
                 this.linesLoader.firstVisibleLine,
                 this.linesLoader.lastVisibleLine,
@@ -187,6 +188,7 @@ export default class TextHighlighter {
                 this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.scroll(25)
             this._buildMarker()
             this.textSelector.selectText(
+                this.id,
                 this.mouseYPosition,
                 this.linesLoader.firstVisibleLine,
                 this.linesLoader.lastVisibleLine,

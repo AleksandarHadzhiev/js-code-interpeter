@@ -279,6 +279,7 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
+        if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return true
         if (!commonContainer.id || !this.endingRange.startContainer.id) return false
         if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))
             return true

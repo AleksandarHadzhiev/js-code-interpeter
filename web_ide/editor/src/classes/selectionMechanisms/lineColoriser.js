@@ -53,7 +53,7 @@ export default class LineColoriser {
         this.coordinatesToHighlight.clear()
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfReleasingPoint = Number(this.endingPoint.lineId)
-        this.editorId = Number(this.startingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
         if (lineOfStartingPoint >= firstVisibleLine && lineOfStartingPoint <= lastVisibleLine)
             this._coloriseLeftForStartingPointStillVisible(lineOfReleasingPoint, lineOfStartingPoint)
         else if (lineOfReleasingPoint > lineOfStartingPoint)

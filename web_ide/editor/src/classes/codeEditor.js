@@ -128,7 +128,6 @@ export class CodeEditor {
      * @param {Function} reload
      */
     setReload(reload) {
-        console.log("reload")
         this.reload = reload
     }
 

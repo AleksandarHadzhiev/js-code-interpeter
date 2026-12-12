@@ -119,7 +119,6 @@ export default class OepenedFile {
                     positionRange = { start: position, end: null }
                 }
                 const edit = this.editsObserver.notify(e.data, positionRange)
-                console.log(this.contentElement)
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()

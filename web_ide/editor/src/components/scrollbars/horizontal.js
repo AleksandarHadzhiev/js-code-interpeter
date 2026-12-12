@@ -12,6 +12,7 @@ export default class CustomHorizontalScrollbar {
     _buildScrollbarHorizontal() {
         const scrollbar = document.createElement('div')
         scrollbar.setAttribute('id', 'scrollbar-horizontal')
+        scrollbar.classList.add('scrollbar-horizontal')
         const bar = this._buildBarHorizontal()
         scrollbar.appendChild(bar)
         return scrollbar
@@ -20,6 +21,7 @@ export default class CustomHorizontalScrollbar {
     _buildBarHorizontal() {
         const bar = document.createElement('div')
         bar.setAttribute('id', 'bar-horizontal')
+        bar.classList.add('bar-horizontal')
         return bar
     }
 }

@@ -253,15 +253,15 @@ html::selection {
 
 .scrollable-area-horizontal {
     position: absolute;
-    width: calc(100% - var(--width-of-vertical-scrollbar));
+    width: calc(100% - var(--width-for-menu));
     height: var(--scrollable-area-in-px);
-    left: var(--width-for-menu);
+    right: var(--width-of-vertical-scrollbar);
     bottom: 0%;
     background-color: transparent;
     pointer-events: none;
 }
 
-#scrollbar-horizontal {
+.scrollbar-horizontal {
     pointer-events: all;
     position: sticky;
     width: 100%;
@@ -269,7 +269,7 @@ html::selection {
     top: 100%;
 }
 
-#bar-horizontal {
+.bar-horizontal {
     position: absolute;
     width: 150px;
     height: 100%;
@@ -277,7 +277,7 @@ html::selection {
     background-color: gray;
 }
 
-#bar-horizontal:hover {
+.bar-horizontal:hover {
     background-color: rgb(215, 215, 215);
 }
 

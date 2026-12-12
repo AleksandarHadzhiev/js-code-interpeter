@@ -97,7 +97,7 @@ export default class MousePositionDefiner {
             this.windowSectionScrollig = WindowSection.TOP
             return MousePosition.TOP
         }
-        else if (mouseXPosition < this.leftOffset) {
+        else if (mouseXPosition < (this.leftOffset + (75 * 2))) {
             this.windowSectionScrollig = WindowSection.LEFT
             return MousePosition.LEFT
         }

@@ -26,7 +26,7 @@ export default class Highlighter {
         this.startingPoint = null
         this.endingRange = null
         this.endingPoint = null
-        this.customMarker = new CustomContentMarker(contentElement)
+        this.customMarker = new CustomContentMarker(contentElement, id)
         this.contentElement = contentElement
         this.lineHeight = 28.8
         this.id = id

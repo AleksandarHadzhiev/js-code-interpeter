@@ -2,11 +2,17 @@ import LineColoriser from "./lineColoriser.js"
 import { StartingPoint } from "../dtos/caretDTOs.js"
 
 export default class CustomContentMarker {
-    constructor(contentElement) {
+    /**
+     * 
+     * @param {HTMLElement} contentElement 
+     * @param {Number} id 
+     */
+    constructor(contentElement, id) {
         this.startingPoint = null
         this.releasingPoint = null
         this.algorithm = null
         this.contentElement = contentElement
+        this.id = id
     }
 
     /**
@@ -16,7 +22,7 @@ export default class CustomContentMarker {
      * @param {Array} lines
      */
     buildForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
 
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
         const multilineCoordinates = this.algorithm.coloriseLinesForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines)
@@ -40,7 +46,7 @@ export default class CustomContentMarker {
      * @param {Number} lastVisibleLine 
      */
     buildForLeftSection(firstVisibleLine, lastVisibleLine) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
 
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
         const multilineCoordinates = this.algorithm.coloriseLinesforLeftBetweenFirstAndLastVisibleLine(firstVisibleLine, lastVisibleLine)
@@ -55,7 +61,7 @@ export default class CustomContentMarker {
      * @param {Number} lastVisibleLine 
      */
     buildForTopSection(firstVisibleLine, lastVisibleLine) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
 
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
         const multilineCoordinates = this.algorithm.coloriseLinesForTopInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine)
@@ -72,7 +78,7 @@ export default class CustomContentMarker {
      * @param {Number} lastTextLine 
      */
     buildForBottomSection(firstVisibleLine, lastVisibleLine, lastTextLine) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
         const multilineCoordinates = this.algorithm.coloriseLinesForBottomInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine, lastTextLine)
         multilineCoordinates.forEach((coordinates) => {
@@ -86,7 +92,7 @@ export default class CustomContentMarker {
  * @param {Number} lastVisibleLine 
  */
     buildForRightSection(firstVisibleLine, lastVisibleLine) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
         const multilineCoordinates = this.algorithm.coloriseLinesforRightBetweenFirstAndLastVisibleLine(firstVisibleLine, lastVisibleLine)
         multilineCoordinates.forEach((coordinates) => {
@@ -95,7 +101,7 @@ export default class CustomContentMarker {
     }
 
     buildForMouseInEditorSection(firstVisibleLine, lastVisibleLine) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
         const multilineCoordinates = this.algorithm.coloriseForMouseInEditorSection(firstVisibleLine, lastVisibleLine)
         multilineCoordinates.forEach((coordinates) => {
@@ -109,7 +115,7 @@ export default class CustomContentMarker {
      * @param {Number} lastVisibleLine 
      */
     display(firstVisibleLine, lastVisibleLine) {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
         if (this.algorithm) {
             const multilineCoordinates = this.algorithm.displayMarker(firstVisibleLine, lastVisibleLine)
             multilineCoordinates.forEach((coordinates) => {

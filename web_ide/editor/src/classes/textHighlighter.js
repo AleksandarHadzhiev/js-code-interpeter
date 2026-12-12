@@ -96,12 +96,12 @@ export default class TextHighlighter {
         this._removeExistingHighlighter()
         const newMarker = document.createElement('div')
         newMarker.classList.add('marker')
-        newMarker.setAttribute('id', 'marker')
+        newMarker.setAttribute('id', `marker-${this.id}`)
         this.placer.prepend(newMarker)
     }
 
     _removeExistingHighlighter() {
-        const markerElement = document.getElementById('marker')
+        const markerElement = document.getElementById(`marker-${this.id}`)
         if (markerElement)
             markerElement.remove()
     }
@@ -218,7 +218,7 @@ export default class TextHighlighter {
     displaySelectedText() {
         if (this.textSelector.highlighter.startingPoint != null) {
             this._buildMarker()
-            const markerElement = document.getElementById('marker')
+            const markerElement = document.getElementById(`marker-${this.id}`)
             if (markerElement)
                 this.textSelector.display(this.linesLoader.firstVisibleLine, this.linesLoader.lastVisibleLine)
         }
@@ -228,7 +228,7 @@ export default class TextHighlighter {
     }
 
     cleanSelectedText() {
-        const marker = document.getElementById('marker')
+        const marker = document.getElementById(`marker-${this.id}`)
         this._removeExistingHighlighter()
         this.textSelector.cleanSelectedText()
     }

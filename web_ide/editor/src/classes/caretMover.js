@@ -135,7 +135,7 @@ export default class CaretMover {
     _moveLeftOnSameLineWithoutCtrl(topOffset, leftOffset) {
         const caretIndex = this._getCurrentIndexForTopOffset(topOffset, leftOffset)
         let newIndex = caretIndex.index - 1
-        let text = caretIndex.fullText.substring(0, newIndex)
+        const text = caretIndex.fullText.substring(0, newIndex)
         let newLeftOffset = calculateWidthForText(this.lineContentElement, text)
         this.leftOffset = newLeftOffset
         this.caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
@@ -153,7 +153,7 @@ export default class CaretMover {
         const fullText = lineElement.textContent
         const leftOffsetInsideLineElement = leftOffset
         const width = calculateWidthForText(this.lineContentElement, fullText)
-        const currentIndexInText = turnWidthToIndexForText(leftOffsetInsideLineElement, width, fullText.length)
+        const currentIndexInText = turnWidthToIndexForText(leftOffsetInsideLineElement, width, fullText.length - 1)
         return {
             'index': currentIndexInText,
             'fullText': fullText

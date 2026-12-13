@@ -26,6 +26,7 @@ export class WorkbenchModel {
         const { splits, split } = this.workbench.openNewSplit(projectFile)
         this._resizeSplits(splits)
         openNewSplit(this.element, split)
+        this.workbench.updateProportions()
     }
 
     /**

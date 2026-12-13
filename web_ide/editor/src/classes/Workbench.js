@@ -49,4 +49,10 @@ export class Workbench {
         return { splits: this.splits, split: this.activeSplit }
     }
 
+    updateProportions() {
+        this.splits.forEach((split) => {
+            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions()
+        })
+    }
+
 }

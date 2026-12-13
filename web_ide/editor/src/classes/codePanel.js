@@ -1,6 +1,5 @@
 import CodePanelResizer from "./codePanelResizer.js";
 import ResizeDraggerObserver from "./resizeObserver.js";
-import ScreenResizer from "./screenResizer.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
 import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
 import ProjectFile from "./projectFile.js";
@@ -28,7 +27,6 @@ export default class CodePanel {
             menuWidth, this.screen, this.screenHeight,
             this.lineNumerationElement, this.lineContentElement,
             this.lineContentResizeObserver, resizeDraggerObserver, screenResizerObserver)
-        this.screenResizer = new ScreenResizer(screenResizerObserver, this.screen)
         this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen, this.contentElement)
         resizeDraggerObserver.addResizeListener(this.codePanelResizer)
         screenResizerObserver.addScreenResizeListener(this.codePanelResizer)

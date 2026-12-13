@@ -5,7 +5,6 @@ export default class CustomVerticalScrollbar {
     buildScrollableAreaVertical() {
         const scrollablearea = document.createElement('div')
         scrollablearea.classList.add('scrollable-area-vertical')
-        console.log(this.id)
         scrollablearea.setAttribute('id', `scrollable-area-vertical-${this.id}`)
         const scrollbar = this._buildScrollbarVertical()
         scrollablearea.appendChild(scrollbar)

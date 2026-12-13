@@ -61,8 +61,17 @@ export default class CodePanelScrollerLoader {
     }
 
     updateProportions() {
-        this.leftOffset = this.workbecnch.offsetLeft
-        this.codePanelWidth = this.screenWidth - this.leftOffset
+        const children = this.workbecnch.children
+        for (let index = 0; index < children.length; index++) {
+            const element = children[index];
+            const elementId = Number(element.id.substring(element.id.indexOf('-') + 1, element.id.length))
+            if (elementId == this.id) {
+                this.leftOffset = this.workbecnch.offsetLeft + element.offsetLeft
+                this.codePanelWidth = element.offsetWidth
+            }
+
+        }
+        // this.codePanelWidth = this.screenWidth - this.leftOffset
         this._changeVisibilityForHorizontalScrollbar()
     }
 

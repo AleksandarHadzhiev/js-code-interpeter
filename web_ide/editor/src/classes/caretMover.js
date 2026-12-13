@@ -13,6 +13,7 @@ export default class CaretMover {
      */
     constructor(scroller, lineContentElement, id) {
         this.leftOffset = 0
+        this.id = id
         this.content = document.getElementById(`content-${id}`)
         this.scroller = scroller
         this.bufferZone = 75
@@ -82,7 +83,7 @@ export default class CaretMover {
 
     _goUpALine(lineId) {
         const newLineId = lineId - 1
-        const previousLine = document.getElementById(String(newLineId))
+        const previousLine = document.getElementById(`${String(newLineId)}-${this.id}`)
         const newLeftOffset = calculateWidthForText(this.lineContentElement, previousLine.textContent)
         this.leftOffset = newLeftOffset
         caret.style = `top: ${previousLine.offsetTop}px; left: ${newLeftOffset}px;`
@@ -148,7 +149,7 @@ export default class CaretMover {
      */
     _getCurrentIndexForTopOffset(topOffset, leftOffset) {
         const lineId = Math.round(topOffset / 28.8)
-        const lineElement = document.getElementById(String(lineId))
+        const lineElement = document.getElementById(`${String(lineId)}-${this.id}`)
         const fullText = lineElement.textContent
         const leftOffsetInsideLineElement = leftOffset
         const width = calculateWidthForText(this.lineContentElement, fullText)
@@ -168,7 +169,7 @@ export default class CaretMover {
         const topOffset = caret.offsetTop
         const lineId = Math.round(topOffset / 28.8)
         this._scrollDown(lineId, lineId)
-        const oldLineElement = document.getElementById(String(lineId))
+        const oldLineElement = document.getElementById(`${String(lineId)}-${this.id}`)
         const lineElementWidth = calculateWidthForText(this.lineContentElement, oldLineElement.textContent)
         if (isUsingCtrl) {
             this._moveCaretRightWhileUsingCtrl(leftOffset, topOffset, lineId, lineElementWidth)
@@ -190,7 +191,7 @@ export default class CaretMover {
 
     _moveRightWhenGoingDownALine(lineId) {
         const newLineId = lineId + 1
-        const nextLineElement = document.getElementById(String(newLineId))
+        const nextLineElement = document.getElementById(`${String(newLineId)}-${this.id}`)
         const newLeftOffset = 0
         this.leftOffset = newLeftOffset
         caret.style = `top: ${nextLineElement.offsetTop}px; left: ${newLeftOffset}px;`
@@ -259,7 +260,7 @@ export default class CaretMover {
         if (topOffset > 0) {
             const lineId = Math.round(topOffset / 28.8)
             const newLineId = lineId - 1
-            const lineElement = document.getElementById(String(newLineId))
+            const lineElement = document.getElementById(`${String(newLineId)}-${this.id}`)
             let newLeftOffset = this._calculateNewLeftOffset(lineElement)
             const newOffset = lineElement.offsetTop
             caret.style = `top: ${newOffset}px; left: ${newLeftOffset}px;`
@@ -316,7 +317,7 @@ export default class CaretMover {
         if (topOffset < calculateTopOffset(2000)) {
             const lineId = Math.round(topOffset / 28.8)
             const newLineId = lineId + 1
-            const lineElement = document.getElementById(String(newLineId))
+            const lineElement = document.getElementById(`${String(newLineId)}-${this.id}`)
             let newLeftOffset = this._calculateNewLeftOffset(lineElement)
             const newOffset = lineElement.offsetTop
             caret.style = `top: ${newOffset}px; left: ${newLeftOffset}px;`

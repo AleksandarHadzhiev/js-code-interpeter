@@ -123,4 +123,8 @@ export default class Editor {
         this.isInUse = isInUse
         this.textHighlighter.displaySelectedText()
     }
+
+    cleanSelectedText() {
+        this.textHighlighter.cleanSelectedText()
+    }
 }

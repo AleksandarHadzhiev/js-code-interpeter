@@ -24,14 +24,3 @@ export function checkIfThereIsMarker(id) {
     }
     return false
 }
-
-/**
- * 
- * @param {Number} id 
- */
-export function clearMarker(id) {
-    const marker = document.getElementById(`marker-${id}`)
-    if (marker) {
-        marker.remove()
-    }
-}

@@ -16,7 +16,6 @@ import { TextEditsObserver } from "./TextEditsObserver.js";
 import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
-import { clearMarker } from "../functions/textOperations.js";
 export default class OepenedFile {
 
     /**
@@ -120,7 +119,7 @@ export default class OepenedFile {
                 this.reload()
             }
             if (start) {
-                clearMarker(this.id)
+                this.editor.cleanSelectedText()
             }
         })
 
@@ -151,7 +150,7 @@ export default class OepenedFile {
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
-                clearMarker(this.id)
+                this.editor.cleanSelectedText()
             }
         })
 

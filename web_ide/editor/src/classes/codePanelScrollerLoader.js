@@ -20,7 +20,7 @@ export default class CodePanelScrollerLoader {
      */
     constructor(id, menuWidth, lineNumerationtWidth, screenWidth, screenHeight, codeLoader, loaderHandler, lineContentElement, loaderElementResizeObserver) {
         this.id = id
-        this.workbecnch = document.getElementById('workbench')
+        this.workbench = document.getElementById('workbench')
 
         this.editorView = document.getElementById(`editor-view-${id}`)
         this.barVerticalWidth = 25
@@ -62,7 +62,7 @@ export default class CodePanelScrollerLoader {
     }
 
     updateProportions() {
-        const sizes = getSizes(this.workbecnch, this.id)
+        const sizes = getSizes(this.workbench, this.id)
         this.leftOffset = sizes.left
         this.codePanelWidth = sizes.panelWidth
         this._changeVisibilityForHorizontalScrollbar(this.id)

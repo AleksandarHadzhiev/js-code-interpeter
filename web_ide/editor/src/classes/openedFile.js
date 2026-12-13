@@ -16,6 +16,9 @@ import { TextEditsObserver } from "./TextEditsObserver.js";
 import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
+import ScrollOnCaretMovement from "./scrollingMechanisms/scrollOnCaretMovement.js";
+import CaretMover from "./caretMover.js"
+
 export default class OepenedFile {
 
     /**
@@ -171,6 +174,21 @@ export default class OepenedFile {
             this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
             this.editor.setIsInUse(this.isInUse)
         })
+        const hScroller = this.codePanelScrollerLoader.codePanelScroller.horizontalScroller
+        const vScroller = this.codePanelScrollerLoader.codePanelScroller.verticalScroller
+        this.caretScroller = new ScrollOnCaretMovement(
+            this.loaderHandler,
+            vScroller.barVerticalHandler,
+            this.codeLoader.linesLoader,
+            hScroller.contentScrollingHandler,
+            hScroller.barHorizontalHandler
+        )
+        console.log(this.codeLoader.lineContentElement)
+        this.caretMover = new CaretMover(
+            this.caretScroller,
+            this.codeLoader.lineContentElement,
+            id)
+        console.log(this.caretMover)
     }
 
     _setUpListeners() {

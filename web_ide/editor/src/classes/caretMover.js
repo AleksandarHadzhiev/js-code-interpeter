@@ -9,10 +9,11 @@ export default class CaretMover {
      * 
      * @param {ScrollOnCaretMovement} scroller 
      * @param {HTMLElement} lineContentElement 
+     * @param {Number} id 
      */
-    constructor(scroller, lineContentElement) {
+    constructor(scroller, lineContentElement, id) {
         this.leftOffset = 0
-        this.content = document.getElementById('content')
+        this.content = document.getElementById(`content-${id}`)
         this.scroller = scroller
         this.bufferZone = 75
         this.lineContentElement = lineContentElement

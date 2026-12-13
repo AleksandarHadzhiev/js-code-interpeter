@@ -155,6 +155,12 @@ export default class OepenedFile {
                 this.reload()
                 this.editor.cleanSelectedText()
             }
+            else {
+                const caret = document.getElementById(`caret`)
+                if (caret) {
+                    this.caretMover.moveCaretBasedOnKeybordKey(e, caret)
+                }
+            }
         })
 
         window.addEventListener('mouseup', (e) => {

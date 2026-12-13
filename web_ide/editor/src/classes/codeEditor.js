@@ -6,11 +6,10 @@ import { TextEditsObserver } from "./TextEditsObserver.js";
 import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
 import calculateWidthForText from "./calculators/widthOfTextCalculator.js";
 import { checkIfThereIsMarker } from "../functions/textOperations.js";
-import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
+import OepenedFile from "./openedFile.js";
 
 export class CodeEditor {
     constructor() {
-        // what do you need for you to make sense, you need to take the responsibilities of the OpenedFile
         this.textStructure = null
         this.longestLine = ""
         this.contentElement = null
@@ -19,81 +18,76 @@ export class CodeEditor {
         this.editsObserver.setTrigger(this.textStructure)
         this.reload = null
         this.triggeredId = null
+        this._file = null
         const writer = document.getElementById('writer')
+        writer.addEventListener('input', (e) => {
+            if (this.triggeredId !== this.id) return
 
-        // writer.addEventListener('app:focus', (event) => {
-        //     this.triggeredId = event.detail.id
-        // })
+            this.contentElement = document.getElementById(`content-${this.id}`)
+            const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
+            const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
+            if (e.data !== null) {
+                let positionRange = null
+                if (start && end && checkIfThereIsMarker(this.id)) {
+                    const selectionRange = new TextSelectionRnage(start, end)
+                    positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
+                }
+                else {
+                    const position = getPosition(this.textStructure.lines(), this.contentElement, this.id)
+                    positionRange = { start: position, end: null }
+                }
+                const edit = this.editsObserver.notify(e.data, positionRange)
+                this._file.reload(edit, this.textStructure)
+            }
+            if (start) {
+                this.editor = this._file.editor
+                this.editor.cleanSelectedText()
+            }
+        })
 
-        // writer.addEventListener('input', (e) => {
-        //     console.log("HMM")
-        //     if (this.triggeredId !== this.id) return
-        //     if (this.contentElement == null) this.contentElement = document.getElementById(`content-${this.id}`)
-        //     // const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
-        //     // const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
-        //     if (e.data !== null) {
-        //         let positionRange = null
-        //         // if (start && end && checkIfThereIsMarker()) {
-        //         //     const selectionRange = new TextSelectionRnage(start, end)
-        //         //     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
-        //         // }
-        //         // else {
-        //         //     const position = getPosition(this.textStructure.lines())
-        //         //     positionRange = { start: position, end: null }
-        //         // }
-        //         const position = getPosition(this.textStructure.lines(), this.contentElement)
-        //         positionRange = { start: position, end: null }
-        //         const edit = this.editsObserver.notify(e.data, positionRange)
-        //         console.log(edit)
-        //         const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-        //         this._repositionCarot(edit, leftOffset)
-        //         this.reload()
-        //     }
-        //     // if (start) {
-        //     //     clearMarker()
-        //     // }
-        // })
+        writer.addEventListener('keydown', (e) => {
+            if (this.triggeredId !== this.id) return
 
-        // writer.addEventListener('keydown', (e) => {
+            this.contentElement = document.getElementById(`content-${this.id}`)
+            const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
+            const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
+            let positionRange = null
+            if (start && end && checkIfThereIsMarker(this.id)) {
+                const selectionRange = new TextSelectionRnage(start, end)
+                positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
+            }
+            else {
+                const position = getPosition(this.textStructure.lines(), this.contentElement, this.id)
+                positionRange = { start: position, end: null }
+            }
+            if (e.key.toLowerCase() === "enter") {
+                const edit = this.editsObserver.notify('\n', positionRange)
+                const caretPositionAfterInsert = this.editsObserver.notify('\n', positionRange)
+                this._file.reload(edit, this.textStructure, caretPositionAfterInsert)
+            }
+            else if (e.key.toLowerCase() === "backspace") {
+                const edit = this.editsObserver.notify('backspace', positionRange)
+                this._file.reload(edit, this.textStructure)
+            }
+            else {
+                const caret = document.getElementById(`caret-${this.id}`)
+                if (caret) {
+                    this._file.caretMover.moveCaretBasedOnKeybordKey(e, caret)
+                }
+            }
+            this.editor.cleanSelectedText()
+        })
 
-        //     if (this.triggeredId !== this.id) return
-        //     if (this.contentElement == null) this.contentElement = document.getElementById(`content-${this.id}`)
-
-        //     // const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
-        //     // const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
-        //     let positionRange = null
-        //     // if (start && end && checkIfThereIsMarker()) {
-        //     //     const selectionRange = new TextSelectionRnage(start, end)
-        //     //     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
-        //     // }
-        //     // else {
-        //     //     const position = getPosition(this.textStructure.lines())
-        //     //     positionRange = { start: position, end: null }
-        //     // }
-        //     const position = getPosition(this.textStructure.lines(), this.contentElement)
-        //     positionRange = { start: position, end: null }
-        //     if (e.key.toLowerCase() === "enter") {
-        //         const edit = this.editsObserver.notify('\n', positionRange)
-        //         // const caretPositionAfterInsert = this.editsObserver.notify('\n', positionRange)
-        //         // const leftOffset = calculateWidthForText(this.contentElement, edit)
-        //         this._repositionCarot(edit, 0)
-        //         this.reload()
-        //     }
-        //     else if (e.key.toLowerCase() === "backspace") {
-        //         const edit = this.editsObserver.notify('backspace', positionRange)
-        //         const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-        //         this._repositionCarot(edit, leftOffset)
-        //         this.reload()
-        //         // clearMarker()
-        //     }
-        // })
+        writer.addEventListener('app:focus', (event) => {
+            this.triggeredId = event.detail.id
+            this._file._temp(event.detail.id)
+        })
 
         window.addEventListener('mouseup', (e) => {
             if (checkIfThereIsMarker(this.id)) {
                 document.getElementById('writer').focus()
             }
         })
-
     }
 
     /**
@@ -113,22 +107,10 @@ export class CodeEditor {
     }
 
     /**
-     * 
-     * @param {{line: Number; text: String;}} edit 
-     * @param {Number} leftOffset 
+     * @param {OepenedFile} file 
      */
-    _repositionCarot(edit, leftOffset) {
-        const caret = document.getElementById('caret')
-        const topOffset = calculateTopOffset(edit.line)
-        caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
+    set file(file) {
+        this._file = file
+        this.editor = file.editor
     }
-
-
-    /**
-     * @param {Function} reload
-     */
-    setReload(reload) {
-        this.reload = reload
-    }
-
 }

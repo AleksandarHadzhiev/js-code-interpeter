@@ -12,13 +12,14 @@ import ResizeDraggerObserver from "./resizeObserver.js";
 import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
-import { TextEditsObserver } from "./TextEditsObserver.js";
-import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
-import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
+import ScrollOnCaretMovement from "./scrollingMechanisms/scrollOnCaretMovement.js";
+import CaretMover from "./caretMover.js"
+
 export default class OepenedFile {
 
     /**
+     * @param {TextDataStructure} structure
      * @param {Number} id
      * @param {Number} menuWidth
      * @param {ProjectFile} projectFile 
@@ -32,6 +33,7 @@ export default class OepenedFile {
      * @param {HTMLElement} contentElement
     */
     constructor(
+        structure,
         id, menuWidth, projectFile, screen, screenHeight,
         lineNumerationElement, lineContentElement,
         lineContentResizeObserver,
@@ -52,11 +54,11 @@ export default class OepenedFile {
         this.lineContentResizeObserver = lineContentResizeObserver
         this.projectFile = projectFile
         this.lineContentResizer = new LineContentElementResizer(this.lineContentElement)
+        this.id = id
         if (this.fileName != "") {
-            this._loadOpenedFile(resizeDraggerObserver, screenResizerObserver, id)
+            this._loadOpenedFile(structure, resizeDraggerObserver, screenResizerObserver, id)
             this.tunrOn()
         }
-        this.id = id
     }
 
     tunrOn() {
@@ -73,14 +75,12 @@ export default class OepenedFile {
         // }
     }
 
-    _loadOpenedFile(resizeDraggerObserver, screenResizerObserver, id) {
+    _loadOpenedFile(structure, resizeDraggerObserver, screenResizerObserver, id) {
         this.resizeDraggerObserver = resizeDraggerObserver
         this.screenResizerObserver = screenResizerObserver
         this.screenWidth = this.screen.offsetWidth
         this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
         this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
-        this.fileContent = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(this.fileName))
-        this.editsObserver = new TextEditsObserver()
         this.codeLoader = new CodeLoader(
             this.screen, this.screenHeight, this.loaderElementResizeObserver, this.lineNumerationElement, this.lineContentElement, this.lineContentResizeObserver
         )
@@ -96,81 +96,21 @@ export default class OepenedFile {
             resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
-        this.editsObserver.setTrigger(this.fileContent)
-        document.getElementById('writer').addEventListener('input', (e) => {
-            if (this.triggeredId !== this.id) return
-
-            this.contentElement = document.getElementById(`content-${this.id}`)
-            const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
-            const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
-            if (e.data !== null) {
-                let positionRange = null
-                if (start && end && checkIfThereIsMarker(this.id)) {
-                    const selectionRange = new TextSelectionRnage(start, end)
-                    positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
-                }
-                else {
-                    const position = getPosition(this.fileContent.lines(), this.contentElement)
-                    positionRange = { start: position, end: null }
-                }
-                const edit = this.editsObserver.notify(e.data, positionRange)
-                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-                this._repositionCarot(edit, leftOffset)
-                this.reload()
-            }
-            if (start) {
-                this.editor.cleanSelectedText()
-            }
-        })
-
-        document.getElementById('writer').addEventListener('keydown', (e) => {
-            if (this.triggeredId !== this.id) return
-
-            this.contentElement = document.getElementById(`content-${this.id}`)
-            const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
-            const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
-            let positionRange = null
-            if (start && end && checkIfThereIsMarker(this.id)) {
-                const selectionRange = new TextSelectionRnage(start, end)
-                positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
-            }
-            else {
-                const position = getPosition(this.fileContent.lines(), this.contentElement)
-                positionRange = { start: position, end: null }
-            }
-            if (e.key.toLowerCase() === "enter") {
-                const edit = this.editsObserver.notify('\n', positionRange)
-                // const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
-                // const leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
-                this._repositionCarot(edit, 0)
-                this.reload()
-            }
-            else if (e.key.toLowerCase() === "backspace") {
-                const edit = this.editsObserver.notify('backspace', positionRange)
-                const leftOffset = calculateWidthForText(this.contentElement, edit.text)
-                this._repositionCarot(edit, leftOffset)
-                this.reload()
-                this.editor.cleanSelectedText()
-            }
-        })
-
-        window.addEventListener('mouseup', (e) => {
-            if (checkIfThereIsMarker(this.id)) {
-                document.getElementById('writer').focus()
-            }
-        })
-
         this._setUpListeners()
-        this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine, id)
-
-        writer.addEventListener('app:focus', (event) => {
-            this.triggeredId = event.detail.id
-            if (this.triggeredId == this.id)
-                this.isInUse = true
-            else this.isInUse = false
-            this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-            this.editor.setIsInUse(this.isInUse)
-        })
+        this.load(structure)
+        const hScroller = this.codePanelScrollerLoader.codePanelScroller.horizontalScroller
+        const vScroller = this.codePanelScrollerLoader.codePanelScroller.verticalScroller
+        this.caretScroller = new ScrollOnCaretMovement(
+            this.loaderHandler,
+            vScroller.barVerticalHandler,
+            this.codeLoader.linesLoader,
+            hScroller.contentScrollingHandler,
+            hScroller.barHorizontalHandler
+        )
+        this.caretMover = new CaretMover(
+            this.caretScroller,
+            this.codeLoader.lineContentElement,
+            id)
     }
 
     _setUpListeners() {
@@ -191,13 +131,29 @@ export default class OepenedFile {
      * @param {Number} leftOffset 
      */
     _repositionCarot(edit, leftOffset) {
-        const caret = document.getElementById('caret')
+        const caret = document.getElementById(`caret-${this.id}`)
         const topOffset = calculateTopOffset(edit.line)
         caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
     }
 
-    reload() {
-        this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine, this.id)
+    reload(edit, textStructure, caretPositionAfterInsert) {
+        let leftOffset = calculateWidthForText(this.contentElement, edit.text)
+        if (caretPositionAfterInsert)
+            leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
+        this._repositionCarot(edit, leftOffset)
+        this.load(textStructure)
+    }
+
+    _temp(triggeredId) {
+        if (triggeredId == this.id)
+            this.isInUse = true
+        else this.isInUse = false
+        this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+        this.editor.setIsInUse(this.isInUse)
+    }
+
+    load(content) {
+        this.codeLoader.loadContentFromFileWithName(content, this.projectFile.longestLine, this.id)
         this.codePanelScrollerLoader.reloadPositioning()
     }
 }

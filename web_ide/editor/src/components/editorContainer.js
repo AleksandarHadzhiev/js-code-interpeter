@@ -76,7 +76,7 @@ export class CustomEditorContainer extends HTMLElement {
     _buildCaret() {
         const caretElement = document.createElement('div')
         caretElement.classList.add('hidden')
-        caretElement.setAttribute('id', 'caret')
+        caretElement.setAttribute('id', `caret-${this._id}`)
         return caretElement
     }
 

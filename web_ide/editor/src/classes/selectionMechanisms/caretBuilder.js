@@ -80,11 +80,12 @@ export default class CaretBuilder {
     }
 
     _buildCaret() {
-        let caretElement = document.getElementById(`caret-${this.id}`)
-        if (caretElement) {
-            caretElement.remove()
+        let carets = document.getElementsByClassName('caret')
+        for (let index = 0; index < carets.length; index++) {
+            const element = carets[index];
+            element.remove()
         }
-        caretElement = document.createElement('div')
+        const caretElement = document.createElement('div')
         caretElement.classList.add('caret')
         caretElement.setAttribute('id', `caret-${this.id}`)
         return caretElement

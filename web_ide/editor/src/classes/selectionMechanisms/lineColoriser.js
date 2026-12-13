@@ -108,7 +108,6 @@ export default class LineColoriser {
      * @param {Number} lastLine 
      */
     _fullyColoriselinesBetweenTwoLines(firstLine, lastLine) {
-
         for (let index = firstLine; index <= lastLine; index++) {
             const lineElement = document.getElementById(`${index}-${this.editorId}`);
             if (lineElement != null) {
@@ -476,6 +475,7 @@ export default class LineColoriser {
     }
 
     coloriseForMouseInEditorSection(firstVisibleLine, lastVisibleLine) {
+        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
         this.coordinatesToHighlight.clear()
         if (this.startingPoint.lineId >= firstVisibleLine && this.startingPoint.lineId <= lastVisibleLine) {
             this._coloriseForWhenMouseIsInEditorScreenWithStartingPointVisible(this.endingPoint.lineId, this.startingPoint.lineId)

@@ -157,7 +157,6 @@ export default class OepenedFile {
             }
             else {
                 const caret = document.getElementById(`caret-${this.id}`)
-                console.log(caret)
                 if (caret) {
                     this.caretMover.moveCaretBasedOnKeybordKey(e, caret)
                 }
@@ -190,12 +189,10 @@ export default class OepenedFile {
             hScroller.contentScrollingHandler,
             hScroller.barHorizontalHandler
         )
-        console.log(this.codeLoader.lineContentElement)
         this.caretMover = new CaretMover(
             this.caretScroller,
             this.codeLoader.lineContentElement,
             id)
-        console.log(this.caretMover)
     }
 
     _setUpListeners() {

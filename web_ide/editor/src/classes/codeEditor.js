@@ -41,6 +41,7 @@ export class CodeEditor {
             }
             if (start) {
                 this.editor = this._file.editor
+                this.editor.cleanSelectedText()
             }
         })
 
@@ -61,7 +62,7 @@ export class CodeEditor {
             }
             if (e.key.toLowerCase() === "enter") {
                 const edit = this.editsObserver.notify('\n', positionRange)
-                const caretPositionAfterInsert = this.editsObserver.notify('\n', position)
+                const caretPositionAfterInsert = this.editsObserver.notify('\n', positionRange)
                 this._file.reload(edit, this.textStructure, caretPositionAfterInsert)
             }
             else if (e.key.toLowerCase() === "backspace") {
@@ -74,6 +75,7 @@ export class CodeEditor {
                     this._file.caretMover.moveCaretBasedOnKeybordKey(e, caret)
                 }
             }
+            this.editor.cleanSelectedText()
         })
 
         writer.addEventListener('app:focus', (event) => {
@@ -82,10 +84,8 @@ export class CodeEditor {
         })
 
         window.addEventListener('mouseup', (e) => {
-            if (checkIfThereIsMarker()) {
-                if (checkIfThereIsMarker(this.id)) {
-                    document.getElementById('writer').focus()
-                }
+            if (checkIfThereIsMarker(this.id)) {
+                document.getElementById('writer').focus()
             }
         })
     }
@@ -97,12 +97,10 @@ export class CodeEditor {
      * @returns {CodeEditor}
      */
     focusEditor(projectFile, id) {
-        console.log('HMM')
         if (this.textStructure == null) {
             this.textStructure = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
             this.longestLine = projectFile.longestLine
         }
-        console.log(this.textStructure)
         this.id = id
         this.editsObserver.setTrigger(this.textStructure)
         return this

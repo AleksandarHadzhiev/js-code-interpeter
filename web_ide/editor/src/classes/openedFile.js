@@ -56,7 +56,6 @@ export default class OepenedFile {
         this.lineContentResizer = new LineContentElementResizer(this.lineContentElement)
         this.id = id
         if (this.fileName != "") {
-            console.log(this.fileName)
             this._loadOpenedFile(structure, resizeDraggerObserver, screenResizerObserver, id)
             this.tunrOn()
         }
@@ -77,7 +76,6 @@ export default class OepenedFile {
     }
 
     _loadOpenedFile(structure, resizeDraggerObserver, screenResizerObserver, id) {
-        console.log(id)
         this.resizeDraggerObserver = resizeDraggerObserver
         this.screenResizerObserver = screenResizerObserver
         this.screenWidth = this.screen.offsetWidth
@@ -139,7 +137,6 @@ export default class OepenedFile {
     }
 
     reload(edit, textStructure, caretPositionAfterInsert) {
-        console.log("HERE")
         let leftOffset = calculateWidthForText(this.contentElement, edit.text)
         if (caretPositionAfterInsert)
             leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
@@ -156,8 +153,6 @@ export default class OepenedFile {
     }
 
     load(content) {
-        console.log("HMM")
-        console.log(this.id)
         this.codeLoader.loadContentFromFileWithName(content, this.projectFile.longestLine, this.id)
         this.codePanelScrollerLoader.reloadPositioning()
     }

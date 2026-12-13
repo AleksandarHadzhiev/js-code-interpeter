@@ -38,7 +38,6 @@ export class ItemView {
     set element(element) {
         this._element = element
         this.codePanel = new CodePanel(this.id, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
-        console.log(this._editor)
         this.codePanel.updateForFile(this._file, this._editor.textStructure)
         const file = this.codePanel.codePanelObserver.currentFile
         this._editor.file = file

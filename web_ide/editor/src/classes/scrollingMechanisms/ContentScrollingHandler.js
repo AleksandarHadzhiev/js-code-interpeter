@@ -17,7 +17,6 @@ export default class ContentScrollingHandler {
         this.maxLeftOffset = 0
         this.minLeftOffset = this._defineMinLeftOffset()
         this.leftOffset = 0
-        console.log(id)
         this.caretPlacer = document.getElementById(`caret-placer-${id}`)
     }
 

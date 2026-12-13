@@ -1,5 +1,6 @@
 import CustomHorizontalScrollbar from "../components/scrollbars/horizontal.js";
 import CustomVerticalScrollbar from "../components/scrollbars/vertical.js";
+import { getSizes } from "../functions/scrolling.js";
 import CodeLoader from "./codeLoader.js";
 import CodePanelScroller from "./codePanelScroller.js";
 import LoaderElementResizeObserver from "./loaderElementResizeObserver.js";
@@ -61,16 +62,9 @@ export default class CodePanelScrollerLoader {
     }
 
     updateProportions() {
-        const children = this.workbecnch.children
-        for (let index = 0; index < children.length; index++) {
-            const element = children[index];
-            const elementId = Number(element.id.substring(element.id.indexOf('-') + 1, element.id.length))
-            if (elementId == this.id) {
-                this.leftOffset = this.workbecnch.offsetLeft + element.offsetLeft
-                this.codePanelWidth = element.offsetWidth
-            }
-
-        }
+        const sizes = getSizes(this.workbecnch, this.id)
+        this.leftOffset = sizes.left
+        this.codePanelWidth = sizes.panelWidth
         this._changeVisibilityForHorizontalScrollbar(this.id)
         this._changeVisibilityForVerticalScrollbar(this.id)
     }

@@ -2,12 +2,13 @@
  * 
  * @param {HTMLElement} workbench 
  * @param {Number} id 
+ * @returns {{left: Number, panelWidth: Number}}
  */
-export function updateSizes(workbench, id) {
+export function getSizes(workbench, id) {
     const children = workbench.children
     const sizes = {
         left: 0,
-        panelWidht: 0
+        panelWidth: 0
     }
     for (let index = 0; index < children.length; index++) {
         const element = children[index];
@@ -16,7 +17,7 @@ export function updateSizes(workbench, id) {
         if (elementId == id) {
             index = children.length
             sizes.left = workbench.offsetLeft + element.offsetLeft
-            sizes.panelWidht = element.offsetWidth
+            sizes.panelWidth = element.offsetWidth
         }
     }
     return sizes

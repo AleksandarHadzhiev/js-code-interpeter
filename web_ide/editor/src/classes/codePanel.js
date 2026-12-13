@@ -4,6 +4,7 @@ import ScreenResizerObserver from "./screenResizerObserver.js";
 import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
 import ProjectFile from "./projectFile.js";
 import CodePanelObserver from "./codePanelObserver.js";
+import TextDataStructure from "../DataStructures/TextDataStructure.js";
 
 export default class CodePanel {
     /**
@@ -36,8 +37,9 @@ export default class CodePanel {
     /**
      * 
      * @param {ProjectFile} projectFile 
+     * @param {TextDataStructure} projectFile 
      */
-    updateForFile(projectFile) {
-        this.codePanelObserver.openFile(projectFile, this.contentElement, this.id)
+    updateForFile(projectFile, structure) {
+        this.codePanelObserver.openFile(projectFile, this.contentElement, this.id, structure)
     }
 }

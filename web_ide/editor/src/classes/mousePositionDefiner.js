@@ -22,7 +22,7 @@ export default class MousePositionDefiner {
         this.widthOfUnSelectableAreaOnTheRight = 25
         this.height = screenHeight
         this.textLengthInLines = textLengthInLines
-        this.topOffset = this.navigationHeight
+        this.topOffset = this.navigationHeight + 25
         this.windowSectionScrolling = null
         this.mousePosition = null
         this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen
@@ -69,7 +69,7 @@ export default class MousePositionDefiner {
      */
     defineMousePosition(event) {
         this.windowSectionScrolling = WindowSection.CENTRE
-        const mouseYPositionBasedOnPage = event.pageY + this.topOffset - this.navigationHeight
+        const mouseYPositionBasedOnPage = event.pageY
         this.mousePosition = this._defineSectionOfTextSelection(event, mouseYPositionBasedOnPage)
         return this.mousePosition
     }
@@ -83,34 +83,34 @@ export default class MousePositionDefiner {
     _defineSectionOfTextSelection(event, mouseYPositionBasedOnPage) {
         const mouseXPosition = event.pageX
         const maxTopOffsetForSelection = calculateTopOffset(this.textLengthInLines)
-        const pointWhenBottomBegins = this.height + this.topOffset
+        const pointWhenBottomBegins = this.height + this.topOffset - 60
         const maxRightMousePositionForCentreTextSelection = this.right - this.widthOfUnSelectableAreaOnTheRight
         if (mouseYPositionBasedOnPage > maxTopOffsetForSelection) {
             return MousePosition.BOTTOM
         }
-        else if (mouseYPositionBasedOnPage == 0 && this.windowSectionScrollig == WindowSection.BOTTOM) {
+        if (mouseYPositionBasedOnPage == 0 && this.windowSectionScrollig == WindowSection.BOTTOM) {
             return MousePosition.BOTTOM
         }
-        else if (mouseYPositionBasedOnPage == 0 && this.windowSectionScrollig == WindowSection.TOP) {
+        if (mouseYPositionBasedOnPage == 0 && this.windowSectionScrollig == WindowSection.TOP) {
             return MousePosition.TOP
         }
-        else if (mouseYPositionBasedOnPage > pointWhenBottomBegins || pointWhenBottomBegins - mouseYPositionBasedOnPage <= 30) {
+        if (mouseYPositionBasedOnPage > pointWhenBottomBegins || pointWhenBottomBegins - mouseYPositionBasedOnPage <= 30) {
             this.windowSectionScrollig = WindowSection.BOTTOM
             return MousePosition.BOTTOM
         }
-        else if (mouseYPositionBasedOnPage == this.topOffset && mouseYPositionBasedOnPage == 0) {
+        if (mouseYPositionBasedOnPage == this.topOffset && mouseYPositionBasedOnPage == 0) {
             this.windowSectionScrollig = WindowSection.TOP
             return MousePosition.TOP
         }
-        else if (mouseYPositionBasedOnPage < this.topOffset && mouseYPositionBasedOnPage != 0) {
+        if (mouseYPositionBasedOnPage < this.topOffset && mouseYPositionBasedOnPage != 0) {
             this.windowSectionScrollig = WindowSection.TOP
             return MousePosition.TOP
         }
-        else if (mouseXPosition < (this.leftOffset + 75)) {
+        if (mouseXPosition < (this.leftOffset + 75)) {
             this.windowSectionScrollig = WindowSection.LEFT
             return MousePosition.LEFT
         }
-        else if (mouseXPosition > maxRightMousePositionForCentreTextSelection) {
+        if (mouseXPosition > maxRightMousePositionForCentreTextSelection) {
             this.windowSectionScrollig = WindowSection.RIGHT
             return MousePosition.RIGHT
         }

@@ -22,18 +22,16 @@ export default class CodePanelResizer {
     updateProportions(width) {
         this.leftOffset = width
         this.width = this.screenWidth - this.leftOffset
-        this.content.style = `
-                left: ${this.leftOffset}px;
-                width: ${this.width}px;
-            `
+        // this.content.style = `
+        //         width: ${this.width}px;
+        //     `
     }
 
     updateScreenSizes(newWidth, newHeight) {
         this.width = newWidth - this.leftOffset
         this.screenWidth = newWidth
-        this.content.style = `
-                left: ${this.leftOffset}px;
-                width: ${this.width}px;
-        `
+        // this.content.style = `
+        //         width: ${this.width}px;
+        // `
     }
 }

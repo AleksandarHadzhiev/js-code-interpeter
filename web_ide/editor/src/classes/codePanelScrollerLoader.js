@@ -19,6 +19,8 @@ export default class CodePanelScrollerLoader {
      */
     constructor(id, menuWidth, lineNumerationtWidth, screenWidth, screenHeight, codeLoader, loaderHandler, lineContentElement, loaderElementResizeObserver) {
         this.id = id
+        this.workbecnch = document.getElementById('workbench')
+
         this.editorView = document.getElementById(`editor-view-${id}`)
         this.barVerticalWidth = 25
         this.offseLeftForScrollbar = menuWidth + this.barVerticalWidth
@@ -58,8 +60,8 @@ export default class CodePanelScrollerLoader {
         }
     }
 
-    updateProportions(newWidth) {
-        this.leftOffset = newWidth + this.lineNumerationtWidth
+    updateProportions() {
+        this.leftOffset = this.workbecnch.offsetLeft
         this.codePanelWidth = this.screenWidth - this.leftOffset
         this._changeVisibilityForHorizontalScrollbar()
     }
@@ -86,13 +88,11 @@ export default class CodePanelScrollerLoader {
         if (this.lineContentWidth > this.codePanelWidth && this.horizontalBar == null) {
             this.horizontalBar = this.customHorizontalScrollbar.buildScrollableAreaHorizontal()
             let width = this.codePanelWidth - this.offseLeftForScrollbar
-            // this.horizontalBar.style = `left: ${this.leftOffset}px; width: ${width}px;`
             this.editorView.appendChild(this.horizontalBar)
             this.codePanelScroller.setHorizontalScroller(this.screenHeight, this.screenWidth, this.lineContentWidth, this.leftOffset)
         }
         else if (this.lineContentWidth > this.codePanelWidth && this.horizontalBar) {
             let width = this.codePanelWidth - this.offseLeftForScrollbar
-            // this.horizontalBar.style = `left: ${this.leftOffset}px; width: ${width}px;`
             this.codePanelScroller.updateProportions(this.leftOffset, width, this.lineContentWidth, this.screenHeight)
         }
         else if (this.lineContentWidth < this.codePanelWidth) {

@@ -9,14 +9,15 @@ export default class HorizontalScroller {
      * @param {Number} lineContentWidth 
      * @param {Number} lineNumerationWidth 
      * @param {HTMLElement} lineContentElement 
+     * @param {Number} id
      */
-    constructor(screenHeight, leftOffset, lineContentWidth, lineNumerationWidth, lineContentElement) {
+    constructor(screenHeight, leftOffset, lineContentWidth, lineNumerationWidth, lineContentElement, id) {
         this.id = `${lineContentWidth}:[002]`
         this.screenHeight = screenHeight
-        this.scrollbarAreaElement = document.getElementById('scrollable-area-horizontal')
+        this.scrollbarAreaElement = document.getElementById(`scrollable-area-horizontal-${id}`)
         this.heightOfAllowedAreaForScrolling = this.scrollbarAreaElement.offsetHeight
-        this.scrollbarWidth = document.getElementById('scrollbar-horizontal').offsetWidth
-        this.barElement = document.getElementById('bar-horizontal')
+        this.scrollbarWidth = document.getElementById(`scrollbar-horizontal-${id}`).offsetWidth
+        this.barElement = document.getElementById(`bar-horizontal-${id}`)
         this.barWidth = this.barElement.offsetWidth
         this.isScrolling = false
         this.leftOffset = leftOffset

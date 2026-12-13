@@ -94,7 +94,8 @@ export default class CodePanelScroller {
             leftOffset,
             lineContentWidth,
             this.lineNumerationWidth,
-            this.lineContentElement
+            this.lineContentElement,
+            this.id
         )
     }
 

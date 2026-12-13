@@ -32,7 +32,7 @@ export default class CodePanelScrollerLoader {
         this.isInUse = false
         this.horizontalBar = document.getElementById('scrollable-area-horizontal')
         this.verticalBar = document.getElementById(`scrollable-area-vertical-${id}`)
-        this.customHorizontalScrollbar = new CustomHorizontalScrollbar()
+        this.customHorizontalScrollbar = new CustomHorizontalScrollbar(id)
         this.customVerticalScrollbar = new CustomVerticalScrollbar(id)
         this.codePanelScroller = new CodePanelScroller(id,
             codeLoader, loaderHandler, lineNumerationtWidth,

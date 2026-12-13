@@ -2,8 +2,16 @@ import ProjectFile from "./projectFile.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { SplitterModel } from "./SplitterMode.js";
 import { SplitView } from "./SplitView.js";
+import ResizeDraggerObserver from "./resizeObserver.js";
+import ScreenResizerObserver from "./screenResizerObserver.js";
 
 export class Workbench {
+    /**
+     * 
+     * @param {Number} defaultSidebarPanelWidth 
+     * @param {ResizeDraggerObserver} resizeDraggerOberver 
+     * @param {ScreenResizerObserver} screenResizerObserver 
+     */
     constructor(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
         this.name = "WORKBENCH"
         this.splits = []
@@ -52,6 +60,7 @@ export class Workbench {
     updateProportions() {
         this.splits.forEach((split) => {
             split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions()
+            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(0)
         })
     }
 

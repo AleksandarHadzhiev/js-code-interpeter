@@ -167,8 +167,6 @@ export default class OepenedFile {
         })
 
         this._setUpListeners()
-        const leftOffset = this.contentElement.offsetLeft
-        this.codePanelScrollerLoader.updateProportions(leftOffset)
         this.codeLoader.loadContentFromFileWithName(this.fileContent, this.projectFile.longestLine, id)
 
         writer.addEventListener('app:focus', (event) => {

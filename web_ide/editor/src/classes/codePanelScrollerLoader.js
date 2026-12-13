@@ -71,16 +71,15 @@ export default class CodePanelScrollerLoader {
             }
 
         }
-        // this.codePanelWidth = this.screenWidth - this.leftOffset
-        this._changeVisibilityForHorizontalScrollbar()
+        this._changeVisibilityForHorizontalScrollbar(this.id)
+        this._changeVisibilityForVerticalScrollbar(this.id)
     }
 
     updateScreenSizes(newWidth, newHeight) {
         this.screenWidth = newWidth
         this.screenHeight = newHeight
         this.codePanelWidth = this.screenWidth - this.leftOffset
-        this._changeVisibilityForHorizontalScrollbar(this.id)
-        this._changeVisibilityForVerticalScrollbar(this.id)
+
     }
 
     updateHeight(height) {

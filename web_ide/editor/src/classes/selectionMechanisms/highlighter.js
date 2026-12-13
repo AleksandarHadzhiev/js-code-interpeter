@@ -306,7 +306,6 @@ export default class Highlighter {
             fullText = container.textContent
         }
         id = Number(id.substring(0, id.indexOf('-')))
-
         const leftOffset = calculateTotalLeftOffsetOfCaretInTheLine(leftOffsetDTO, this.contentElement)
         return new StartingPoint(this.id, Number(id), topOffset, leftOffset, fullText)
     }

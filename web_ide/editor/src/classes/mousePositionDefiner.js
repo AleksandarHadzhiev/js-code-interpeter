@@ -47,7 +47,7 @@ export default class MousePositionDefiner {
      */
     updateScreenSizes(newWidth, newHeight) {
         const sizes = getSizes(document.getElementById('workbench'), this.id)
-        this.leftOffset = sizes.left
+        this.leftOffset = sizes.left + 75
         this.widthOfScreen = sizes.panelWidth
         this.height = newHeight
         this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen

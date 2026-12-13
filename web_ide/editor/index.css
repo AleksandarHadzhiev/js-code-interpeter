@@ -49,6 +49,7 @@ html::selection {
 }
 
 .navigation {
+    user-select: none;
     position: absolute;
     top: 0%;
     left: 0%;
@@ -226,6 +227,7 @@ html::selection {
     top: 0%;
     background-color: transparent;
     pointer-events: none;
+    user-select: none;
 }
 
 .scrollbar-vertical {
@@ -259,6 +261,7 @@ html::selection {
     bottom: 0%;
     background-color: transparent;
     pointer-events: none;
+    user-select: none;
 }
 
 .scrollbar-horizontal {
@@ -324,6 +327,7 @@ html::selection {
 }
 
 .caret-placer {
+    user-select: none;
     pointer-events: none;
     position: absolute;
     left: var(--width-for-menu);

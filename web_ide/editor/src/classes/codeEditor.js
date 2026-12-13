@@ -89,7 +89,7 @@ export class CodeEditor {
         // })
 
         window.addEventListener('mouseup', (e) => {
-            if (checkIfThereIsMarker()) {
+            if (checkIfThereIsMarker(this.id)) {
                 document.getElementById('writer').focus()
             }
         })

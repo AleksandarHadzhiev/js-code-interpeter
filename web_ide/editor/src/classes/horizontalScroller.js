@@ -26,6 +26,7 @@ export default class HorizontalScroller {
             this.scrollbarWidth, this.barWidth, this.barElement
         )
         this.contentScrollingHandler = new ContentScrollingHandler(
+            id,
             lineContentWidth,
             lineNumerationWidth,
             this.scrollbarWidth,

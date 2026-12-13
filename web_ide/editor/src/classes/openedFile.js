@@ -16,7 +16,6 @@ import { TextEditsObserver } from "./TextEditsObserver.js";
 import { checkIfThereIsMarker, getPosition } from "../functions/textOperations.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 import { TextSelectionRnage } from "../DataStructures/TextSelection.js";
-import { clearMarker } from "../functions/textOperations.js";
 export default class OepenedFile {
 
     /**
@@ -98,10 +97,6 @@ export default class OepenedFile {
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
         this.editsObserver.setTrigger(this.fileContent)
-        writer.addEventListener('app:focus', (event) => {
-            this.triggeredId = event.detail.id
-        })
-
         document.getElementById('writer').addEventListener('input', (e) => {
             if (this.triggeredId !== this.id) return
 
@@ -110,7 +105,7 @@ export default class OepenedFile {
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             if (e.data !== null) {
                 let positionRange = null
-                if (start && end && checkIfThereIsMarker()) {
+                if (start && end && checkIfThereIsMarker(this.id)) {
                     const selectionRange = new TextSelectionRnage(start, end)
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
@@ -124,19 +119,18 @@ export default class OepenedFile {
                 this.reload()
             }
             if (start) {
-                clearMarker()
+                this.editor.cleanSelectedText()
             }
         })
 
         document.getElementById('writer').addEventListener('keydown', (e) => {
-
             if (this.triggeredId !== this.id) return
 
             this.contentElement = document.getElementById(`content-${this.id}`)
             const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
             const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
             let positionRange = null
-            if (start && end && checkIfThereIsMarker()) {
+            if (start && end && checkIfThereIsMarker(this.id)) {
                 const selectionRange = new TextSelectionRnage(start, end)
                 positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
             }
@@ -156,12 +150,12 @@ export default class OepenedFile {
                 const leftOffset = calculateWidthForText(this.contentElement, edit.text)
                 this._repositionCarot(edit, leftOffset)
                 this.reload()
-                clearMarker()
+                this.editor.cleanSelectedText()
             }
         })
 
         window.addEventListener('mouseup', (e) => {
-            if (checkIfThereIsMarker()) {
+            if (checkIfThereIsMarker(this.id)) {
                 document.getElementById('writer').focus()
             }
         })

@@ -12,17 +12,15 @@ export function getPosition(lines, content) {
 }
 
 
-export function checkIfThereIsMarker() {
-    const marker = document.getElementById('marker')
+/**
+ * 
+ * @param {Number} id 
+ * @returns {Boolean}
+ */
+export function checkIfThereIsMarker(id) {
+    const marker = document.getElementById(`marker-${id}`)
     if (marker) {
         return true
     }
     return false
-}
-
-export function clearMarker() {
-    const marker = document.getElementById('marker')
-    if (marker) {
-        marker.remove()
-    }
 }

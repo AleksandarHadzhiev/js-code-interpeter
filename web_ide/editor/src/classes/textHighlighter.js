@@ -230,7 +230,6 @@ export default class TextHighlighter {
     }
 
     cleanSelectedText() {
-        const marker = document.getElementById(`marker-${this.id}`)
         this._removeExistingHighlighter()
         this.textSelector.cleanSelectedText()
     }

@@ -80,13 +80,13 @@ export default class CaretBuilder {
     }
 
     _buildCaret() {
-        let caretElement = document.getElementById('caret')
+        let caretElement = document.getElementById(`caret-${this.id}`)
         if (caretElement) {
             caretElement.remove()
         }
         caretElement = document.createElement('div')
         caretElement.classList.add('caret')
-        caretElement.setAttribute('id', 'caret')
+        caretElement.setAttribute('id', `caret-${this.id}`)
         return caretElement
     }
 

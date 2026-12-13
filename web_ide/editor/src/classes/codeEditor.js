@@ -118,7 +118,7 @@ export class CodeEditor {
      * @param {Number} leftOffset 
      */
     _repositionCarot(edit, leftOffset) {
-        const caret = document.getElementById('caret')
+        const caret = document.getElementById(`caret-${this.id}`)
         const topOffset = calculateTopOffset(edit.line)
         caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
     }

@@ -113,7 +113,7 @@ export default class OepenedFile {
                     positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
                 }
                 else {
-                    const position = getPosition(this.fileContent.lines(), this.contentElement)
+                    const position = getPosition(this.fileContent.lines(), this.contentElement, id)
                     positionRange = { start: position, end: null }
                 }
                 const edit = this.editsObserver.notify(e.data, positionRange)
@@ -138,7 +138,7 @@ export default class OepenedFile {
                 positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
             }
             else {
-                const position = getPosition(this.fileContent.lines(), this.contentElement)
+                const position = getPosition(this.fileContent.lines(), this.contentElement, id)
                 positionRange = { start: position, end: null }
             }
             if (e.key.toLowerCase() === "enter") {
@@ -156,7 +156,8 @@ export default class OepenedFile {
                 this.editor.cleanSelectedText()
             }
             else {
-                const caret = document.getElementById(`caret`)
+                const caret = document.getElementById(`caret-${this.id}`)
+                console.log(caret)
                 if (caret) {
                     this.caretMover.moveCaretBasedOnKeybordKey(e, caret)
                 }
@@ -215,7 +216,7 @@ export default class OepenedFile {
      * @param {Number} leftOffset 
      */
     _repositionCarot(edit, leftOffset) {
-        const caret = document.getElementById('caret')
+        const caret = document.getElementById(`caret-${this.id}`)
         const topOffset = calculateTopOffset(edit.line)
         caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
     }

@@ -38,30 +38,30 @@ export default class CaretMover {
      * @param {HTMLElement} caret
      */
     moveCaretBasedOnKeybordKey(mouseEvent, caret) {
+        this.caret = caret
         const keybordKey = mouseEvent.key
         const isUsingCtrl = mouseEvent.ctrlKey
         if (keybordKey == "ArrowLeft") {
-            this._moveLeft(caret, isUsingCtrl)
+            this._moveLeft(isUsingCtrl)
         }
         else if (keybordKey == "ArrowRight") {
-            this._moveRight(caret, isUsingCtrl)
+            this._moveRight(isUsingCtrl)
         }
         else if (keybordKey == "ArrowUp") {
-            this._moveUp(caret, isUsingCtrl)
+            this._moveUp(isUsingCtrl)
         }
         else if (keybordKey == "ArrowDown") {
-            this._moveDown(caret, isUsingCtrl)
+            this._moveDown(isUsingCtrl)
         }
-        caret.dispatchEvent(new Event('moved'))
+        this.caret.dispatchEvent(new Event('moved'))
     }
 
     /**
-     * @param {HTMLElement} caret
      * @param {Boolean} isUsingCtrl
      */
-    _moveLeft(caret, isUsingCtrl) {
-        const leftOffset = caret.offsetLeft
-        const topOffset = caret.offsetTop
+    _moveLeft(isUsingCtrl) {
+        const leftOffset = this.caret.offsetLeft
+        const topOffset = this.caret.offsetTop
         const lineId = Math.round(topOffset / 28.8)
         this._scrollUp(lineId, lineId)
         if (isUsingCtrl) {
@@ -86,7 +86,7 @@ export default class CaretMover {
         const previousLine = document.getElementById(`${String(newLineId)}-${this.id}`)
         const newLeftOffset = calculateWidthForText(this.lineContentElement, previousLine.textContent)
         this.leftOffset = newLeftOffset
-        caret.style = `top: ${previousLine.offsetTop}px; left: ${newLeftOffset}px;`
+        this.caret.style = `top: ${previousLine.offsetTop}px; left: ${newLeftOffset}px;`
         this._scrollHorizontally(newLeftOffset)
     }
 
@@ -119,7 +119,7 @@ export default class CaretMover {
         const textTillEmpty = caretIndex.fullText.substring(0, lastIndexOfEmptyString)
         const newLeftOffset = calculateWidthForText(this.lineContentElement, textTillEmpty)
         this.leftOffset = newLeftOffset
-        caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
+        this.caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
         this._scrollHorizontally(newLeftOffset)
     }
 
@@ -138,7 +138,7 @@ export default class CaretMover {
         let text = caretIndex.fullText.substring(0, newIndex)
         let newLeftOffset = calculateWidthForText(this.lineContentElement, text)
         this.leftOffset = newLeftOffset
-        caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
+        this.caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
         this._scrollHorizontally(newLeftOffset)
     }
 
@@ -161,12 +161,11 @@ export default class CaretMover {
     }
 
     /**
-     * @param {HTMLElement} caret
      * @param {Boolean} isUsingCtrl
      */
-    _moveRight(caret, isUsingCtrl) {
-        const leftOffset = caret.offsetLeft
-        const topOffset = caret.offsetTop
+    _moveRight(isUsingCtrl) {
+        const leftOffset = this.caret.offsetLeft
+        const topOffset = this.caret.offsetTop
         const lineId = Math.round(topOffset / 28.8)
         this._scrollDown(lineId, lineId)
         const oldLineElement = document.getElementById(`${String(lineId)}-${this.id}`)
@@ -194,7 +193,7 @@ export default class CaretMover {
         const nextLineElement = document.getElementById(`${String(newLineId)}-${this.id}`)
         const newLeftOffset = 0
         this.leftOffset = newLeftOffset
-        caret.style = `top: ${nextLineElement.offsetTop}px; left: ${newLeftOffset}px;`
+        this.caret.style = `top: ${nextLineElement.offsetTop}px; left: ${newLeftOffset}px;`
         this._scrollHorizontally(newLeftOffset)
     }
 
@@ -215,7 +214,7 @@ export default class CaretMover {
         const textTillEmpty = caretIndex.fullText.substring(0, firstEmptySpace)
         const newLeftOffset = calculateWidthForText(this.lineContentElement, textTillEmpty)
         this.leftOffset = newLeftOffset
-        caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
+        this.caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
         this._scrollHorizontally(newLeftOffset)
     }
 
@@ -234,17 +233,16 @@ export default class CaretMover {
         const text = caretIndex.fullText.substring(0, newIndex)
         const newLeftOffset = calculateWidthForText(this.lineContentElement, text)
         this.leftOffset = newLeftOffset
-        caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
+        this.caret.style = `top: ${topOffset}px; left: ${newLeftOffset}px;`
         this._scrollHorizontally(newLeftOffset)
     }
 
     /**
-     * @param {HTMLElement} caret
      * @param {Boolean} isUsingCtrl
      */
-    _moveUp(caret, isUsingCtrl) {
-        const topOffset = caret.offsetTop
-        const leftOffset = caret.offsetLeft
+    _moveUp(isUsingCtrl) {
+        const topOffset = this.caret.offsetTop
+        const leftOffset = this.caret.offsetLeft
         if (leftOffset != this.leftOffset && this.leftOffset == 0)
             this.leftOffset = leftOffset
         if (isUsingCtrl) {
@@ -263,7 +261,7 @@ export default class CaretMover {
             const lineElement = document.getElementById(`${String(newLineId)}-${this.id}`)
             let newLeftOffset = this._calculateNewLeftOffset(lineElement)
             const newOffset = lineElement.offsetTop
-            caret.style = `top: ${newOffset}px; left: ${newLeftOffset}px;`
+            this.caret.style = `top: ${newOffset}px; left: ${newLeftOffset}px;`
             this._scrollUp(newLineId, lineId)
             this._scrollHorizontally(newLeftOffset)
         }
@@ -297,12 +295,11 @@ export default class CaretMover {
 
     /**
      * 
-     * @param {HTMLElement} caret 
      * @param {Boolean} isUsingCtrl 
      */
-    _moveDown(caret, isUsingCtrl) {
-        const topOffset = caret.offsetTop
-        const leftOffset = caret.offsetLeft
+    _moveDown(isUsingCtrl) {
+        const topOffset = this.caret.offsetTop
+        const leftOffset = this.caret.offsetLeft
         if (leftOffset != this.leftOffset && this.leftOffset == 0)
             this.leftOffset = leftOffset
         if (isUsingCtrl) {
@@ -320,7 +317,7 @@ export default class CaretMover {
             const lineElement = document.getElementById(`${String(newLineId)}-${this.id}`)
             let newLeftOffset = this._calculateNewLeftOffset(lineElement)
             const newOffset = lineElement.offsetTop
-            caret.style = `top: ${newOffset}px; left: ${newLeftOffset}px;`
+            this.caret.style = `top: ${newOffset}px; left: ${newLeftOffset}px;`
             this._scrollDown(newLineId, lineId)
             this._scrollHorizontally(newLeftOffset)
         }

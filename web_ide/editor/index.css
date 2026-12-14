@@ -595,3 +595,11 @@ html::selection {
     border-radius: 5px;
     border-top-right-radius: 15px;
 }
+
+.item-title {
+    color: gray;
+    width: 90%;
+    height: 100%;
+    text-align: center;
+    font-size: 24px;
+}

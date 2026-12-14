@@ -11,6 +11,8 @@ export function buildHeader(id) {
 
 function _buildTitle() {
     const title = document.createElement('p')
+    title.classList.add('item-title')
+    title.textContent = "app.js"
     return title
 }
 

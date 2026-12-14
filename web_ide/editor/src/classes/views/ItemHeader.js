@@ -13,6 +13,10 @@ export class ItemHeader {
         this.closingButton = this.element.children[1]
         console.log(this.element)
         console.log(this.closingButton)
+
+        this.closingButton.addEventListener('click', () => {
+            this.closeItem()
+        })
     }
 
 }

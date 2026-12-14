@@ -24,6 +24,7 @@ export class SplitView {
         this.items = []
         this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this._id = id
+        this.parent = null
     }
 
     /**
@@ -68,6 +69,7 @@ export class SplitView {
     }
 
     closeSplitter() {
+        this.parent.close()
         if (this._isOnlyOneItemInSplitter()) {
             this._closeSplitter()
             return true

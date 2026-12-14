@@ -10,6 +10,7 @@ export class SplitterModel {
         this.splitView = null
         this.splitter = null
         this.id = id
+        this.parrent = null
     }
 
     /**
@@ -23,6 +24,7 @@ export class SplitterModel {
         }
         const contentToLoad = this.splitter.focusEditor(projectFile, this.id)
         this.splitView.passContent(contentToLoad, projectFile)
+        this.splitView.parent = this
         return this.splitView
     }
 
@@ -32,5 +34,10 @@ export class SplitterModel {
      */
     _temp(width) {
         this.splitView.setWidthInPercentage(width)
+    }
+
+    close() {
+        this.splitter = null
+        this.parrent.closeSplit(this.id)
     }
 }

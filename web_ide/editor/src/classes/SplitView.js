@@ -33,6 +33,7 @@ export class SplitView {
         this._element = element
         this._updateStyle()
         this.activeItem.element = element
+        this.activeItem.parent = this
         this.items.push(this.activeItem)
     }
 
@@ -64,12 +65,12 @@ export class SplitView {
     passContent(editor, projectFIle) {
         this.activeItem.editor = editor
         this.activeItem.file = projectFIle
-        this.activeItem.closeSplitter = this.closeSplitter()
     }
 
     closeSplitter() {
         if (this._isOnlyOneItemInSplitter()) {
             this._closeSplitter()
+            return true
         }
         return false
     }
@@ -80,6 +81,5 @@ export class SplitView {
 
     _closeSplitter() {
         this._element.remove() // For now - needs to be further connected with SplitterMode for full closing
-
     }
 }

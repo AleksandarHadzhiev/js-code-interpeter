@@ -64,5 +64,22 @@ export class SplitView {
     passContent(editor, projectFIle) {
         this.activeItem.editor = editor
         this.activeItem.file = projectFIle
+        this.activeItem.closeSplitter = this.closeSplitter()
+    }
+
+    closeSplitter() {
+        if (this._isOnlyOneItemInSplitter()) {
+            this._closeSplitter()
+        }
+        return false
+    }
+
+    _isOnlyOneItemInSplitter() {
+        return this.items.length === 1
+    }
+
+    _closeSplitter() {
+        this._element.remove() // For now - needs to be further connected with SplitterMode for full closing
+
     }
 }

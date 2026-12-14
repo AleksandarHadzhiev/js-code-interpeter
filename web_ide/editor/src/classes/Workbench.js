@@ -71,7 +71,6 @@ export class Workbench {
      */
     closeSplit(id) {
         this.splits.delete(id)
-        console.log(this.splits)
     }
 
 }

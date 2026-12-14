@@ -18,10 +18,10 @@ export function openEditor(splitView, id) {
  */
 export function openNewSplit(workbench, splitView) {
     const split = document.createElement('div')
-    split.setAttribute('id', `split-${splitView._id}`)
-    const headerMenu = buildHeadersMenu(splitView._id)
+    split.setAttribute('id', `split-${splitView.splitViewID}`)
+    const headerMenu = buildHeadersMenu(splitView.editorID)
     split.appendChild(headerMenu)
-    openEditor(split, splitView._id)
+    openEditor(split, splitView.editorID)
     workbench.appendChild(split)
     splitView.element = split
 

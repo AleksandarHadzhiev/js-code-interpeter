@@ -182,6 +182,7 @@ export default class Highlighter {
     }
 
     _buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition) {
+        console.log(this.endingRange)
         let endingPoint = null
         const commonContainer = this.endingRange.commonAncestorContainer
         const lineForEndContainer = this.endingRange.endContainer.parentElement.parentElement
@@ -206,6 +207,8 @@ export default class Highlighter {
         if (isSelectable) {
             const endContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
             const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
+            console.log(endContainerPoint)
+            console.log(startContainerPoint)
             const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
             const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
             if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
@@ -297,6 +300,9 @@ export default class Highlighter {
     _buildPointBasedOnContainerAndOffset(container, offset) {
         let leftOffsetDTO = new CaretLeftOffsetDTO(container.parentElement, container.parentElement.offsetLeft, offset)
         let id = container.parentElement.parentElement.id
+        console.log(id)
+        console.log(container.id)
+        console.log(container)
         let topOffset = container.parentElement.parentElement.offsetTop
         let fullText = container.parentElement.parentElement.textContent
         if (isNaN(container.id) == false) {
@@ -305,6 +311,7 @@ export default class Highlighter {
             topOffset = container.offsetTop
             fullText = container.textContent
         }
+        console.log(leftOffsetDTO)
         id = Number(id.substring(0, id.indexOf('-')))
         const leftOffset = calculateTotalLeftOffsetOfCaretInTheLine(leftOffsetDTO, this.contentElement)
         return new StartingPoint(this.id, Number(id), topOffset, leftOffset, fullText)

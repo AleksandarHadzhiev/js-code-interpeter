@@ -595,10 +595,16 @@ html::selection {
     border-radius: 5px;
     border-top-right-radius: 15px;
     display: flex;
+    color: gray;
+}
+
+.item-header:hover {
+    border: solid 1px white;
+    background-color: rgb(91, 91, 91);
+    color: white;
 }
 
 .item-title {
-    color: gray;
     width: 90%;
     height: 100%;
     text-align: center;
@@ -610,10 +616,16 @@ html::selection {
     height: 100%;
     text-align: center;
     font-size: 24px;
-    color: gray;
 }
 
 .item-close:hover {
+    justify-self: center;
+    align-self: center;
     background-color: rgb(73, 73, 73);
     color: white;
+    border-radius: 5px;
+    width: 8%;
+    height: 60%;
+    font-size: 20px;
+    padding-bottom: 5px;
 }

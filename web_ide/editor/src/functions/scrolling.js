@@ -5,10 +5,9 @@
  * @returns {{left: Number, panelWidth: Number}}
  */
 export function getSizes(workbench, id) {
-    const children = workbench.children
-    const element = children[id]
+    const split = document.getElementById(`split-${id}`)
     return {
-        left: workbench.offsetLeft + element.offsetLeft,
-        panelWidth: element.offsetWidth
+        left: workbench.offsetLeft + split.offsetLeft,
+        panelWidth: split.offsetWidth
     }
 }

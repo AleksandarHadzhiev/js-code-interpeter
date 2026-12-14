@@ -2,7 +2,21 @@ export function buildHeader(id) {
     const div = document.createElement('div')
     div.setAttribute('id', `item-header-${id}`)
     div.classList.add('item-header')
+    const title = _buildTitle()
+    div.appendChild(title)
+    const closeButton = _buildCloseButton()
+    div.appendChild(closeButton)
     return div
+}
+
+function _buildTitle() {
+    const title = document.createElement('p')
+    return title
+}
+
+function _buildCloseButton() {
+    const closeButton = document.createElement('button')
+    return closeButton
 }
 
 export function buildHeadersMenu(id) {

@@ -14,7 +14,7 @@ export class Workbench {
      */
     constructor(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
         this.name = "WORKBENCH"
-        this.splits = []
+        this.splits = new Map()
         this.activeSplit = null
         this.activeView = null
         this.defaultSidebarPanelWidth = defaultSidebarPanelWidth
@@ -50,9 +50,10 @@ export class Workbench {
     * @returns {{ splits: [SplitterModel], split: SplitView }}
     */
     openNewSplit(projectFile) {
-        const split = new SplitterModel(this.splits.length)
-        this.splits.push(split)
-        const backgroundColor = this.splits.length % 2 ? "red" : "blue"
+        const split = new SplitterModel(this.splits.size)
+        split.parrent = this
+        this.splits.set(this.splits.size, split)
+        const backgroundColor = this.splits.size % 2 ? "red" : "blue"
         this.activeSplit = split.openSplitter(projectFile, backgroundColor, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
         return { splits: this.splits, split: this.activeSplit }
     }
@@ -62,6 +63,14 @@ export class Workbench {
             split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions()
             split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(0)
         })
+    }
+
+    /**
+     * 
+     * @param {Number} id 
+     */
+    closeSplit(id) {
+        this.splits.delete(id)
     }
 
 }

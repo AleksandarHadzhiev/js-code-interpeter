@@ -2,6 +2,8 @@ import { CodeEditor } from "./codeEditor.js"
 import CodeLoader from "./codeLoader.js"
 import CodePanel from "./codePanel.js"
 import ProjectFile from "./projectFile.js"
+import { SplitView } from "./SplitView.js"
+import { ItemHeader } from "./views/ItemHeader.js"
 
 export class ItemView {
     /**
@@ -16,6 +18,9 @@ export class ItemView {
         this.resizeDraggerOberver = resizeDraggerOberver
         this.screenResizerObserver = screenResizerObserver
         this._file = null
+        this._header = null
+        this._parent = null
+
     }
 
     /** 
@@ -41,5 +46,18 @@ export class ItemView {
         this.codePanel.updateForFile(this._file, this._editor.textStructure)
         const file = this.codePanel.codePanelObserver.currentFile
         this._editor.file = file
+        this._header = new ItemHeader(this.id, this._file.name, this)
+    }
+
+    /**
+     * @param {SplitView} split
+     */
+    set parent(split) {
+        this._parent = split
+    }
+
+    close() {
+        const splitterIsClosed = this._parent.closeSplitter(this.id)
+        if (!splitterIsClosed) this._element.remove()
     }
 }

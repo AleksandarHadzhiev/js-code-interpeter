@@ -128,7 +128,7 @@ export default class TextSelection {
      * @param {Number} lastVisibleLine 
      */
     selectText(pageYMousePosition, firstVisibleLine, lastVisibleLine) {
-        const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen
+        const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen - 35
         this._highlightTextBasedOnMousePosition(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine)
         this._buildCaretForTextSelection(mouseYPositionBasedOnPage)
     }

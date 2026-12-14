@@ -22,7 +22,7 @@ export default class MousePositionDefiner {
         this.widthOfUnSelectableAreaOnTheRight = 25
         this.height = screenHeight
         this.textLengthInLines = textLengthInLines
-        this.topOffset = this.navigationHeight + 25
+        this.topOffset = this.navigationHeight + 25 + 35
         this.windowSectionScrolling = null
         this.mousePosition = null
         this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen

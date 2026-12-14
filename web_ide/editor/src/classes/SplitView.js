@@ -24,6 +24,7 @@ export class SplitView {
         this.items = []
         this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this._id = id
+        this.parent = null
     }
 
     /**
@@ -33,6 +34,7 @@ export class SplitView {
         this._element = element
         this._updateStyle()
         this.activeItem.element = element
+        this.activeItem.parent = this
         this.items.push(this.activeItem)
     }
 
@@ -64,5 +66,22 @@ export class SplitView {
     passContent(editor, projectFIle) {
         this.activeItem.editor = editor
         this.activeItem.file = projectFIle
+    }
+
+    closeSplitter() {
+        this.parent.close()
+        if (this._isOnlyOneItemInSplitter()) {
+            this._closeSplitter()
+            return true
+        }
+        return false
+    }
+
+    _isOnlyOneItemInSplitter() {
+        return this.items.length === 1
+    }
+
+    _closeSplitter() {
+        this._element.remove() // For now - needs to be further connected with SplitterMode for full closing
     }
 }

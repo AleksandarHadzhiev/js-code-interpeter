@@ -18,6 +18,7 @@ export class ItemView {
         this.screenResizerObserver = screenResizerObserver
         this._file = null
         this._header = null
+        this._close = null
     }
 
     /** 
@@ -48,5 +49,18 @@ export class ItemView {
 
     closeItem() {
         console.log("TO BE IMPLEMENTED")
+        const isClosed = this._close()
+        if (!isClosed) {
+            this._element.remove()
+            return false
+        }
+        return true
+    }
+
+    /**
+     * @param {Function} close
+     */
+    set closeSplitter(close) {
+        this._close = close
     }
 }

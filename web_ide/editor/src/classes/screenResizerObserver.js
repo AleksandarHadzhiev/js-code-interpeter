@@ -23,8 +23,24 @@ export default class ScreenResizerObserver {
      */
     notifyResizeListeners(newWidth, newHeight) {
         this.screenResizeListeners.forEach(screenResizeListener => {
-            screenResizeListener.updateScreenSizes(newWidth, newHeight)
+            if (screenResizeListener) {
+                screenResizeListener.updateScreenSizes(newWidth, newHeight)
+            }
         });
         this._workebench.updateProportions()
+    }
+
+    /**
+     * 
+     * @param {String} id 
+     */
+    clear(id) {
+        for (let index = 0; index < this.screenResizeListeners.length; index++) {
+            const element = this.screenResizeListeners[index];
+            if (element !== null && element !== undefined) {
+                if (id === element.id)
+                    this.screenResizeListeners[index] = null
+            }
+        }
     }
 }

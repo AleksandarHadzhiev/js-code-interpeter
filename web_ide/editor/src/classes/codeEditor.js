@@ -64,18 +64,20 @@ export class CodeEditor {
                 const edit = this.editsObserver.notify('\n', positionRange)
                 const caretPositionAfterInsert = this.editsObserver.notify('\n', positionRange)
                 this._file.reload(edit, this.textStructure, caretPositionAfterInsert)
+                this.editor.cleanSelectedText()
             }
             else if (e.key.toLowerCase() === "backspace") {
                 const edit = this.editsObserver.notify('backspace', positionRange)
                 this._file.reload(edit, this.textStructure)
+                this.editor.cleanSelectedText()
             }
             else {
                 const caret = document.getElementById(`caret-${this.id}`)
-                if (caret) {
+                if (caret && e.key.toLowerCase().includes("arrow")) {
                     this._file.caretMover.moveCaretBasedOnKeybordKey(e, caret)
+                    this.editor.cleanSelectedText()
                 }
             }
-            this.editor.cleanSelectedText()
         })
 
         writer.addEventListener('app:focus', (event) => {

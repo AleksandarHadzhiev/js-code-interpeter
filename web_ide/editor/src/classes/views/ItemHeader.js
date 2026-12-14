@@ -11,11 +11,10 @@ export class ItemHeader {
         this.closeItem = closeItem
         this.element = document.getElementById(`item-header-${id}`)
         this.closingButton = this.element.children[1]
-        console.log(this.element)
-        console.log(this.closingButton)
 
         this.closingButton.addEventListener('click', () => {
-            this.closeItem()
+            const isClosed = this.closeItem()
+            if (!isClosed) this.element.remove()
         })
     }
 

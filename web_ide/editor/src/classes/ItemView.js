@@ -48,7 +48,6 @@ export class ItemView {
     }
 
     closeItem() {
-        console.log("TO BE IMPLEMENTED")
         const isClosed = this._close()
         if (!isClosed) {
             this._element.remove()

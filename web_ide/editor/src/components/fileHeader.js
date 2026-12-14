@@ -17,7 +17,9 @@ function _buildTitle() {
 }
 
 function _buildCloseButton() {
-    const closeButton = document.createElement('button')
+    const closeButton = document.createElement('div')
+    closeButton.classList.add('item-close')
+    closeButton.textContent = 'x'
     return closeButton
 }
 

@@ -594,6 +594,7 @@ html::selection {
     border: solid 2px rgb(94, 94, 94);
     border-radius: 5px;
     border-top-right-radius: 15px;
+    display: flex;
 }
 
 .item-title {
@@ -602,4 +603,17 @@ html::selection {
     height: 100%;
     text-align: center;
     font-size: 24px;
+}
+
+.item-close {
+    width: 10%;
+    height: 100%;
+    text-align: center;
+    font-size: 24px;
+    color: gray;
+}
+
+.item-close:hover {
+    background-color: rgb(73, 73, 73);
+    color: white;
 }

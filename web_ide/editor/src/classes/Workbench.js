@@ -44,8 +44,8 @@ export class Workbench {
 
     updateProportions() {
         this.splits.forEach((split) => {
-            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(this.id)
-            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(this.id)
+            // split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(this.id)
+            // split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(this.id)
         })
     }
 

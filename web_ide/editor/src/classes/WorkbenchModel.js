@@ -32,10 +32,7 @@ export class WorkbenchModel {
      * @param {ProjectFile} projectFile
      */
     openSplit(projectFile) {
-        if (this.workbenchView.isEmpty()) {
-            console.log("CREATE A SPLIT")
-        }
-        else console.log("ADD A FILE")
+        this.workbenchView.openFile(projectFile)
     }
 
     /**

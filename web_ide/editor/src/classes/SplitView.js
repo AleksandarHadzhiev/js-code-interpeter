@@ -1,3 +1,4 @@
+import { OpenedFilesStructure } from "../DataStructures/OpenedFilesStructure.js"
 import { CodeEditor } from "./codeEditor.js"
 import { ItemView } from "./ItemView.js"
 import ProjectFile from "./projectFile.js"
@@ -29,6 +30,7 @@ export class SplitView {
         this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this.id = id
         this.parent = null
+        this.files = new OpenedFilesStructure()
     }
 
     /**
@@ -41,6 +43,7 @@ export class SplitView {
         this.activeItem.parent = this
         this.activeHeader = new ItemHeader(this.id, this.activeItem._file.name, this)
         this.headers.set(this.activeHeader.headerId, this.activeHeader)
+        this.files.addFile(this.activeItem._file)
     }
 
     get element() { return this._element }
@@ -84,7 +87,8 @@ export class SplitView {
             this._closeSplitter()
         }
         else {
-            const projectFile = this.parent.getFile(file)
+            console.log(this.files)
+            const projectFile = this.files.getFile(file)
             const editor = this.parent.closeFile(file)
             this.activeItem.close(projectFile, editor)
         }
@@ -114,12 +118,16 @@ export class SplitView {
         this.activeItem.file = projectFile
         this.activeItem.parent = this
         this.activeItem.element = this._element
+        console.log("OPEN FILE")
+        this.files.addFile(projectFile)
     }
 
     openHeader() {
+        console.log("OPEN HEADER")
         const header = new ItemHeader(this.id, this.activeItem._file.name, this)
         header.activate()
         this.activeHeader = header
         this.headers.set(this.activeHeader.headerId, this.activeHeader)
+        // this.files.addFile(this.activeItem._file)
     }
 }

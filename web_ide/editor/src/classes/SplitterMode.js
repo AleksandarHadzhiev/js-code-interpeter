@@ -11,7 +11,6 @@ export class SplitterModel {
         this.splitter = null
         this.id = id
         this.parrent = null
-        this.files = new Map()
     }
 
     /**
@@ -26,7 +25,6 @@ export class SplitterModel {
         const contentToLoad = this.splitter.focusEditor(projectFile, this.editorID)
         this.splitView.passContent(contentToLoad, projectFile)
         this.splitView.parent = this
-        this.files.set(projectFile.name, projectFile)
         return this.splitView
     }
 
@@ -48,20 +46,12 @@ export class SplitterModel {
 
     /**
      * 
-     * @param {String} fileName 
-     */
-    getFile(fileName) {
-        return this.files.get(fileName)
-    }
-
-    /**
-     * 
      * @param {ProjectFile} projectFile 
      */
     openFile(projectFile) {
+        console.log("OPEN FILE")
         const editor = this.splitter.focusEditor(projectFile, this.id)
         this.splitView.openFile(projectFile, editor)
-        this.files.set(projectFile.name, projectFile)
         return this.splitView
     }
 }

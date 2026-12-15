@@ -31,6 +31,7 @@ export class ItemHeader {
             activeElement.disactivate()
             this.element.classList.add('active-header')
             this.parent.activeHeader = this
+            this.parent.files.addFile(this.headerTitle)
         }
     }
 

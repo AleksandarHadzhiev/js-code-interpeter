@@ -1,4 +1,7 @@
+import { buildHeader } from "../../components/fileHeader.js"
+import { openNewSplit } from "../../components/workbenchContainer.js"
 import { Splits } from "../../DataStructures/SplitsStructure.js"
+import { createUniqueID } from "../../functions/uniqueIdBuilder.js"
 import ProjectFile from "../projectFile.js"
 
 export class WorkbenchView {
@@ -15,21 +18,22 @@ export class WorkbenchView {
 
     /**
      * 
-     * @param {*} projectFile 
+     * @param {ProjectFile} projectFile 
      */
     openFile(projectFile) {
-        console.log(this.splits.size)
         if (this.isEmpty()) this._openSplit(projectFile)
         else this.addFileToSplit(projectFile)
     }
 
     /**
      * 
-     * @param {*} projectFile 
+     * @param {ProjectFile} projectFile 
      */
     _openSplit(projectFile) {
-        this.activeSplit = this.splits.open(projectFile)
-        console.log(this.splits)
+        const id = createUniqueID()
+        const headersMenu = openNewSplit(this.element, id)
+        buildHeader(`${id}-${projectFile.name}`, headersMenu)
+        this.activeSplit = this.splits.open(projectFile, id)
     }
 
     /**
@@ -37,6 +41,8 @@ export class WorkbenchView {
      * @param {ProjectFile} projectFile 
      */
     addFileToSplit(projectFile) {
+        const headersMenu = document.getElementById(`items-menu-${this.activeSplit.id}`)
+        buildHeader(`${this.activeSplit.id}-${projectFile.name}`, headersMenu)
         this.activeSplit.view.addFileToMenu(projectFile)
     }
 }

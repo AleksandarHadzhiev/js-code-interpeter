@@ -9,11 +9,12 @@ export class Splits {
 
     /**
      * @param {ProjectFile} projectFile 
+     * @param {String} id 
      */
-    open(projectFile) {
+    open(projectFile, id) {
         let split = null
-        if (this._isNotInitialized()) split = this._init(projectFile)
-        else split = this._add(projectFile)
+        if (this._isNotInitialized()) split = this._init(projectFile, id)
+        else split = this._add(projectFile, id)
         this.size += 1
         return split
     }
@@ -24,26 +25,29 @@ export class Splits {
 
     /**
      * @param {ProjectFile} projectFile 
+     * @param {String} id 
     */
-    _buildSplit(projectFile) {
-        const split = new Split()
+    _buildSplit(projectFile, id) {
+        const split = new Split(id)
         split.view.addFileToMenu(projectFile)
         return split
     }
 
     /**
      * @param {ProjectFile} projectFile 
+     * @param {String} id 
     */
-    _init(projectFile) {
-        this.current = this._buildSplit(projectFile)
+    _init(projectFile, id) {
+        this.current = this._buildSplit(projectFile, id)
         return this.current
     }
 
     /**
      * @param {ProjectFile} projectFile 
+     * @param {String} id 
     */
-    _add(projectFile) {
-        const split = this._buildSplit(projectFile)
+    _add(projectFile, id) {
+        const split = this._buildSplit(projectFile, id)
         split.prev = this.current
         this.current.next = split
         this.current = split
@@ -52,9 +56,10 @@ export class Splits {
 }
 
 class Split {
-    constructor() {
+    constructor(id) {
         this.view = new SplitView()
         this.prev = null
         this.next = null
+        this.id = id
     }
 }

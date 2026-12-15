@@ -43,13 +43,12 @@ function _buildCloseButton() {
 
 /**
  * 
- * @param {SplitView} view 
+ * @param {String} id 
  * @returns 
  */
-export function buildHeadersMenu(view) {
+export function buildHeadersMenu(id) {
     const div = document.createElement('div')
-    div.setAttribute('id', `items-menu-${view.id}`)
+    div.setAttribute('id', `items-menu-${id}`)
     div.classList.add('items-menu')
-    buildHeader(`${view.id}-${view.activeItem._file.name}`, div)
     return div
 }

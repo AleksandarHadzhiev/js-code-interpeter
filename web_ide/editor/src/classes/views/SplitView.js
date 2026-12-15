@@ -14,6 +14,5 @@ export class SplitView {
      */
     addFileToMenu(proectFile) {
         this.itemsMenu.addFile(proectFile)
-        console.log(this.itemsMenu)
     }
 }

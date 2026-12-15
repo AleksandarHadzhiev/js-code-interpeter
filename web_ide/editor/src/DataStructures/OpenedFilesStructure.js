@@ -1,4 +1,5 @@
 import ProjectFile from "../classes/projectFile.js"
+import { ItemHeader } from "../classes/views/ItemHeader.js"
 
 export class OpenedFilesStructure {
     constructor() {
@@ -14,6 +15,7 @@ export class OpenedFilesStructure {
     addFile(file) {
         if (this.addedFiles.get(file.name)) return file
         const node = new OpenedFile(file)
+        node.build()
         if (!this.head) {
             this.head = node
             this.size += 1
@@ -48,7 +50,12 @@ class OpenedFile {
      */
     constructor(value) {
         this.value = value
+        this.view = null
         this.prev = null
+    }
+
+    build() {
+        this.view = new ItemHeader("asd", this.value.name, null)
     }
 
     _isCurrentActive(title) {

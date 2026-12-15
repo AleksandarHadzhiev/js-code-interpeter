@@ -21,15 +21,16 @@ export class ItemHeader {
         })
 
         this.element.addEventListener('click', () => {
-            this._temp()
+            this.activate()
         })
     }
 
-    _temp() {
+    activate() {
         const activeElement = this.parent.activeHeader
         if (!this.isActive(activeElement.headerId)) {
             activeElement.disactivate()
-            this.activate()
+            this.element.classList.add('active-header')
+            this.parent.activeHeader = this
         }
     }
 
@@ -40,10 +41,4 @@ export class ItemHeader {
     disactivate() {
         this.element.classList.remove('active-header')
     }
-
-    activate() {
-        this.element.classList.add('active-header')
-        this.parent.activeHeader = this
-    }
-
 }

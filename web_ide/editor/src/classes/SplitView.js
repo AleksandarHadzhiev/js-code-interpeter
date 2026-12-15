@@ -119,7 +119,7 @@ export class SplitView {
 
     openHeader() {
         const header = new ItemHeader(this.id, this.activeItem._file.name, this)
-        header._temp()
+        header.activate()
         this.activeHeader = header
         this.headers.set(this.activeHeader.headerId, this.activeHeader)
     }

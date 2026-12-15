@@ -31,16 +31,16 @@ export class Workbench {
     openNewSplit(projectFile) {
         if (this.splits.size > 0) {
             console.log("HERE")
-            // this.activeSplit.addFile(projectFile)
-            return { splits: null, split: this.activeSplit }
+            this.activeSplit.openFile(projectFile)
+            return { splits: null, split: this.activeSplit.splitView }
         }
         this.id = createUniqueID()
-        const split = new SplitterModel(this.id)
-        split.parrent = this
-        this.splits.set(this.id, split)
+        this.activeSplit = new SplitterModel(this.id)
+        this.activeSplit.parrent = this
+        this.splits.set(this.id, this.activeSplit)
         const backgroundColor = this.splits.size % 2 ? "red" : "blue"
-        this.activeSplit = split.openSplitter(projectFile, backgroundColor, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
-        return { splits: this.splits, split: this.activeSplit }
+        const splitView = this.activeSplit.openSplitter(projectFile, backgroundColor, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
+        return { splits: this.splits, split: splitView }
     }
 
     updateProportions() {

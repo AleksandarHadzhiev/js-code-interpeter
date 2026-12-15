@@ -60,4 +60,8 @@ export class ItemView {
         const splitterIsClosed = this._parent.closeSplitter(this.id)
         if (!splitterIsClosed) this._element.remove()
     }
+
+    loadNewContent() {
+
+    }
 }

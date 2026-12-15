@@ -1,4 +1,5 @@
 import { Splits } from "../../DataStructures/SplitsStructure.js"
+import ProjectFile from "../projectFile.js"
 
 export class WorkbenchView {
     constructor() {
@@ -18,12 +19,8 @@ export class WorkbenchView {
      */
     openFile(projectFile) {
         console.log(this.splits.size)
-        if (this.isEmpty()) {
-            this._openSplit(projectFile)
-        }
-        else {
-            console.log("A split exists")
-        }
+        if (this.isEmpty()) this._openSplit(projectFile)
+        else this.addFileToSplit(projectFile)
     }
 
     /**
@@ -33,5 +30,13 @@ export class WorkbenchView {
     _openSplit(projectFile) {
         this.activeSplit = this.splits.open(projectFile)
         console.log(this.splits)
+    }
+
+    /**
+     * The file will be added to the active split - the one which is focused.
+     * @param {ProjectFile} projectFile 
+     */
+    addFileToSplit(projectFile) {
+        this.activeSplit.view.addFileToMenu(projectFile)
     }
 }

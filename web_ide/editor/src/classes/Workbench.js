@@ -51,35 +51,28 @@ export class Workbench {
     * @returns {{ splits: [SplitterModel], split: SplitView }}
     */
     openNewSplit(projectFile) {
-        this.splitterID = createUniqueID()
-        const editorId = `${this.splitterID}-${projectFile.name}`
-        const split = new SplitterModel(this.splitterID, editorId)
+        this.id = createUniqueID()
+        const split = new SplitterModel(this.id)
         split.parrent = this
-        this.splits.set(this.splitterID, split)
+        this.splits.set(this.id, split)
         const backgroundColor = this.splits.size % 2 ? "red" : "blue"
         this.activeSplit = split.openSplitter(projectFile, backgroundColor, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
         return { splits: this.splits, split: this.activeSplit }
     }
 
     updateProportions() {
-        console.log('Here')
         this.splits.forEach((split) => {
-            console.log(split)
-            console.log(split.splitView.activeItem)
-            // split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(this.splitterID)
-            // split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(this.splitterID)
+            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(this.id)
+            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(this.id)
         })
     }
 
     /**
      * 
-     * @param {String} splitId 
-     * @param {String} editorId 
+     * @param {String} id 
      */
-    closeSplit(splitId, editorId) {
-        this.splits.delete(splitId)
-        this.screenResizerObserver.clear(editorId)
-        this.resizeDraggerOberver.clear(editorId)
+    closeSplit(id) {
+        this.splits.delete(id)
     }
 
 }

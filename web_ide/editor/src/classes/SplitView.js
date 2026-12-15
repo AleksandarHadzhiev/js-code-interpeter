@@ -6,11 +6,10 @@ export class SplitView {
     /**
      * 
      * @param {String} backgroundColor 
-     * @param {String} splitViewID 
-     * @param {String} editorID
+     * @param {String} id
      */
     constructor(
-        backgroundColor, splitViewID, editorID,
+        backgroundColor, id,
         defaultSidebarPanelWidth,
         resizeDraggerOberver,
         screenResizerObserver
@@ -23,9 +22,8 @@ export class SplitView {
         this.backgroundColor = backgroundColor
         this._element = null
         this.items = []
-        this.activeItem = new ItemView(editorID, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
-        this.splitViewID = splitViewID
-        this.editorID = editorID
+        this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
+        this.id = id
         this.parent = null
     }
 

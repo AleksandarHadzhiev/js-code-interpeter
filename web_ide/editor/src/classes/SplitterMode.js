@@ -4,14 +4,12 @@ import { SplitView } from "./SplitView.js"
 
 export class SplitterModel {
     /**
-     * @param {String} splitterID
-     * @param {String} editorID
+     * @param {String} id
      */
-    constructor(splitterID, editorID) {
+    constructor(id) {
         this.splitView = null
         this.splitter = null
-        this.editorID = editorID
-        this.splitterID = splitterID
+        this.id = id
         this.parrent = null
     }
 
@@ -21,7 +19,7 @@ export class SplitterModel {
      */
     openSplitter(projectFile, backgroundColor, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
         if (!this.splitter) {
-            this.splitView = new SplitView(backgroundColor, this.splitterID, this.editorID, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
+            this.splitView = new SplitView(backgroundColor, this.id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
             this.splitter = new Splitter()
         }
         const contentToLoad = this.splitter.focusEditor(projectFile, this.editorID)
@@ -41,6 +39,6 @@ export class SplitterModel {
     close() {
         this.splitter = null
         this.splitView = null
-        this.parrent.closeSplit(this.splitterID, this.editorID)
+        this.parrent.closeSplit(this.id)
     }
 }

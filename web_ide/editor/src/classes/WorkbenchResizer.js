@@ -3,14 +3,16 @@ export default class WorkbenchResizer {
      * 
      * @param {Number} defaultMenuWidth 
      * @param {Number} screenWidth 
+     * @param {Function} updateInsideWorkbench
      */
-    constructor(defaultMenuWidth, screenWidth) {
+    constructor(defaultMenuWidth, screenWidth, updateInsideWorkbench) {
         this.content = document.getElementById('workbench')
         this.screenWidth = screenWidth
         this.defaultMenuWidth = defaultMenuWidth
         this.defaultWidth = this.screenWidth - defaultMenuWidth
         this.width = this.defaultWidth
         this.leftOffset = 0
+        this.updateInsideWorkbench = () => updateInsideWorkbench()
     }
 
     /**
@@ -24,6 +26,7 @@ export default class WorkbenchResizer {
                 left: ${this.leftOffset + this.defaultMenuWidth}px;
                 width: ${this.width}px;
             `
+        this.updateInsideWorkbench()
     }
 
     updateScreenSizes(newWidth) {
@@ -33,5 +36,6 @@ export default class WorkbenchResizer {
                 left: ${this.leftOffset + this.defaultMenuWidth}px;
                 width: ${this.width}px;
         `
+        this.updateInsideWorkbench()
     }
 }

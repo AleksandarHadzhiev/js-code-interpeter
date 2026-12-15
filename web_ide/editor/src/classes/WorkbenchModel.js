@@ -40,4 +40,8 @@ export class WorkbenchModel {
             split._temp(widthInPercentage)
         })
     }
+
+    updateProportions() {
+        console.log('SHOULD BE TRIGGERED')
+    }
 }

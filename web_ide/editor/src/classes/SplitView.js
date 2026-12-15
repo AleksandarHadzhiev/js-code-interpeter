@@ -1,6 +1,7 @@
 import { CodeEditor } from "./codeEditor.js"
 import { ItemView } from "./ItemView.js"
 import ProjectFile from "./projectFile.js"
+import { ItemHeader } from "./views/ItemHeader.js"
 
 export class SplitView {
     /**
@@ -25,6 +26,7 @@ export class SplitView {
         this.backgroundColor = backgroundColor
         this._element = null
         this.items = []
+        this.headers = new Map()
         this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this.id = id
         this.parent = null
@@ -39,6 +41,7 @@ export class SplitView {
         this.activeItem.element = element
         this.activeItem.parent = this
         this.items.push(this.activeItem)
+        this.activeHeader = new ItemHeader(this.id, this.activeItem._file.name, this)
     }
 
     get element() { return this._element }
@@ -69,15 +72,21 @@ export class SplitView {
     passContent(editor, projectFIle) {
         this.activeItem.editor = editor
         this.activeItem.file = projectFIle
+
     }
 
-    closeSplitter() {
+    /**
+     * @param {String} id
+     * @returns {Boolean}
+     */
+    close(id) {
         this.parent.close()
         if (this._isOnlyOneItemInSplitter()) {
             this._closeSplitter()
-            return true
         }
-        return false
+        else {
+            this.activeItem.close(id)
+        }
     }
 
     _isOnlyOneItemInSplitter() {

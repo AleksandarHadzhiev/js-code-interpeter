@@ -30,7 +30,7 @@ export function openNewSplit(workbench, splitView) {
  * @param {SplitView} splitView 
  * @param {HTMLElement} splitElement 
  */
-export function openNewHeader(splitView, splitElement) {
-    const headerMenu = buildHeadersMenu(splitView.id)
+function openNewHeader(splitView, splitElement) {
+    const headerMenu = buildHeadersMenu(splitView)
     splitElement.appendChild(headerMenu)
 }

@@ -1,5 +1,6 @@
 import { Workbench } from "./Workbench.js";
-import { openNewHeader, openNewSplit } from "../components/workbenchContainer.js";
+import { openNewSplit } from "../components/workbenchContainer.js";
+import { buildHeader } from "../components/fileHeader.js";
 import ProjectFile from "./projectFile.js";
 import { SplitterModel } from "./SplitterMode.js";
 
@@ -20,8 +21,7 @@ export class WorkbenchModel {
             this.workbench.updateProportions()
         }
         else {
-            console.log("HERE")
-            openNewHeader(split, split._element)
+            buildHeader(`${split.id}-${projectFile.name}`, split.element.children[0])
         }
     }
 

@@ -1,4 +1,11 @@
-export function buildHeader(id,) {
+import { SplitView } from "../classes/SplitView.js"
+
+/**
+ * 
+ * @param {String} id 
+ * @param {HTMLElement} menu 
+ */
+export function buildHeader(id, menu) {
     const div = document.createElement('div')
     div.setAttribute('id', `item-header-${id}`)
     div.classList.add('item-header')
@@ -6,7 +13,9 @@ export function buildHeader(id,) {
     div.appendChild(title)
     const closeButton = _buildCloseButton()
     div.appendChild(closeButton)
-    return div
+    console.log(id)
+    console.log(menu)
+    menu.appendChild(div)
 }
 
 function _buildTitle() {
@@ -23,11 +32,15 @@ function _buildCloseButton() {
     return closeButton
 }
 
-export function buildHeadersMenu(id) {
+/**
+ * 
+ * @param {SplitView} view 
+ * @returns 
+ */
+export function buildHeadersMenu(view) {
     const div = document.createElement('div')
-    div.setAttribute('id', `items-menu-${id}`)
+    div.setAttribute('id', `items-menu-${view.id}`)
     div.classList.add('items-menu')
-    const header = buildHeader(id)
-    div.appendChild(header)
+    buildHeader(`${view.id}-${view.activeItem._file.name}`, div)
     return div
 }

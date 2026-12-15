@@ -597,6 +597,11 @@ html::selection {
     color: gray;
 }
 
+.active-header {
+    background-color: rgb(171, 171, 171);
+    color: rgb(56, 56, 56);
+}
+
 .item-header:hover {
     border: solid 1px white;
     background-color: rgb(91, 91, 91);

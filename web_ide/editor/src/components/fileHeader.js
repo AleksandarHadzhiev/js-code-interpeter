@@ -9,12 +9,11 @@ export function buildHeader(id, menu) {
     const div = document.createElement('div')
     div.setAttribute('id', `item-header-${id}`)
     div.classList.add('item-header')
+    div.classList.add('active-header')
     const title = _buildTitle()
     div.appendChild(title)
     const closeButton = _buildCloseButton()
     div.appendChild(closeButton)
-    console.log(id)
-    console.log(menu)
     menu.appendChild(div)
 }
 

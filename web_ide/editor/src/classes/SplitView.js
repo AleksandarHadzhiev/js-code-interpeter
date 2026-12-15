@@ -42,6 +42,7 @@ export class SplitView {
         this.activeItem.parent = this
         this.items.push(this.activeItem)
         this.activeHeader = new ItemHeader(this.id, this.activeItem._file.name, this)
+        this.headers.set(this.activeHeader.headerId, this.activeHeader)
     }
 
     get element() { return this._element }
@@ -114,5 +115,12 @@ export class SplitView {
         this.activeItem.parent = this
         this.activeItem.element = this._element
         this.items.push(this.activeItem)
+    }
+
+    openHeader() {
+        const header = new ItemHeader(this.id, this.activeItem._file.name, this)
+        header._temp()
+        this.activeHeader = header
+        this.headers.set(this.activeHeader.headerId, this.activeHeader)
     }
 }

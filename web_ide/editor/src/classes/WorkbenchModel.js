@@ -22,6 +22,7 @@ export class WorkbenchModel {
         }
         else {
             buildHeader(`${split.id}-${projectFile.name}`, split.element.children[0])
+            split.openHeader()
         }
     }
 

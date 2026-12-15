@@ -27,6 +27,7 @@ export class Splits {
     */
     _buildSplit(projectFile) {
         const split = new Split()
+        split.view.addFileToMenu(projectFile)
         return split
     }
 

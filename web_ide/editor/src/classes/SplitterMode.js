@@ -32,7 +32,7 @@ export class SplitterModel {
      * 
      * @param {Number} width 
      */
-    _temp(width) {
+    updateWidth(width) {
         this.splitView.setWidthInPercentage(width)
     }
 

@@ -34,7 +34,7 @@ export class WorkbenchModel {
 
         const widthInPercentage = 100 / splits.length
         splits.forEach((split) => {
-            split._temp(widthInPercentage)
+            split.updateWidth(widthInPercentage)
         })
     }
 

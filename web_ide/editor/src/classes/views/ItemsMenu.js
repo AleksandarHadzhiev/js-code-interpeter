@@ -8,4 +8,12 @@ export class ItemsMenuView {
         this.views = null // Here is the big question
         // should views be just integrated into the OpenedFilesStructure
     }
+
+
+    /**
+     * @param {ProjectFile} projectFile
+     */
+    addFile(projectFile) {
+        this.items.addFile(projectFile)
+    }
 }

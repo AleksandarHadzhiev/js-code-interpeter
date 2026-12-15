@@ -82,7 +82,7 @@ export class CodeEditor {
 
         writer.addEventListener('app:focus', (event) => {
             this.triggeredId = event.detail.id
-            this._file._temp(event.detail.id)
+            this._file.setIsInUse(event.detail.id)
         })
 
         window.addEventListener('mouseup', (e) => {

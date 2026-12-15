@@ -142,7 +142,7 @@ export default class OepenedFile {
         this.load(textStructure)
     }
 
-    _temp(triggeredId) {
+    setIsInUse(triggeredId) {
         if (triggeredId == this.id)
             this.isInUse = true
         else this.isInUse = false

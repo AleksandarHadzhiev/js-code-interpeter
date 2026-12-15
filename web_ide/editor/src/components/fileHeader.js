@@ -6,15 +6,25 @@ import { SplitView } from "../classes/SplitView.js"
  * @param {HTMLElement} menu 
  */
 export function buildHeader(id, menu) {
-    const div = document.createElement('div')
+    let div = document.getElementById(`item-header-${id}`)
+    if (div) return
+    div = document.createElement('div')
+    setStyles(id, div)
+    buildInnerElements(div)
+    menu.appendChild(div)
+}
+
+function setStyles(id, div) {
     div.setAttribute('id', `item-header-${id}`)
     div.classList.add('item-header')
     div.classList.add('active-header')
+}
+
+function buildInnerElements(div) {
     const title = _buildTitle()
     div.appendChild(title)
     const closeButton = _buildCloseButton()
     div.appendChild(closeButton)
-    menu.appendChild(div)
 }
 
 function _buildTitle() {

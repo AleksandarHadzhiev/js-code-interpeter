@@ -30,4 +30,12 @@ export class Splitter {
     closeEditor(id) {
         this.editors.delete(id)
     }
+
+    /**
+     * 
+     * @param {String} fileName 
+     */
+    getEditorForFile(fileName) {
+        return this.editors.get(fileName)
+    }
 }

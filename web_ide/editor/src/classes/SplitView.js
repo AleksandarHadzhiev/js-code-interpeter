@@ -25,7 +25,6 @@ export class SplitView {
         this.widthInPercentage = 100
         this.backgroundColor = backgroundColor
         this._element = null
-        this.items = []
         this.headers = new Map()
         this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
         this.id = id
@@ -40,7 +39,6 @@ export class SplitView {
         this._updateStyle()
         this.activeItem.element = element
         this.activeItem.parent = this
-        this.items.push(this.activeItem)
         this.activeHeader = new ItemHeader(this.id, this.activeItem._file.name, this)
         this.headers.set(this.activeHeader.headerId, this.activeHeader)
     }
@@ -78,20 +76,22 @@ export class SplitView {
 
     /**
      * @param {String} id
+     * @param {String} file
      * @returns {Boolean}
      */
-    close(id) {
-        this.parent.close()
+    close(id, file) {
         if (this._isOnlyOneItemInSplitter()) {
             this._closeSplitter()
         }
         else {
-            this.activeItem.close(id)
+            const projectFile = this.parent.getFile(file)
+            const editor = this.parent.closeFile(file)
+            this.activeItem.close(projectFile, editor)
         }
     }
 
     _isOnlyOneItemInSplitter() {
-        return this.items.length === 1
+        return this.headers.size === 1
     }
 
     _closeSplitter() {
@@ -114,7 +114,6 @@ export class SplitView {
         this.activeItem.file = projectFile
         this.activeItem.parent = this
         this.activeItem.element = this._element
-        this.items.push(this.activeItem)
     }
 
     openHeader() {

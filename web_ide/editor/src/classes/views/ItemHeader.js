@@ -3,20 +3,20 @@ export class ItemHeader {
     /**
      * 
      * @param {Number} id
-     * @param {String} title
+     * @param {String} headerTitle
      * @param {SplitView} parent
      */
-    constructor(id, title, parent) {
+    constructor(id, headerTitle, parent) {
         this.id = id
-        this.title = title
-        this.headerId = `${id}-${title}`
+        this.headerTitle = headerTitle
+        this.headerId = `${id}-${headerTitle}`
         this.element = document.getElementById(`item-header-${this.headerId}`)
         this.closingButton = this.element.children[1]
-        this.title = this.element.children[0]
-        this.title.textContent = title
+        this.header = this.element.children[0]
+        this.header.textContent = headerTitle
         this.parent = parent
         this.closingButton.addEventListener('click', () => {
-            parent.close(this.id)
+            parent.close(this.id, this.headerTitle)
             this.element.remove()
         })
 

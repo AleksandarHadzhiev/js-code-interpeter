@@ -58,13 +58,10 @@ export class ItemView {
      * @param {CodeEditor} editor 
      */
     close(file, editor) {
-        const splitterIsClosed = this._parent.close(this.id)
-        if (!splitterIsClosed) this._element.remove()
-        else {
-            // reload for new text
-            this.codePanel.updateForFile(file, editor.textStructure)
-            const _file = this.codePanel.codePanelObserver.currentFile
-            this._editor.file = _file
-        }
+        console.log(file)
+        console.log(editor)
+        this.codePanel.updateForFile(file, editor.textStructure)
+        const _file = this.codePanel.codePanelObserver.currentFile
+        this._editor.file = _file
     }
 }

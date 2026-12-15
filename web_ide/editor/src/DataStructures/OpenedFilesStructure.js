@@ -21,10 +21,12 @@ export class OpenedFilesStructure {
         return
     }
 
-    goBack(title) {
+    getTitle(title) {
+        if (!this.head) return
         if (!this.head._isCurrentActive(title)) return
         this.head = this.head.prev
         this.size -= 1
+        return this.head.prev.title
     }
 }
 

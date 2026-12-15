@@ -1,4 +1,5 @@
 import { OpenedFilesStructure } from "../../DataStructures/OpenedFilesStructure.js"
+import ProjectFile from "../projectFile.js"
 
 export class ItemsMenuView {
     constructor() {
@@ -14,6 +15,6 @@ export class ItemsMenuView {
      * @param {ProjectFile} projectFile
      */
     addFile(projectFile) {
-        this.items.addFile(projectFile)
+        this.activeHeader = this.items.addFile(projectFile)
     }
 }

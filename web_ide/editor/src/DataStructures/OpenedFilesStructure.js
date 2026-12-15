@@ -11,6 +11,7 @@ export class OpenedFilesStructure {
     /**
      * 
      * @param {ProjectFile} file 
+     * @returns {ItemHeader} 
      */
     addFile(file) {
         if (this.addedFiles.get(file.name)) return file
@@ -26,7 +27,7 @@ export class OpenedFilesStructure {
             this.size += 1
         }
         this.addedFiles.set(file.name, file)
-        return file
+        return node.view
     }
 
     /**

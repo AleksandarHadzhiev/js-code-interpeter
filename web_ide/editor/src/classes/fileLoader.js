@@ -19,12 +19,13 @@ export default class FileLoader {
         projectContent.forEach((file) => {
             file.addEventListener('click', () => {
                 if (file.id != "")
-                    this._loadFileContentOnScreen(file)
+                    this._open(file)
             })
 
             file.addEventListener('dblclick', () => {
                 if (file.id != "")
-                    this._tempName(file)
+                    console.log("DOUBLE CLICKER")
+                this._open(file)
             })
         })
     }
@@ -33,13 +34,13 @@ export default class FileLoader {
      * 
      * @param {HTMLElement} file 
      */
-    _tempName(file) {
+    _open(file) {
         const fileName = file.id
         let longestLine = " * This DTO transfers the data needed to calculate the total left offset of the caret position on the line."
         if (fileName == 'app.js')
             longestLine = "This is a long line to be displayed, and for that reason it will have a lot of text inside it."
         const projectFile = new ProjectFile(fileName, longestLine, "js")
-        this.fileLoaderObserver._tempName(projectFile)
+        this.fileLoaderObserver.openFile(projectFile)
     }
 
     /**

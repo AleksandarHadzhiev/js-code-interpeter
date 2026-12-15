@@ -24,33 +24,16 @@ export class Workbench {
     }
 
     /**
-     * 
-     * @param {ProjectFile} projectFile 
-     * @returns {TextDataStructure}
-     */
-    openEditor(projectFile) {
-        return this._checkForEditorInSplits(projectFile)
-    }
-
-    /**
-     * 
-     * @param {ProjectFile} projectFile 
-     * @returns {TextDataStructure}
-     */
-    _checkForEditorInSplits(projectFile) {
-        this.splits.forEach((split) => {
-            const editor = split.openSplitter(projectFile)
-            if (editor) this.activeView = editor
-        })
-        return this.activeView
-    }
-
-    /**
     * 
     * @param {ProjectFile} projectFile 
     * @returns {{ splits: [SplitterModel], split: SplitView }}
     */
     openNewSplit(projectFile) {
+        if (this.splits.size > 0) {
+            console.log("HERE")
+            // this.activeSplit.addFile(projectFile)
+            return { splits: null, split: this.activeSplit }
+        }
         this.id = createUniqueID()
         const split = new SplitterModel(this.id)
         split.parrent = this

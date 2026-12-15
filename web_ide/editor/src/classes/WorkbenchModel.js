@@ -12,21 +12,16 @@ export class WorkbenchModel {
     /**
      * @param {ProjectFile} projectFile
      */
-    openEditor(projectFile) {
-        // const editor = this.workbench.openEditor(projectFile)
-        // console.log(editor)
-        // openNewSplit(this.element)
-        // // openEditor(this.element)
-    }
-
-    /**
-     * @param {ProjectFile} projectFile
-     */
     openSplit(projectFile) {
         const { splits, split } = this.workbench.openNewSplit(projectFile)
-        this._resizeSplits(splits)
-        openNewSplit(this.element, split)
-        this.workbench.updateProportions()
+        if (splits) {
+            this._resizeSplits(splits)
+            openNewSplit(this.element, split)
+            this.workbench.updateProportions()
+        }
+        else {
+            console.log("HMM")
+        }
     }
 
     /**

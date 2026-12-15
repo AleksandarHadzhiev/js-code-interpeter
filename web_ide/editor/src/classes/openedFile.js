@@ -120,8 +120,6 @@ export default class OepenedFile {
         this.loaderElementResizeObserver.addListener(this.codePanelScrollerLoader)
         this.lineContentResizeObserver.addListener(this.codePanelScrollerLoader)
         this.lineContentResizeObserver.addListener(this.lineContentResizer)
-        this.resizeDraggerObserver.addResizeListener(this.codePanelScrollerLoader)
-        this.screenResizerObserver.addScreenResizeListener(this.codePanelScrollerLoader)
     }
 
 

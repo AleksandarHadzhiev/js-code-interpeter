@@ -62,9 +62,12 @@ export class Workbench {
     }
 
     updateProportions() {
+        console.log('Here')
         this.splits.forEach((split) => {
-            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(this.splitterID)
-            split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(this.splitterID)
+            console.log(split)
+            console.log(split.splitView.activeItem)
+            // split.splitView.activeItem.codePanel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(this.splitterID)
+            // split.splitView.activeItem.codePanel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(this.splitterID)
         })
     }
 

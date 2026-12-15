@@ -15,8 +15,8 @@ export class ItemView {
         this._editor = null
         this.id = id
         this.defaultSidebarPanelWidth = defaultSidebarPanelWidth
-        this.resizeDraggerOberver = resizeDraggerOberver
-        this.screenResizerObserver = screenResizerObserver
+        // this.resizeDraggerOberver = resizeDraggerOberver
+        // this.screenResizerObserver = screenResizerObserver
         this._file = null
         this._header = null
         this._parent = null
@@ -42,10 +42,10 @@ export class ItemView {
      */
     set element(element) {
         this._element = element
-        this.codePanel = new CodePanel(this.id, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
-        this.codePanel.updateForFile(this._file, this._editor.textStructure)
-        const file = this.codePanel.codePanelObserver.currentFile
-        this._editor.file = file
+        // this.codePanel = new CodePanel(this.id, this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
+        // this.codePanel.updateForFile(this._file, this._editor.textStructure)
+        // const file = this.codePanel.codePanelObserver.currentFile
+        // this._editor.file = file
         this._header = new ItemHeader(this.id, this._file.name, this)
     }
 

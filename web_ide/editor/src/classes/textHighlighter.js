@@ -40,8 +40,6 @@ export default class TextHighlighter {
         this.endingRange = null
         this.intervalVerticalId = null
         this.intervalHorizontalId = null
-        resizeDraggerObserver.addResizeListener(this.mousePositionDefiner)
-        screenResizerObserver.addScreenResizeListener(this.mousePositionDefiner)
     }
 
     cleanUpAfterMouseRelease() {

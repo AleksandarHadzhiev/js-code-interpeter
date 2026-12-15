@@ -29,8 +29,6 @@ export default class CodePanel {
             this.lineNumerationElement, this.lineContentElement,
             this.lineContentResizeObserver, resizeDraggerObserver, screenResizerObserver)
         this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen, this.contentElement)
-        resizeDraggerObserver.addResizeListener(this.codePanelResizer)
-        screenResizerObserver.addScreenResizeListener(this.codePanelResizer)
         this.id = id
     }
 

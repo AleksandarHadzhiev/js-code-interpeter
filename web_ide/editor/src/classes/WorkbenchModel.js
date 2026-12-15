@@ -43,5 +43,6 @@ export class WorkbenchModel {
 
     updateProportions() {
         console.log('SHOULD BE TRIGGERED')
+        this.workbench.updateProportions()
     }
 }

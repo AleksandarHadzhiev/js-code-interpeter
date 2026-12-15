@@ -103,8 +103,6 @@ export default class CustomContentMarker {
     buildForMouseInEditorSection(firstVisibleLine, lastVisibleLine) {
         const marker = document.getElementById(`marker-${this.id}`)
         this.algorithm = new LineColoriser(this.startingPoint, this.releasingPoint, this.contentElement)
-        console.log(this.startingPoint)
-        console.log(this.releasingPoint)
         const multilineCoordinates = this.algorithm.coloriseForMouseInEditorSection(firstVisibleLine, lastVisibleLine)
         multilineCoordinates.forEach((coordinates) => {
             this._buildLineInMarkerForCoordinates(coordinates, marker)

@@ -27,7 +27,6 @@ export default class ScreenResizerObserver {
                 screenResizeListener.updateScreenSizes(newWidth, newHeight)
             }
         });
-        // this._workebench.updateProportions()
     }
 
     /**

@@ -109,7 +109,6 @@ export default class LineColoriser {
      */
     _fullyColoriselinesBetweenTwoLines(firstLine, lastLine) {
         for (let index = firstLine; index <= lastLine; index++) {
-            console.log(`${index}-${this.editorId}`)
             const lineElement = document.getElementById(`${index}-${this.editorId}`);
 
             if (lineElement != null) {
@@ -492,7 +491,6 @@ export default class LineColoriser {
     }
 
     _coloriseForWhenMouseIsInEditorScreenWithStartingPointVisible(lineOfReleasingPoint, lineOfStartingPoint) {
-        console.log("SHOULD BE HERE")
         if (lineOfReleasingPoint == lineOfStartingPoint) {
             this._coloriseForReleaseAndStartingPointOnSameLineWhenMouseIsInEditorScreen()
         }
@@ -539,14 +537,11 @@ export default class LineColoriser {
     }
 
     _coloriseForStartingPointEarlierWithStartingPointStillVisible() {
-        console.log("HERE")
         this._fullyColoriselinesBetweenTwoLines(this.startingPoint.lineId + 1, this.endingPoint.lineId - 1)
         let coordinates = this._defineCoordinatesForStartingPointWithLeftOffset()
-        console.log(coordinates)
         this.coordinatesToHighlight.set(this.startingPoint.lineId, coordinates)
         this._defineStartingMarkedPointBasedOnCoordinatesAndLineId(coordinates, this.startingPoint.lineId)
         coordinates = new MarkedLineCoordinates(0, this.endingPoint.topOffset, this.endingPoint.leftOffset)
-        console.log(coordinates)
         this.coordinatesToHighlight.set(this.endingPoint.lineId, coordinates)
         this._defineEndingMarkedPointBasedOncoordinatesAndLineId(coordinates, this.endingPoint.lineId)
     }

@@ -175,7 +175,6 @@ export default class Highlighter {
 
     highlightForMouseInEditorSection(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine, mouseXPosition) {
         this.endingPoint = this._buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition)
-        console.log(this.endingPoint)
         if (this.endingPoint != null) {
             this.customMarker.updatePoints(this.startingPoint, this.endingPoint)
             this.customMarker.buildForMouseInEditorSection(firstVisibleLine, lastVisibleLine)
@@ -190,21 +189,16 @@ export default class Highlighter {
         let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
         let endLineId = lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-'))
         let isSelectable = true
-        console.log(endLineId)
-        console.log(startLineId)
         if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
             return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
         }
         else if (this._isSpecialCaseFromContentToEmptySpace(commonContainer)) {
-            console.log("HERE???")
             return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)
         }
         if (isNaN(endLineId) == false && isNaN(startLineId) == false) {
-            console.log("HERE???")
             isSelectable = true
         }
         if (isSelectable) {
-            console.log("HERE")
             const endContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
             const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
             const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
@@ -264,7 +258,6 @@ export default class Highlighter {
      */
     _handleEmptySpacePointCreation(mouseYPositionBasedOnPage) {
         const lineId = Math.floor(mouseYPositionBasedOnPage / this.lineHeight)
-        console.log(`${lineId}-${this.id}`)
         const line = document.getElementById(`${lineId}-${this.id}`)
         if (line) {
             const topOffset = line.offsetTop
@@ -281,9 +274,6 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
-        console.log(this.endingRange)
-        console.log(this.endingRange.startContainer.id)
-        console.log(!this.endingRange.startContainer.id)
         // // if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return false
         if (!commonContainer.id || !this.endingRange.startContainer.id) return false
         if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))

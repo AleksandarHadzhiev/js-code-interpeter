@@ -49,6 +49,7 @@ export class SplitterModel {
      */
     openFile(projectFile) {
         const editor = this.splitter.focusEditor(projectFile, this.id)
-        console.log(editor)
+        this.splitView.openFile(projectFile, editor)
+        return this.splitView
     }
 }

@@ -1,5 +1,5 @@
 import { Workbench } from "./Workbench.js";
-import { openEditor, openNewSplit } from "../components/workbenchContainer.js";
+import { openNewHeader, openNewSplit } from "../components/workbenchContainer.js";
 import ProjectFile from "./projectFile.js";
 import { SplitterModel } from "./SplitterMode.js";
 
@@ -20,7 +20,8 @@ export class WorkbenchModel {
             this.workbench.updateProportions()
         }
         else {
-            console.log("HMM")
+            console.log("HERE")
+            openNewHeader(split, split._element)
         }
     }
 

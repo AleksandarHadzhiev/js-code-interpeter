@@ -17,6 +17,9 @@ export class SplitView {
         // What should the view do??
         // 1. It should get the sizes which the split can take.
         // 2. It should update the sizes to the element its related to.
+        this.defaultSidebarPanelWidth = defaultSidebarPanelWidth
+        this.resizeDraggerOberver = resizeDraggerOberver
+        this.screenResizerObserver = screenResizerObserver
         this._heightInPercentage = 100
         this.widthInPercentage = 100
         this.backgroundColor = backgroundColor
@@ -83,5 +86,24 @@ export class SplitView {
 
     _closeSplitter() {
         this._element.remove() // For now - needs to be further connected with SplitterMode for full closing
+    }
+
+    /**
+     * 
+     * @param {ProjectFile} projectFile 
+     * @param {CodeEditor} editor 
+     */
+    openFile(projectFile, editor) {
+        this.activeItem = new ItemView(
+            this.id,
+            this.defaultSidebarPanelWidth,
+            this.resizeDraggerOberver,
+            this.screenResizerObserver
+        )
+        this.activeItem.editor = editor
+        this.activeItem.file = projectFile
+        this.activeItem.parent = this
+        this.activeItem.element = this._element
+        this.items.push(this.activeItem)
     }
 }

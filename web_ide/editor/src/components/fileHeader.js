@@ -1,4 +1,4 @@
-export function buildHeader(id) {
+export function buildHeader(id,) {
     const div = document.createElement('div')
     div.setAttribute('id', `item-header-${id}`)
     div.classList.add('item-header')

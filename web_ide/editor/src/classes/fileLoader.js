@@ -24,8 +24,7 @@ export default class FileLoader {
 
             file.addEventListener('dblclick', () => {
                 if (file.id != "")
-                    console.log("DOUBLE CLICKER")
-                this._open(file)
+                    this._open(file)
             })
         })
     }

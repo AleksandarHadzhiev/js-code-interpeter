@@ -30,9 +30,8 @@ export class Workbench {
     */
     openNewSplit(projectFile) {
         if (this.splits.size > 0) {
-            console.log("HERE")
-            this.activeSplit.openFile(projectFile)
-            return { splits: null, split: this.activeSplit.splitView }
+            const splitView = this.activeSplit.openFile(projectFile)
+            return { splits: null, split: splitView }
         }
         this.id = createUniqueID()
         this.activeSplit = new SplitterModel(this.id)

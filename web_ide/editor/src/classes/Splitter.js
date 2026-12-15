@@ -26,4 +26,8 @@ export class Splitter {
         }
         return this.currentEditor
     }
+
+    closeEditor(id) {
+        this.editors.delete(id)
+    }
 }

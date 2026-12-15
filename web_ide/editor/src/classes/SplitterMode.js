@@ -39,6 +39,7 @@ export class SplitterModel {
     close() {
         this.splitter = null
         this.splitView = null
+        this.splitter.closeEditor(this.id)
         this.parrent.closeSplit(this.id)
     }
 

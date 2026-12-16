@@ -1,6 +1,6 @@
 import ProjectFile from "../projectFile.js"
-import { OpenedFilesStructure } from "../../DataStructures/OpenedFilesStructure.js"
 import { ItemsMenuView } from "./ItemsMenu.js"
+import { ItemView } from "./ItemView.js"
 
 export class SplitView {
     /**
@@ -13,8 +13,8 @@ export class SplitView {
         this.itemsMenu = new ItemsMenuView(id, (() => {
             closeSplit()
             this.element.remove()
-        })) // this should be a reference to the items menu
-        this.editorView = null // this should be reverence to the ItemView  - maybe give it a better name...
+        }))
+        this.editorView = new ItemView(id)
 
     }
 
@@ -23,5 +23,6 @@ export class SplitView {
      */
     addFileToMenu(projectFile) {
         this.itemsMenu.addFile(projectFile)
+        this.editorView.load(projectFile)
     }
 }

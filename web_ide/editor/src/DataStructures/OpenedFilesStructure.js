@@ -57,10 +57,18 @@ export class OpenedFilesStructure {
      */
     getFile(title) {
         if (this._isCurrentActive(title)) return this.current.view
-        const node = this.addedFiles.get(title)
-        node.prev = this.current
+        const node = this._buildAReplica(title)
         this.current = node
+        this.size += 1
         return this.current.view
+    }
+
+    _buildAReplica(title) {
+        const existingNode = this.addedFiles.get(title)
+        const node = new Replica(existingNode.value)
+        node.view = existingNode.view
+        node.prev = this.current
+        return node
     }
 
     /**
@@ -100,4 +108,19 @@ class OpenedFile {
     build(id) {
         this.view = new ItemHeader(id, this.value.name, null)
     }
+
+    get fileName() { return this.value.name }
+}
+
+class Replica {
+    /**
+ * 
+ * @param {ProjectFile} value 
+ */
+    constructor(value) {
+        this.value = value
+        this.view = null
+        this.prev = null
+    }
+    get fileName() { return this.value.name }
 }

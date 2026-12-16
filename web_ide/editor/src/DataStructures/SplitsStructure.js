@@ -57,7 +57,7 @@ export class Splits {
 
 class Split {
     constructor(id) {
-        this.view = new SplitView()
+        this.view = new SplitView(id)
         this.prev = null
         this.next = null
         this.id = id

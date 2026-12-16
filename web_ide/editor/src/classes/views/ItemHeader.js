@@ -27,5 +27,5 @@ export class ItemHeader {
         this.element.classList.remove('active-header')
     }
 
-    delete() { this.element.remove() }
+    close() { this.element.remove() }
 }

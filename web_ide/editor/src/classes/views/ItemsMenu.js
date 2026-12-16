@@ -81,9 +81,12 @@ export class ItemsMenuView {
      */
     _closeHeader(target) {
         const textContent = getTitleOfHeader(target)
-        const view = this.items.removeFile(textContent)
-        console.log(view)
-        console.log(this.items)
+        const openedFile = this.items.removeFile(textContent)
+        if (openedFile === null) { console.log("THE WHOLE SPLIT IS CLOSSED") }
+        else if (this._isNotActiveHeader(openedFile.value)) { console.log("RANDOM FILE WAS CLOSED") }
+        else {
+            console.log("ACTIVE HEADER WAS CLOSED")
+        }
     }
 }
 

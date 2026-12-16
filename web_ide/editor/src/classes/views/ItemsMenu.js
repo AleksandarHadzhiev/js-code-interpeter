@@ -7,10 +7,12 @@ export class ItemsMenuView {
     /**
      * 
      * @param {String} id 
+     * @param {Function} closeSplit 
      */
-    constructor(id) {
+    constructor(id, closeSplit) {
         this.element = document.getElementById(`items-menu-${id}`)
         this.activeHeader = null
+        this.closeSplit = () => { closeSplit() }
         this.items = new OpenedFilesStructure(id)
         this.element.addEventListener('click', (e) => {
             const target = e.target

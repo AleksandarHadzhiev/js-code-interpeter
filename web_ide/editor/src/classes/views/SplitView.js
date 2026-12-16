@@ -6,10 +6,14 @@ export class SplitView {
     /**
      * 
      * @param {String} id 
+     * @param {Function} closeSplit 
      */
-    constructor(id) {
-        this.element = null // should be the split element
-        this.itemsMenu = new ItemsMenuView(id) // this should be a reference to the items menu
+    constructor(id, closeSplit) {
+        this.element = document.getElementById(`split-${id}`)
+        this.itemsMenu = new ItemsMenuView(id, (() => {
+            this.element.remove()
+            closeSplit()
+        })) // this should be a reference to the items menu
         this.editorView = null // this should be reverence to the ItemView  - maybe give it a better name...
 
     }

@@ -12,11 +12,18 @@ export class Splits {
      * @param {String} id 
      */
     open(projectFile, id) {
+        this.id = id
         let split = null
-        if (this._isNotInitialized()) split = this._init(projectFile, id)
-        else split = this._add(projectFile, id)
+        if (this._isNotInitialized()) split = this._init(projectFile)
+        else split = this._add(projectFile)
         this.size += 1
+        console.log(this.current)
         return split
+    }
+
+    closeSplit() {
+        console.log(this.current)
+        if (this.current.next === null && this.current.prev === null) this.current = null
     }
 
     _isNotInitialized() {
@@ -25,39 +32,42 @@ export class Splits {
 
     /**
      * @param {ProjectFile} projectFile 
-     * @param {String} id 
     */
-    _buildSplit(projectFile, id) {
-        const split = new Split(id)
+    _buildSplit(projectFile) {
+        const split = new Split(this.id, this.closeSplit)
         split.view.addFileToMenu(projectFile)
         return split
     }
 
     /**
      * @param {ProjectFile} projectFile 
-     * @param {String} id 
     */
-    _init(projectFile, id) {
-        this.current = this._buildSplit(projectFile, id)
+    _init(projectFile) {
+        this.current = this._buildSplit(projectFile)
         return this.current
     }
 
     /**
      * @param {ProjectFile} projectFile 
-     * @param {String} id 
     */
-    _add(projectFile, id) {
-        const split = this._buildSplit(projectFile, id)
+    _add(projectFile) {
+        const split = this._buildSplit(projectFile)
         split.prev = this.current
         this.current.next = split
         this.current = split
+        console.log(this.current)
         return split
     }
 }
 
 class Split {
-    constructor(id) {
-        this.view = new SplitView(id)
+    /**
+     * 
+     * @param {String} id 
+     * @param {Function} closeSplit 
+     */
+    constructor(id, closeSplit) {
+        this.view = new SplitView(id, closeSplit)
         this.prev = null
         this.next = null
         this.id = id

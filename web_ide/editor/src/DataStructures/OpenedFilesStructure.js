@@ -34,30 +34,56 @@ export class OpenedFilesStructure {
         }
         this.size += 1
         this.addedFiles.set(file.name, node)
-        console.log(this)
         return node.view
     }
 
     /**
      * 
      * @param {String} title 
-     * @returns {ProjectFile}
+     * @returns {OpenedFile}
      */
     removeFile(title) {
-        if (this._isCurrentActive(title)) return this._goBackOne().view
-        return "VIEW"
+        this.size -= 1
+        const openedFile = this.addedFiles.get(title)
+        console.log(openedFile)
+        this.addedFiles.delete(title)
+        if (this.addedFiles.size === 0) return this._closeAll()
+        if (this._isCurrentActive(title)) return this._closeActive()
+        console.log("HERE")
+        return openedFile
     }
 
-    _goBackOne() {
-        const isRemoved = this.addedFiles.delete(this.current.fileName)
-        if (!isRemoved) console.log("SOMETHING WRONG IN THE CHAIN")
-        const prev = this.current.prev
-        const prevToThePrev = this._cleanUpNodesWhichShouldNotExist(prev)
-        prev.prev = prevToThePrev
+    _closeAll() {
+        this.size = 0
+        this.current = null
+        return null
+    }
+
+    _closeActive() {
+        // We select the file before it
+        let prev = this.current.prev
+        // We check if it is an opened file
+        const openedFile = this.addedFiles.get(prev.fileName)
+        // if it isn't we go back one
+        if (openedFile === undefined) prev = this._goBackOne(prev.prev)
+        // Update the exisiting to be the new active
         this.current = prev
-        this.size -= 1
-        console.log(this)
         return this.current
+    }
+
+    /**
+     * 
+     * @param {OpenedFile} prev 
+     * @returns {OpenedFile}
+     */
+    _goBackOne(prev) {
+        this.size -= 1
+        // We check if you exist as an opened file
+        const openedFile = this.addedFiles.get(prev.fileName)
+        // If you don't we repeat
+        if (openedFile === undefined) prev = this._goBackOne(prev.prev)
+        // If you do we return you
+        return prev
     }
 
     /**
@@ -97,26 +123,9 @@ export class OpenedFilesStructure {
     _isCurrentActive(title) {
         return this.current.fileName === title
     }
-
-    /**
-     * 
-     * @param {OpenedFile} prev 
-     * @returns {OpenedFile}
-     */
-    _cleanUpNodesWhichShouldNotExist(prev) {
-        // Still in the working process
-        let prevToThePrev = prev.prev
-        // Here it is used to check if it exists -> true: exists, false: removed
-        while (!this._isAlreadyOpen(prevToThePrev.fileName)) {
-            this.size -= 1
-            prevToThePrev = prevToThePrev.prev
-            console.log(prevToThePrev.fileName)
-        }
-        return prevToThePrev
-    }
 }
 
-class OpenedFile {
+export class OpenedFile {
     /**
      * 
      * @param {ProjectFile} value 

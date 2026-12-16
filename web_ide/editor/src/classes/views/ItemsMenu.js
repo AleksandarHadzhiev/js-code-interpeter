@@ -15,7 +15,7 @@ export class ItemsMenuView {
 
         this.element.addEventListener('click', (event) => {
             const textContent = event.target.textContent
-            if (this._isClosingButton(textContent)) console.log("CLOSE HEADER")
+            if (this._isClosingButton(textContent)) this._closeHeader(event.target)
             else this._changeActiveHeader(textContent)
         })
     }
@@ -75,4 +75,23 @@ export class ItemsMenuView {
         header.activate()
         this.activeHeader = header
     }
+
+    /**
+     * @param {HTMLElement} target
+     */
+    _closeHeader(target) {
+        const textContent = getTitleOfHeader(target)
+        const view = this.items.removeFile(textContent)
+        console.log(view)
+        console.log(this.items)
+    }
+}
+
+/**
+ * 
+ * @param {HTMLElement} target 
+ * @returns {String}
+ */
+function getTitleOfHeader(target) {
+    return target.parentElement.children[0].textContent
 }

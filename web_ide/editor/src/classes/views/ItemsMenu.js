@@ -19,6 +19,39 @@ export class ItemsMenuView {
      * @param {ProjectFile} projectFile
      */
     addFile(projectFile) {
+        console.log(projectFile)
+        console.log(this.activeHeader)
+        if (this._isFirstFile())
+            this._assignToActiveHeader(projectFile)
+        else this._setNewActiveHeader(projectFile)
+    }
+
+    _isFirstFile() {
+        console.log(!this.activeHeader)
+        return !this.activeHeader
+    }
+
+    /**
+     * @param {ProjectFile} projectFile
+     */
+    _assignToActiveHeader(projectFile) {
         this.activeHeader = this.items.addFile(projectFile)
+    }
+
+    /**
+     * @param {ProjectFile} projectFile
+     */
+    _setNewActiveHeader(projectFile) {
+        if (this._isNotActiveHeader(projectFile))
+            this.activeHeader.disactivate()
+        this.activeHeader = this.items.addFile(projectFile)
+        this.activeHeader.activate()
+    }
+
+    /**
+     * @param {ProjectFile} projectFile
+     */
+    _isNotActiveHeader(projectFile) {
+        return this.activeHeader.headerTitle !== projectFile.name
     }
 }

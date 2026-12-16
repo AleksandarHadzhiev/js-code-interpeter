@@ -245,7 +245,9 @@ export default class Highlighter {
      * @returns 
      */
     _handleSpecialCaseStartingFromEmptySpace(endingLine, mouseYPositionBasedOnPage) {
-        if (endingLine != null && isNaN(Number(endingLine.id)) == false)
+        const id = String(endingLine.id)
+        const lineNumber = id.substring(0, id.indexOf('-'))
+        if (endingLine != null && isNaN(Number(lineNumber)) == false)
             return this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
         else {
             return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)

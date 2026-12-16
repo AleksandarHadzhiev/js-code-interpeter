@@ -18,7 +18,6 @@ export class OpenedFilesStructure {
      * @returns {ItemHeader} 
      */
     addFile(file) {
-        console.log(file)
         if (this.addedFiles.get(file.name)) return this.addedFiles.get(file.name)
         const node = new OpenedFile(file)
         node.build(this.id)
@@ -65,7 +64,6 @@ class OpenedFile {
      * @param {String} id 
      */
     build(id) {
-        console.log(this.value)
         this.view = new ItemHeader(id, this.value.name, null)
     }
 

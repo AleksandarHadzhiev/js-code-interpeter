@@ -19,15 +19,12 @@ export class ItemsMenuView {
      * @param {ProjectFile} projectFile
      */
     addFile(projectFile) {
-        console.log(projectFile)
-        console.log(this.activeHeader)
         if (this._isFirstFile())
             this._assignToActiveHeader(projectFile)
         else this._setNewActiveHeader(projectFile)
     }
 
     _isFirstFile() {
-        console.log(!this.activeHeader)
         return !this.activeHeader
     }
 

@@ -87,7 +87,6 @@ export class SplitView {
             this._closeSplitter()
         }
         else {
-            console.log(this.files)
             const projectFile = this.files.getFile(file)
             const editor = this.parent.closeFile(file)
             this.activeItem.close(projectFile, editor)
@@ -118,12 +117,10 @@ export class SplitView {
         this.activeItem.file = projectFile
         this.activeItem.parent = this
         this.activeItem.element = this._element
-        console.log("OPEN FILE")
         this.files.addFile(projectFile)
     }
 
     openHeader() {
-        console.log("OPEN HEADER")
         const header = new ItemHeader(this.id, this.activeItem._file.name, this)
         header.activate()
         this.activeHeader = header

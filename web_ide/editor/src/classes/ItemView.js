@@ -58,8 +58,6 @@ export class ItemView {
      * @param {CodeEditor} editor 
      */
     close(file, editor) {
-        console.log(file)
-        console.log(editor)
         this.codePanel.updateForFile(file, editor.textStructure)
         const _file = this.codePanel.codePanelObserver.currentFile
         this._editor.file = _file

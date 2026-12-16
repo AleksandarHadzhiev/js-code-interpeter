@@ -12,9 +12,13 @@ export class SplitView {
         this.element = document.getElementById(`split-${id}`)
         this.itemsMenu = new ItemsMenuView(id, (() => {
             closeSplit()
+            this.close()
             this.element.remove()
         }),
-            ((projectFile) => { this.editorView.load(projectFile) })
+            ((projectFile) => { this.editorView.load(projectFile) }),
+            ((closed, opened) => {
+                this.closeEditor(closed, opened)
+            })
         )
         this.editorView = new ItemView(id)
 
@@ -25,6 +29,17 @@ export class SplitView {
      */
     addFileToMenu(projectFile) {
         this.itemsMenu.addFile(projectFile)
-        this.editorView.load(projectFile)
+    }
+
+    /**
+     * @param {ProjectFile} closed
+     * @param {ProjectFile} opened
+     */
+    closeEditor(closed, opened) {
+        this.editorView.closeEditor(closed, opened)
+    }
+
+    close() {
+        this.editorView = null
     }
 }

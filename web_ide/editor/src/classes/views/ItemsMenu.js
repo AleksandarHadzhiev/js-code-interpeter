@@ -9,8 +9,9 @@ export class ItemsMenuView {
      * @param {String} id 
      * @param {Function} closeSplit 
      * @param {Function} loadFile 
+     * @param {Function} loadNewFile 
      */
-    constructor(id, closeSplit, loadFile) {
+    constructor(id, closeSplit, loadFile, loadNewFile) {
         this.element = document.getElementById(`items-menu-${id}`)
         this.activeHeader = null
         this.close = () => {
@@ -18,6 +19,9 @@ export class ItemsMenuView {
         }
         this.loadFile = (file) => {
             loadFile(file)
+        }
+        this.reload = (closedFile, openedFile) => {
+            loadNewFile(closedFile, openedFile)
         }
         this.items = new OpenedFilesStructure(id)
         this.element.addEventListener('click', (e) => {
@@ -103,6 +107,7 @@ export class ItemsMenuView {
             openedFile.view.close()
             openedFile.prev.view.activate()
             this.activeHeader = openedFile.prev.view
+            this.reload(openedFile.value, openedFile.prev.value)
         }
     }
 }

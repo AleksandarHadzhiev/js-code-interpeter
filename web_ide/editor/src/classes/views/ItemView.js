@@ -20,10 +20,43 @@ export class ItemView {
      * @param {ProjectFile} projectFile 
      */
     load(projectFile) {
-        let editor = this.editors.get(projectFile)
-        if (editor === undefined) this.currentEditor = new CodeEditor().focusEditor(projectFile, this.id)
-        else if (projectFile.name === editor.fileName) return
-        else this.currentEditor = editor
-        this.panel.updateForFile(projectFile, this.currentEditor.textStructure)
+        let editor = this.editors.get(projectFile.name)
+        if (editor === undefined) {
+            const editor = new CodeEditor().focusEditor(projectFile, this.id)
+            editor.fileName
+            this.currentEditor = editor
+            this.editors.set(projectFile.name, editor)
+            this.panel.updateForFile(projectFile, this.currentEditor.textStructure)
+        }
+        else if (!this._isCurrentEditor(projectFile.name)) {
+            this.currentEditor = editor
+            this.panel.updateForFile(projectFile, this.currentEditor.textStructure)
+        }
+        // There is the case where it might be the already opened editor
+        // In this case which is basically the else we don't want to do anything.
+        // thats why its empty
+    }
+
+    /**
+     * 
+     * @param {String} fileName
+     * @returns {Boolean} 
+     */
+    _isCurrentEditor(fileName) {
+        return this.currentEditor !== null && this.currentEditor.fileName === fileName
+    }
+
+    /**
+     * 
+     * @param {ProjectFile} closed 
+     * @param {ProjectFile} opened 
+     */
+    closeEditor(closed, opened) {
+        if (closed)
+            this.editors.delete(closed.name)
+        if (opened) {
+            this.currentEditor = this.editors.get(opened.name)
+            this.panel.updateForFile(opened, this.currentEditor.textStructure)
+        }
     }
 }

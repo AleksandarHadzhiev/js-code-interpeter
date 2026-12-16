@@ -129,7 +129,7 @@ class OpenedFile {
      * @param {String} id 
      */
     build(id) {
-        this.view = new ItemHeader(id, this.value.name, null)
+        this.view = new ItemHeader(id, this.value.name)
     }
 
     get fileName() { return this.value.name }

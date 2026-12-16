@@ -4,9 +4,8 @@ export class ItemHeader {
      * 
      * @param {Number} id
      * @param {String} headerTitle
-     * @param {SplitView} parent
      */
-    constructor(id, headerTitle, parent) {
+    constructor(id, headerTitle) {
         this.id = id
         this.headerTitle = headerTitle
         this.headerId = `${id}-${headerTitle}`
@@ -14,17 +13,6 @@ export class ItemHeader {
         this.closingButton = this.element.children[1]
         this.header = this.element.children[0]
         this.header.textContent = headerTitle
-        // this.parent = parent
-        // this.closingButton.addEventListener('click', () => {
-        //     parent.close(this.id, this.headerTitle)
-        //     this.element.remove()
-        // })
-
-        // this.element.addEventListener('click', () => {
-        //     // Should activate itself
-        //     // but also disactivate the other active member
-        //     this.activate()
-        // })
     }
 
     activate() {
@@ -38,4 +26,6 @@ export class ItemHeader {
     disactivate() {
         this.element.classList.remove('active-header')
     }
+
+    delete() { this.element.remove() }
 }

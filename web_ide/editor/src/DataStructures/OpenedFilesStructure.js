@@ -44,11 +44,20 @@ export class OpenedFilesStructure {
      * @returns {ProjectFile}
      */
     removeFile(title) {
-        if (!this.current) return
-        if (!this._isCurrentActive(title)) return
-        this.current = this.current.prev
+        if (this._isCurrentActive(title)) return this._goBackOne().view
+        return "VIEW"
+    }
+
+    _goBackOne() {
+        const isRemoved = this.addedFiles.delete(this.current.fileName)
+        if (!isRemoved) console.log("SOMETHING WRONG IN THE CHAIN")
+        const prev = this.current.prev
+        const prevToThePrev = this._cleanUpNodesWhichShouldNotExist(prev)
+        prev.prev = prevToThePrev
+        this.current = prev
         this.size -= 1
-        return this.current.view
+        console.log(this)
+        return this.current
     }
 
     /**
@@ -86,7 +95,21 @@ export class OpenedFilesStructure {
      * @returns {Boolean}
      */
     _isCurrentActive(title) {
-        return this.current.value.name === title
+        return this.current.fileName === title
+    }
+
+    /**
+     * 
+     * @param {OpenedFile} prev 
+     * @returns {OpenedFile}
+     */
+    _cleanUpNodesWhichShouldNotExist(prev) {
+        let prevToThePrev = this.addedFiles.get(prev.fileName)
+        while (prevToThePrev === undefined) {
+            prevToThePrev = prevToThePrev.prev
+            prevToThePrev = this.addedFiles.get(prev.fileName)
+        }
+        return prevToThePrev
     }
 }
 

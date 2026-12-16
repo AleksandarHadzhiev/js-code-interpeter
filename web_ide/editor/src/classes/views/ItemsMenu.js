@@ -12,12 +12,6 @@ export class ItemsMenuView {
         this.element = document.getElementById(`items-menu-${id}`)
         this.activeHeader = null
         this.items = new OpenedFilesStructure(id)
-
-        this.element.addEventListener('click', (event) => {
-            const textContent = event.target.textContent
-            if (this._isClosingButton(textContent)) this._closeHeader(event.target)
-            else this._changeActiveHeader(textContent)
-        })
     }
 
 
@@ -39,6 +33,12 @@ export class ItemsMenuView {
      */
     _assignToActiveHeader(projectFile) {
         this.activeHeader = this.items.addFile(projectFile)
+        this.activeHeader.element.addEventListener('click', (e) => {
+            const target = e.target
+            const text = target.textContent
+            if (this._isClosingButton(text)) this._closeHeader(target)
+            else this._changeActiveHeader(text)
+        })
     }
 
     /**
@@ -47,7 +47,7 @@ export class ItemsMenuView {
     _setNewActiveHeader(projectFile) {
         if (this._isNotActiveHeader(projectFile))
             this.activeHeader.disactivate()
-        this.activeHeader = this.items.addFile(projectFile)
+        this._assignToActiveHeader(projectFile)
         this.activeHeader.activate()
     }
 

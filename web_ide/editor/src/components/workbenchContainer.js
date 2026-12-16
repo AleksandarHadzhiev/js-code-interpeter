@@ -1,10 +1,10 @@
 import { SplitView } from "../classes/SplitView.js"
 import { CustomEditorContainer } from "./editorContainer.js"
-import { buildHeader, buildHeadersMenu } from "./fileHeader.js"
+import { buildHeadersMenu } from "./fileHeader.js"
 /**
  * 
  * @param {HTMLElement} splitView 
- * @param {Number} id
+ * @param {String} id
  */
 export function openEditor(splitView, id) {
     const customEditor = new CustomEditorContainer(id)
@@ -14,15 +14,24 @@ export function openEditor(splitView, id) {
 /**
  * 
  * @param {HTMLElement} workbench 
- * @param {SplitView} splitView
+ * @param {String} id
  */
-export function openNewSplit(workbench, splitView) {
+export function openNewSplit(workbench, id) {
     const split = document.createElement('div')
-    split.setAttribute('id', `split-${splitView._id}`)
-    const headerMenu = buildHeadersMenu(splitView._id)
-    split.appendChild(headerMenu)
-    openEditor(split, splitView._id)
+    split.setAttribute('id', `split-${id}`)
+    const headerMenu = openNewHeader(id, split)
+    openEditor(split, id)
     workbench.appendChild(split)
-    splitView.element = split
+    return headerMenu
+}
 
+/**
+ * 
+ * @param {String} id 
+ * @param {HTMLElement} splitElement 
+ */
+function openNewHeader(id, splitElement) {
+    const headerMenu = buildHeadersMenu(id)
+    splitElement.appendChild(headerMenu)
+    return headerMenu
 }

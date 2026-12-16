@@ -82,7 +82,7 @@ export class CodeEditor {
 
         writer.addEventListener('app:focus', (event) => {
             this.triggeredId = event.detail.id
-            this._file._temp(event.detail.id)
+            this._file.setIsInUse(event.detail.id)
         })
 
         window.addEventListener('mouseup', (e) => {
@@ -99,6 +99,7 @@ export class CodeEditor {
      * @returns {CodeEditor}
      */
     focusEditor(projectFile, id) {
+        this.fileName = projectFile.name
         if (this.textStructure == null) {
             this.textStructure = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
             this.longestLine = projectFile.longestLine

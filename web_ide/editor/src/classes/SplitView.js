@@ -1,12 +1,14 @@
+import { OpenedFilesStructure } from "../DataStructures/OpenedFilesStructure.js"
 import { CodeEditor } from "./codeEditor.js"
 import { ItemView } from "./ItemView.js"
 import ProjectFile from "./projectFile.js"
+import { ItemHeader } from "./views/ItemHeader.js"
 
 export class SplitView {
     /**
      * 
      * @param {String} backgroundColor 
-     * @param {Number} id 
+     * @param {String} id
      */
     constructor(
         backgroundColor, id,
@@ -17,14 +19,18 @@ export class SplitView {
         // What should the view do??
         // 1. It should get the sizes which the split can take.
         // 2. It should update the sizes to the element its related to.
+        this.defaultSidebarPanelWidth = defaultSidebarPanelWidth
+        this.resizeDraggerOberver = resizeDraggerOberver
+        this.screenResizerObserver = screenResizerObserver
         this._heightInPercentage = 100
         this.widthInPercentage = 100
         this.backgroundColor = backgroundColor
         this._element = null
-        this.items = []
+        this.headers = new Map()
         this.activeItem = new ItemView(id, defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
-        this._id = id
+        this.id = id
         this.parent = null
+        this.files = new OpenedFilesStructure()
     }
 
     /**
@@ -35,7 +41,9 @@ export class SplitView {
         this._updateStyle()
         this.activeItem.element = element
         this.activeItem.parent = this
-        this.items.push(this.activeItem)
+        this.activeHeader = new ItemHeader(this.id, this.activeItem._file.name, this)
+        this.headers.set(this.activeHeader.headerId, this.activeHeader)
+        this.files.addFile(this.activeItem._file)
     }
 
     get element() { return this._element }
@@ -66,22 +74,57 @@ export class SplitView {
     passContent(editor, projectFIle) {
         this.activeItem.editor = editor
         this.activeItem.file = projectFIle
+
     }
 
-    closeSplitter() {
-        this.parent.close()
+    /**
+     * @param {String} id
+     * @param {String} file
+     * @returns {Boolean}
+     */
+    close(id, file) {
         if (this._isOnlyOneItemInSplitter()) {
             this._closeSplitter()
-            return true
         }
-        return false
+        else {
+            const projectFile = this.files.getFile(file)
+            const editor = this.parent.closeFile(file)
+            this.activeItem.close(projectFile, editor)
+        }
     }
 
     _isOnlyOneItemInSplitter() {
-        return this.items.length === 1
+        return this.headers.size === 1
     }
 
     _closeSplitter() {
         this._element.remove() // For now - needs to be further connected with SplitterMode for full closing
+    }
+
+    /**
+     * 
+     * @param {ProjectFile} projectFile 
+     * @param {CodeEditor} editor 
+     */
+    openFile(projectFile, editor) {
+        this.activeItem = new ItemView(
+            this.id,
+            this.defaultSidebarPanelWidth,
+            this.resizeDraggerOberver,
+            this.screenResizerObserver
+        )
+        this.activeItem.editor = editor
+        this.activeItem.file = projectFile
+        this.activeItem.parent = this
+        this.activeItem.element = this._element
+        this.files.addFile(projectFile)
+    }
+
+    openHeader() {
+        const header = new ItemHeader(this.id, this.activeItem._file.name, this)
+        header.activate()
+        this.activeHeader = header
+        this.headers.set(this.activeHeader.headerId, this.activeHeader)
+        // this.files.addFile(this.activeItem._file)
     }
 }

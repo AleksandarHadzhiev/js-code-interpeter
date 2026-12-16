@@ -1,24 +1,31 @@
-import { ItemView } from "../ItemView.js"
-
+import { SplitView } from "../SplitView.js"
 export class ItemHeader {
     /**
      * 
      * @param {Number} id
-     * @param {String} title
-     * @param {ItemView} parent
+     * @param {String} headerTitle
      */
-    constructor(id, title, parent) {
+    constructor(id, headerTitle) {
         this.id = id
-        this.title = title
-        this.element = document.getElementById(`item-header-${id}`)
+        this.headerTitle = headerTitle
+        this.headerId = `${id}-${headerTitle}`
+        this.element = document.getElementById(`item-header-${this.headerId}`)
         this.closingButton = this.element.children[1]
-        this.title = this.element.children[0]
-        this.title.textContent = title
-        this.parent = parent
-        this.closingButton.addEventListener('click', () => {
-            parent.close()
-            this.element.remove()
-        })
+        this.header = this.element.children[0]
+        this.header.textContent = headerTitle
     }
 
+    activate() {
+        this.element.classList.add('active-header')
+    }
+
+    isActive(id) {
+        return this.headerId !== id ? false : true
+    }
+
+    disactivate() {
+        this.element.classList.remove('active-header')
+    }
+
+    close() { this.element.remove() }
 }

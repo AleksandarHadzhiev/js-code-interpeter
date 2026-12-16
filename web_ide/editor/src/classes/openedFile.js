@@ -8,8 +8,6 @@ import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 import LoaderElementResizer from "./loaderElementResizer.js";
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import LineContentElementResizer from "./lineContentElementResizer.js";
-import ResizeDraggerObserver from "./resizeObserver.js";
-import ScreenResizerObserver from "./screenResizerObserver.js";
 import Editor from "./editor.js"
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
@@ -27,9 +25,7 @@ export default class OepenedFile {
      * @param {Number} screenHeight 
      * @param {HTMLElement} lineNumerationElement 
      * @param {HTMLElement} lineContentElement 
-     * @param {LineContentElementResizeObseever} lineContentResizeObserver 
-     * @param {ResizeDraggerObserver} resizeDraggerObserver
-     * @param {ScreenResizerObserver} screenResizerObserver
+     * @param {LineContentElementResizeObseever} lineContentResizeObserver
      * @param {HTMLElement} contentElement
     */
     constructor(
@@ -37,7 +33,6 @@ export default class OepenedFile {
         id, menuWidth, projectFile, screen, screenHeight,
         lineNumerationElement, lineContentElement,
         lineContentResizeObserver,
-        resizeDraggerObserver, screenResizerObserver,
         contentElement
     ) {
         this.isInUse = false
@@ -56,7 +51,7 @@ export default class OepenedFile {
         this.lineContentResizer = new LineContentElementResizer(this.lineContentElement)
         this.id = id
         if (this.fileName != "") {
-            this._loadOpenedFile(structure, resizeDraggerObserver, screenResizerObserver, id)
+            this._loadOpenedFile(structure, id)
             this.tunrOn()
         }
     }
@@ -75,9 +70,7 @@ export default class OepenedFile {
         // }
     }
 
-    _loadOpenedFile(structure, resizeDraggerObserver, screenResizerObserver, id) {
-        this.resizeDraggerObserver = resizeDraggerObserver
-        this.screenResizerObserver = screenResizerObserver
+    _loadOpenedFile(structure, id) {
         this.screenWidth = this.screen.offsetWidth
         this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
         this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
@@ -92,8 +85,8 @@ export default class OepenedFile {
             this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver
         )
         this.editor = new Editor(id,
-            this.loaderHandler, this.codePanelScrollerLoader, this.contentElement, this.menuWidth, this.screenWidth,
-            resizeDraggerObserver, this.screen, screenResizerObserver, this.screenHeight,
+            this.loaderHandler, this.codePanelScrollerLoader, this.contentElement,
+            this.menuWidth, this.screenWidth, this.screen, this.screenHeight,
             this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
         )
         this._setUpListeners()
@@ -120,8 +113,6 @@ export default class OepenedFile {
         this.loaderElementResizeObserver.addListener(this.codePanelScrollerLoader)
         this.lineContentResizeObserver.addListener(this.codePanelScrollerLoader)
         this.lineContentResizeObserver.addListener(this.lineContentResizer)
-        this.resizeDraggerObserver.addResizeListener(this.codePanelScrollerLoader)
-        this.screenResizerObserver.addScreenResizeListener(this.codePanelScrollerLoader)
     }
 
 
@@ -144,7 +135,7 @@ export default class OepenedFile {
         this.load(textStructure)
     }
 
-    _temp(triggeredId) {
+    setIsInUse(triggeredId) {
         if (triggeredId == this.id)
             this.isInUse = true
         else this.isInUse = false

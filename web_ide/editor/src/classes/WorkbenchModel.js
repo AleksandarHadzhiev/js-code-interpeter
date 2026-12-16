@@ -1,32 +1,38 @@
 import { Workbench } from "./Workbench.js";
-import { openEditor, openNewSplit } from "../components/workbenchContainer.js";
+import { openNewSplit } from "../components/workbenchContainer.js";
+import { buildHeader } from "../components/fileHeader.js";
 import ProjectFile from "./projectFile.js";
 import { SplitterModel } from "./SplitterMode.js";
+import { WorkbenchView } from "./views/WorkbenchView.js";
 
 export class WorkbenchModel {
     constructor(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver) {
         this.workbench = new Workbench(defaultSidebarPanelWidth, resizeDraggerOberver, screenResizerObserver)
-        this.element = document.getElementById('workbench')
+        this.workbenchView = new WorkbenchView()
     }
 
-    /**
-     * @param {ProjectFile} projectFile
-     */
-    openEditor(projectFile) {
-        // const editor = this.workbench.openEditor(projectFile)
-        // console.log(editor)
-        // openNewSplit(this.element)
-        // // openEditor(this.element)
-    }
+    // /**
+    //  * @param {ProjectFile} projectFile
+    //  */
+    // openSplit(projectFile) {
+    //     const { splits, split } = this.workbench.openNewSplit(projectFile)
+    //     if (splits) {
+    //         this._resizeSplits(splits)
+    //         openNewSplit(this.element, split)
+    //         this.workbench.updateProportions()
+    //     }
+    //     else {
+    //         buildHeader(`${split.id}-${projectFile.name}`, split.element.children[0])
+    //         split.openHeader()
+    //     }
+    // }
+
 
     /**
      * @param {ProjectFile} projectFile
      */
     openSplit(projectFile) {
-        const { splits, split } = this.workbench.openNewSplit(projectFile)
-        this._resizeSplits(splits)
-        openNewSplit(this.element, split)
-        this.workbench.updateProportions()
+        this.workbenchView.openFile(projectFile)
     }
 
     /**
@@ -37,7 +43,11 @@ export class WorkbenchModel {
 
         const widthInPercentage = 100 / splits.length
         splits.forEach((split) => {
-            split._temp(widthInPercentage)
+            split.updateWidth(widthInPercentage)
         })
+    }
+
+    updateProportions() {
+        this.workbench.updateProportions()
     }
 }

@@ -22,7 +22,7 @@ export default class FileLoaderObserver {
      * 
      * @param {ProjectFile} projectFile 
      */
-    _tempName(projectFile) {
+    openFile(projectFile) {
         this.workbench.openSplit(projectFile)
     }
 } 

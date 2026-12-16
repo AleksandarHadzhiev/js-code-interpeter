@@ -17,8 +17,7 @@ export default class CodePanelObserver {
      * @param {ScreenResizerObserver} screenResizerObserver 
     */
     constructor(menuWidth, screen, screenHeight, lineNumerationElement,
-        lineContentElement, lineContentResizeObserver,
-        resizeDraggerObserver, screenResizerObserver) {
+        lineContentElement, lineContentResizeObserver) {
         this.openedFiles = new Map()
         this.menuWidth = menuWidth
         this.currentFile = new OepenedFile(null, 0, menuWidth, new ProjectFile("", "", ""))
@@ -27,8 +26,6 @@ export default class CodePanelObserver {
         this.lineNumerationElement = lineNumerationElement
         this.lineContentElement = lineContentElement
         this.lineContentResizeObserver = lineContentResizeObserver
-        this.resizeDraggerObserver = resizeDraggerObserver
-        this.screenResizerObserver = screenResizerObserver
     }
 
     /**
@@ -49,8 +46,7 @@ export default class CodePanelObserver {
             this.currentFile.turnOff()
             this.currentFile = new OepenedFile(structure, id, this.menuWidth, projectFile,
                 this.screen, this.screenHeight, this.lineNumerationElement,
-                this.lineContentElement, this.lineContentResizeObserver,
-                this.resizeDraggerObserver, this.screenResizerObserver, contentElement)
+                this.lineContentElement, this.lineContentResizeObserver, contentElement)
             this.openedFiles.set(projectFile.name, this.currentFile)
         }
         this.currentFile.load(structure)

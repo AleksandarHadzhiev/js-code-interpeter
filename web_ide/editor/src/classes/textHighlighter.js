@@ -1,6 +1,4 @@
 import MousePositionDefiner from "./mousePositionDefiner.js";
-import ResizeDraggerObserver from "./resizeObserver.js";
-import ScreenResizerObserver from "./screenResizerObserver.js";
 import TextSelector from "./selectionMechanisms/textSelector.js";
 import LinesLoader from "./scrollingMechanisms/LinesLoader.js";
 import { CaretLeftOffsetDTO } from "./dtos/caretDTOs.js";
@@ -8,7 +6,6 @@ import calculateTotalLeftOffsetOfCaretInTheLine from "./calculators/caretLeftOff
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import { MousePosition } from "./selectionMechanisms/enums.js";
 import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
-import ContentScrollingHandler from "./scrollingMechanisms/ContentScrollingHandler.js";
 
 export default class TextHighlighter {
     /**
@@ -22,10 +19,8 @@ export default class TextHighlighter {
      * @param {Number} defaultMenuWidth 
      * @param {HTMLElement} screen
      * @param {Number} screenHeight
-     * @param {ResizeDraggerObserver} resizeDraggerObserver 
-     * @param {ScreenResizerObserver} screenResizerObserver 
      */
-    constructor(id, loaderHandler, codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, resizeDraggerObserver, screenResizerObserver) {
+    constructor(id, loaderHandler, codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight) {
         this.id = id
         this.loaderHandler = loaderHandler
         this.codePanelScrollerLoader = codePanelScrollerLoader
@@ -40,8 +35,6 @@ export default class TextHighlighter {
         this.endingRange = null
         this.intervalVerticalId = null
         this.intervalHorizontalId = null
-        resizeDraggerObserver.addResizeListener(this.mousePositionDefiner)
-        screenResizerObserver.addScreenResizeListener(this.mousePositionDefiner)
     }
 
     cleanUpAfterMouseRelease() {

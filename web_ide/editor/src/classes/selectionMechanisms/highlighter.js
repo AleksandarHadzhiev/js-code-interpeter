@@ -187,7 +187,7 @@ export default class Highlighter {
         const lineForEndContainer = this.endingRange.endContainer.parentElement.parentElement
         const lineForStartContainer = this.endingRange.startContainer.parentElement.parentElement
         let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
-        let endLineId = Number(lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-')))
+        let endLineId = lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-'))
         let isSelectable = true
         if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
             return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
@@ -197,11 +197,6 @@ export default class Highlighter {
         }
         if (isNaN(endLineId) == false && isNaN(startLineId) == false) {
             isSelectable = true
-        }
-        else if (String(commonContainer.id).includes("line-content-parent")) {
-            if (isNaN(Number(commonContainer.id)) || commonContainer.id == "") {
-                isSelectable = false
-            }
         }
         if (isSelectable) {
             const endContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
@@ -279,11 +274,13 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
-        if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return false
+        // // if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return false
         if (!commonContainer.id || !this.endingRange.startContainer.id) return false
         if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))
             return true
         else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret-placer'))
+            return true
+        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id === undefined)
             return true
         return false
     }

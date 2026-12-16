@@ -31,7 +31,7 @@ export default class LineColoriser {
     coloriseLinesForWholeTextSelection(firstVisibleLine, lastVisibleLine, lines) {
         this.coordinatesToHighlight.clear()
         this._coloriseBetweenTwoLines(firstVisibleLine, lastVisibleLine)
-        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? this.startingPoint.editorId : this.endingPoint.editorId
         const lineOfStartingPoint = 0
         const lineOfReleasingPoint = lines.length - 1
         let topOffset = 0
@@ -53,7 +53,7 @@ export default class LineColoriser {
         this.coordinatesToHighlight.clear()
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfReleasingPoint = Number(this.endingPoint.lineId)
-        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? this.startingPoint.editorId : this.endingPoint.editorId
         if (lineOfStartingPoint >= firstVisibleLine && lineOfStartingPoint <= lastVisibleLine)
             this._coloriseLeftForStartingPointStillVisible(lineOfReleasingPoint, lineOfStartingPoint)
         else if (lineOfReleasingPoint > lineOfStartingPoint)
@@ -110,6 +110,7 @@ export default class LineColoriser {
     _fullyColoriselinesBetweenTwoLines(firstLine, lastLine) {
         for (let index = firstLine; index <= lastLine; index++) {
             const lineElement = document.getElementById(`${index}-${this.editorId}`);
+
             if (lineElement != null) {
                 const coordinates = this._calculateCoordinatesForLineAtIndex(lineElement)
                 this.coordinatesToHighlight.set(index, coordinates)
@@ -186,7 +187,7 @@ export default class LineColoriser {
      */
     coloriseLinesForTopInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? this.startingPoint.editorId : this.endingPoint.editorId
 
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfEndingPoint = Number(this.endingPoint.lineId)
@@ -269,7 +270,7 @@ export default class LineColoriser {
      */
     coloriseLinesForBottomInBetweenFirstAndLastVisibleLines(firstVisibleLine, lastVisibleLine, lastTextLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? this.startingPoint.editorId : this.endingPoint.editorId
 
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfEndingPoint = Number(this.endingPoint.lineId)
@@ -390,7 +391,7 @@ export default class LineColoriser {
      */
     coloriseLinesforRightBetweenFirstAndLastVisibleLine(firstVisibleLine, lastVisibleLine) {
         this.coordinatesToHighlight.clear()
-        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? this.startingPoint.editorId : this.endingPoint.editorId
 
         const lineOfStartingPoint = Number(this.startingPoint.lineId)
         const lineOfReleasingPoint = Number(this.endingPoint.lineId)
@@ -475,7 +476,7 @@ export default class LineColoriser {
     }
 
     coloriseForMouseInEditorSection(firstVisibleLine, lastVisibleLine) {
-        this.editorId = this.startingPoint.editorId ? Number(this.startingPoint.editorId) : Number(this.endingPoint.editorId)
+        this.editorId = this.startingPoint.editorId ? this.startingPoint.editorId : this.endingPoint.editorId
         this.coordinatesToHighlight.clear()
         if (this.startingPoint.lineId >= firstVisibleLine && this.startingPoint.lineId <= lastVisibleLine) {
             this._coloriseForWhenMouseIsInEditorScreenWithStartingPointVisible(this.endingPoint.lineId, this.startingPoint.lineId)

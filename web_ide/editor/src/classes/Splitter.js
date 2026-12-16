@@ -26,4 +26,16 @@ export class Splitter {
         }
         return this.currentEditor
     }
+
+    closeEditor(id) {
+        this.editors.delete(id)
+    }
+
+    /**
+     * 
+     * @param {String} fileName 
+     */
+    getEditorForFile(fileName) {
+        return this.editors.get(fileName)
+    }
 }

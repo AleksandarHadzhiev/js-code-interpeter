@@ -13,7 +13,8 @@ export default class ResizeDraggerObserver {
      */
     notifyResizeListeners(newWidth) {
         this.resizeListeners.forEach(resizeListener => {
-            resizeListener.updateProportions(newWidth)
+            if (resizeListener)
+                resizeListener.updateProportions(newWidth)
         });
     }
 }

@@ -39,12 +39,42 @@ export class OpenedFilesStructure {
      * @param {String} title 
      * @returns {ProjectFile}
      */
-    getFile(title) {
-        if (!this.head) return
-        if (!this.head._isCurrentActive(title)) return
-        this.head = this.head.prev
+    removeFile(title) {
+        if (!this.current) return
+        if (!this._isCurrentActive(title)) return
+        this.current = this.current.prev
         this.size -= 1
-        return this.head.value
+        return this.current.view
+    }
+
+    /**
+     * @param {String} title
+     * @returns {ItemHeader | null}
+     */
+    getFile(title) {
+        if (this._isCurrentActive(title)) return this.current.view
+        const node = this.addedFiles.get(title)
+        node.prev = this.current
+        this.current = node
+        return this.current.view
+    }
+
+    /**
+     * 
+     * @param {String} title 
+     * @returns {Boolean}
+     */
+    _isAlreadyOpen(title) {
+        return this.addedFiles.get(title) !== undefined
+    }
+
+    /**
+     * 
+     * @param {String} title 
+     * @returns {Boolean}
+     */
+    _isCurrentActive(title) {
+        return this.current.value.name === title
     }
 }
 
@@ -65,9 +95,5 @@ class OpenedFile {
      */
     build(id) {
         this.view = new ItemHeader(id, this.value.name, null)
-    }
-
-    _isCurrentActive(title) {
-        return this.value.name === title
     }
 }

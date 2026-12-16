@@ -99,6 +99,7 @@ export class CodeEditor {
      * @returns {CodeEditor}
      */
     focusEditor(projectFile, id) {
+        this.fileName = projectFile.name
         if (this.textStructure == null) {
             this.textStructure = new TextDataStructure(new ContentPicker().pickTextFromFileWithName(projectFile.name))
             this.longestLine = projectFile.longestLine

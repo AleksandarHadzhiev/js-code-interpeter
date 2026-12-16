@@ -10,7 +10,8 @@ export class ItemView {
     constructor(id) {
         this.id = id
         this.element = document.getElementById(`content-${id}`)
-        this.editor = new CodeEditor()
+        this.editors = new Map()
+        this.currentEditor = null
         this.panel = new CodePanel(this.id, 75)
     }
 
@@ -19,8 +20,10 @@ export class ItemView {
      * @param {ProjectFile} projectFile 
      */
     load(projectFile) {
-        // It returns the editor so that it is refreshed with the right data structure
-        this.editor = this.editor.focusEditor(projectFile, this.id)
-        this.panel.updateForFile(projectFile, this.editor.textStructure)
+        let editor = this.editors.get(projectFile)
+        if (editor === undefined) this.currentEditor = new CodeEditor().focusEditor(projectFile, this.id)
+        else if (projectFile.name === editor.fileName) return
+        else this.currentEditor = editor
+        this.panel.updateForFile(projectFile, this.currentEditor.textStructure)
     }
 }

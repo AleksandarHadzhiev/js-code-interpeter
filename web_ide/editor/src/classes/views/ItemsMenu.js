@@ -15,6 +15,9 @@ export class ItemsMenuView {
         this.close = () => {
             closeSplit()
         }
+        this.loadFile = (file) => {
+            console.log(file)
+        }
         this.items = new OpenedFilesStructure(id)
         this.element.addEventListener('click', (e) => {
             const target = e.target
@@ -43,6 +46,7 @@ export class ItemsMenuView {
      */
     _assignToActiveHeader(projectFile) {
         this.activeHeader = this.items.addFile(projectFile)
+        this.loadFile(projectFile)
     }
 
     /**

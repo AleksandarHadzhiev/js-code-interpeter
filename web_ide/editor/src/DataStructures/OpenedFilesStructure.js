@@ -12,6 +12,10 @@ export class OpenedFilesStructure {
         this.addedFiles = new Map()
     }
 
+    get amountOfopenedFiles() {
+        this.addedFiles.size
+    }
+
     /**
      * 
      * @param {ProjectFile} file 
@@ -23,14 +27,14 @@ export class OpenedFilesStructure {
         node.build(this.id)
         if (!this.current) {
             this.current = node
-            this.size += 1
         }
         else {
             node.prev = this.current
             this.current = node
-            this.size += 1
         }
+        this.size += 1
         this.addedFiles.set(file.name, node)
+        console.log(this)
         return node.view
     }
 

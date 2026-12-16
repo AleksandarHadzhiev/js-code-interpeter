@@ -276,15 +276,31 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
-        // // if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return false
-        if (!commonContainer.id || !this.endingRange.startContainer.id) return false
-        if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))
-            return true
-        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret-placer'))
-            return true
-        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id === undefined)
-            return true
+        if (this._lastSelectedLineIsEmpty(commonContainer)) return true
         return false
+    }
+
+    /**
+     * 
+     * @param {HTMLElement} commonContainer 
+     * @returns {Boolean}
+     */
+    _lastSelectedLineIsEmpty(commonContainer) {
+        return this._commonContainerIsAnElementWithId(commonContainer) && this._isAnEmptyLine()
+    }
+
+    _isAnEmptyLine() {
+        const text = this.endingRange.endContainer.textContent.trim()
+        return text === ""
+    }
+
+    /**
+     * 
+     * @param {HTMLElement} commonContainer 
+     * @returns {Boolean}
+     */
+    _commonContainerIsAnElementWithId(commonContainer) {
+        return commonContainer.id && commonContainer.id.includes('line-content-parent')
     }
 
     /**

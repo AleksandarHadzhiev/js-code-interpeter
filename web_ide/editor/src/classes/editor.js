@@ -15,15 +15,13 @@ export default class Editor {
      * @param {HTMLElement} contentElement
      * @param {Number} defaultMenuWidth 
      * @param {Number} widthOfScreen 
-     * @param {ResizeDraggerObserver} resizeDraggerObserver 
      * @param {HTMLElement} screen 
-     * @param {ScreenResizerObserver} screenResizerObserver
      * @param {Number} screenHeight 
      * @param {LinesLoader} linesLoader 
      * @param {HTMLElement} lineContentElement
      * @param {Number} lineNumerationWidth 
      */
-    constructor(id, loaderHandler, codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, resizeDraggerObserver, screen, screenResizerObserver, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
+    constructor(id, loaderHandler, codePanelScrollerLoader, contentElement, defaultMenuWidth, widthOfScreen, screen, screenHeight, linesLoader, lineContentElement, lineNumerationWidth) {
         this.offsetTop = document.getElementById('navigation').offsetHeight
 
         this.textHighlighter = new TextHighlighter(
@@ -36,9 +34,7 @@ export default class Editor {
             lineNumerationWidth,
             defaultMenuWidth,
             screen,
-            screenHeight,
-            resizeDraggerObserver,
-            screenResizerObserver)
+            screenHeight,)
         this.isSelectingText = false
         this.isScrolling = false
         this.isInUse = false

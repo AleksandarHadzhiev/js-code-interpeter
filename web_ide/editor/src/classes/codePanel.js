@@ -10,10 +10,8 @@ export default class CodePanel {
     /**
      * @param {Number} id 
      * @param {Number} menuWidth 
-     * @param {ResizeDraggerObserver} resizeDraggerObserver 
-     * @param {ScreenResizerObserver} screenResizerObserver
      */
-    constructor(id, menuWidth, resizeDraggerObserver, screenResizerObserver) {
+    constructor(id, menuWidth) {
         this.screen = document.getElementById('screen')
         this.contentElement = document.getElementById(`content-${id}`)
         this.screenWidth = this.screen.offsetWidth
@@ -27,7 +25,7 @@ export default class CodePanel {
         this.codePanelObserver = new CodePanelObserver(
             menuWidth, this.screen, this.screenHeight,
             this.lineNumerationElement, this.lineContentElement,
-            this.lineContentResizeObserver, resizeDraggerObserver, screenResizerObserver)
+            this.lineContentResizeObserver)
         this.codePanelResizer = new CodePanelResizer(menuWidth, this.screenWidth, this.screen, this.contentElement)
         this.id = id
     }

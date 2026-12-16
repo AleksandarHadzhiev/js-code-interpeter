@@ -61,14 +61,11 @@ export class OpenedFilesStructure {
         const toReturn = this.current
         // We select the file before it
         let prev = this.current.prev
-        console.log(prev)
         // We check if it is an opened file
-        console.log(this.addedFiles)
         const openedFile = this.addedFiles.get(prev.fileName)
         // if it isn't we go back one
         if (openedFile === undefined) prev = this._goBackOne(prev.prev)
         // Update the exisiting to be the new active
-        console.log(prev)
         this.current = prev
         return toReturn
     }

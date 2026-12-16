@@ -12,7 +12,9 @@ export class ItemsMenuView {
     constructor(id, closeSplit) {
         this.element = document.getElementById(`items-menu-${id}`)
         this.activeHeader = null
-        this.closeSplit = () => { closeSplit() }
+        this.close = () => {
+            closeSplit()
+        }
         this.items = new OpenedFilesStructure(id)
         this.element.addEventListener('click', (e) => {
             const target = e.target
@@ -82,14 +84,10 @@ export class ItemsMenuView {
      * @param {HTMLElement} target
      */
     _closeHeader(target) {
-        console.log(this.activeHeader)
         const textContent = getTitleOfHeader(target)
         const openedFile = this.items.removeFile(textContent)
         if (openedFile === null) {
-            // HOW
-            // the whole split needs to close
-            console.log("THE WHOLE SPLIT IS CLOSSED")
-            this.closeSplit()
+            this.close()
         }
         else if (this._isNotActiveHeader(openedFile.value)) {
             openedFile.view.close()

@@ -17,12 +17,11 @@ export class Splits {
         if (this._isNotInitialized()) split = this._init(projectFile)
         else split = this._add(projectFile)
         this.size += 1
-        console.log(this.current)
         return split
     }
 
     closeSplit() {
-        console.log(this.current)
+        this.size -= 1
         if (this.current.next === null && this.current.prev === null) this.current = null
     }
 
@@ -34,7 +33,7 @@ export class Splits {
      * @param {ProjectFile} projectFile 
     */
     _buildSplit(projectFile) {
-        const split = new Split(this.id, this.closeSplit)
+        const split = new Split(this.id, () => { this.closeSplit() })
         split.view.addFileToMenu(projectFile)
         return split
     }
@@ -55,7 +54,6 @@ export class Splits {
         split.prev = this.current
         this.current.next = split
         this.current = split
-        console.log(this.current)
         return split
     }
 }
@@ -67,7 +65,7 @@ class Split {
      * @param {Function} closeSplit 
      */
     constructor(id, closeSplit) {
-        this.view = new SplitView(id, closeSplit)
+        this.view = new SplitView(id, () => { closeSplit() })
         this.prev = null
         this.next = null
         this.id = id

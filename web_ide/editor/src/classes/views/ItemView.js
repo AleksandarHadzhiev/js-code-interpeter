@@ -27,10 +27,14 @@ export class ItemView {
             this.currentEditor = editor
             this.editors.set(projectFile.name, editor)
             this.panel.updateForFile(projectFile, this.currentEditor.textStructure)
+            const file = this.panel.codePanelObserver.currentFile
+            this.currentEditor.file = file
         }
         else if (!this._isCurrentEditor(projectFile.name)) {
             this.currentEditor = editor
             this.panel.updateForFile(projectFile, this.currentEditor.textStructure)
+            const file = this.panel.codePanelObserver.currentFile
+            this.currentEditor.file = file
         }
         // There is the case where it might be the already opened editor
         // In this case which is basically the else we don't want to do anything.

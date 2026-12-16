@@ -12,6 +12,12 @@ export class ItemsMenuView {
         this.element = document.getElementById(`items-menu-${id}`)
         this.activeHeader = null
         this.items = new OpenedFilesStructure(id)
+        this.element.addEventListener('click', (e) => {
+            const target = e.target
+            const text = target.textContent
+            if (this._isClosingButton(text)) this._closeHeader(target)
+            else this._changeActiveHeader(text)
+        })
     }
 
 
@@ -33,12 +39,6 @@ export class ItemsMenuView {
      */
     _assignToActiveHeader(projectFile) {
         this.activeHeader = this.items.addFile(projectFile)
-        this.activeHeader.element.addEventListener('click', (e) => {
-            const target = e.target
-            const text = target.textContent
-            if (this._isClosingButton(text)) this._closeHeader(target)
-            else this._changeActiveHeader(text)
-        })
     }
 
     /**
@@ -82,8 +82,10 @@ export class ItemsMenuView {
     _closeHeader(target) {
         const textContent = getTitleOfHeader(target)
         const openedFile = this.items.removeFile(textContent)
-        if (openedFile === null) { console.log("THE WHOLE SPLIT IS CLOSSED") }
-        else if (this._isNotActiveHeader(openedFile.value)) { console.log("RANDOM FILE WAS CLOSED") }
+        if (openedFile === undefined) { console.log("THE WHOLE SPLIT IS CLOSSED") }
+        else if (this._isNotActiveHeader(openedFile.value)) {
+            openedFile.view.close()
+        }
         else {
             console.log("ACTIVE HEADER WAS CLOSED")
         }

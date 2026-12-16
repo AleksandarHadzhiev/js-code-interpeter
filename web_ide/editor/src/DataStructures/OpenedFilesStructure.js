@@ -22,7 +22,7 @@ export class OpenedFilesStructure {
      * @returns {ItemHeader} 
      */
     addFile(file) {
-        if (this._isAlreadyOpen(file.name)) return this.getFile(file.name)
+        if (this._isAlreadyOpen(file.name)) return this.getFile(file.name).view
         const node = new OpenedFile(file)
         node.build(this.id)
         if (!this.current) {
@@ -90,11 +90,11 @@ export class OpenedFilesStructure {
      * @returns {ItemHeader | null}
      */
     getFile(title) {
-        if (this._isCurrentActive(title)) return this.current.view
+        if (this._isCurrentActive(title)) return this.current
         const node = this._buildAReplica(title)
         this.current = node
         this.size += 1
-        return this.current.view
+        return this.current
     }
 
     _buildAReplica(title) {

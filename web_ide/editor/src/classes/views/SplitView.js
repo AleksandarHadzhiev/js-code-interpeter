@@ -13,7 +13,9 @@ export class SplitView {
         this.itemsMenu = new ItemsMenuView(id, (() => {
             closeSplit()
             this.element.remove()
-        }))
+        }),
+            ((projectFile) => { this.editorView.load(projectFile) })
+        )
         this.editorView = new ItemView(id)
 
     }

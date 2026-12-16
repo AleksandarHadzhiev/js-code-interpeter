@@ -8,15 +8,16 @@ export class ItemsMenuView {
      * 
      * @param {String} id 
      * @param {Function} closeSplit 
+     * @param {Function} loadFile 
      */
-    constructor(id, closeSplit) {
+    constructor(id, closeSplit, loadFile) {
         this.element = document.getElementById(`items-menu-${id}`)
         this.activeHeader = null
         this.close = () => {
             closeSplit()
         }
         this.loadFile = (file) => {
-            console.log(file)
+            loadFile(file)
         }
         this.items = new OpenedFilesStructure(id)
         this.element.addEventListener('click', (e) => {
@@ -77,10 +78,12 @@ export class ItemsMenuView {
      * @param {String} textContent
      */
     _changeActiveHeader(textContent) {
-        const header = this.items.getFile(textContent)
+        const openedFile = this.items.getFile(textContent)
+        const header = openedFile.view
         if (!header) return
         this.activeHeader.disactivate()
         header.activate()
+        this.loadFile(openedFile.value)
         this.activeHeader = header
     }
 

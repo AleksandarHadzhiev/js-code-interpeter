@@ -1,17 +1,23 @@
 import { OpenedFilesStructure } from "../../DataStructures/OpenedFilesStructure.js"
 import ProjectFile from "../projectFile.js"
 
+const CLOSING_BUTTON_TEXT = "x"
+
 export class ItemsMenuView {
     /**
      * 
      * @param {String} id 
      */
     constructor(id) {
-        this.element = null // should be the menu for items.
-        this.activeHeader = null // The header which corresponds to the text presented on the screen
+        this.element = document.getElementById(`items-menu-${id}`)
+        this.activeHeader = null
         this.items = new OpenedFilesStructure(id)
-        this.views = null // Here is the big question
-        // should views be just integrated into the OpenedFilesStructure
+
+        this.element.addEventListener('click', (event) => {
+            const textContent = event.target.textContent
+            if (this._isClosingButton(textContent)) console.log("CLOSE HEADER")
+            else this._changeActiveHeader(textContent)
+        })
     }
 
 
@@ -50,5 +56,23 @@ export class ItemsMenuView {
      */
     _isNotActiveHeader(projectFile) {
         return this.activeHeader.headerTitle !== projectFile.name
+    }
+
+    /**
+     * @param {String} textContent
+     */
+    _isClosingButton(textContent) {
+        return textContent === CLOSING_BUTTON_TEXT
+    }
+
+    /**
+     * @param {String} textContent
+     */
+    _changeActiveHeader(textContent) {
+        const header = this.items.getFile(textContent)
+        if (!header) return
+        this.activeHeader.disactivate()
+        header.activate()
+        this.activeHeader = header
     }
 }

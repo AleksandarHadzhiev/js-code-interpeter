@@ -21,6 +21,8 @@ export class ItemHeader {
         // })
 
         // this.element.addEventListener('click', () => {
+        //     // Should activate itself
+        //     // but also disactivate the other active member
         //     this.activate()
         // })
     }

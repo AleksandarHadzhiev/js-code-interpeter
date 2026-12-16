@@ -7,7 +7,7 @@ export class OpenedFilesStructure {
      */
     constructor(id) {
         this.id = id
-        this.head = null
+        this.current = null
         this.size = 0
         this.addedFiles = new Map()
     }
@@ -18,19 +18,19 @@ export class OpenedFilesStructure {
      * @returns {ItemHeader} 
      */
     addFile(file) {
-        if (this.addedFiles.get(file.name)) return this.addedFiles.get(file.name)
+        if (this._isAlreadyOpen(file.name)) return this.getFile(file.name)
         const node = new OpenedFile(file)
         node.build(this.id)
-        if (!this.head) {
-            this.head = node
+        if (!this.current) {
+            this.current = node
             this.size += 1
         }
         else {
-            node.prev = this.head
-            this.head = node
+            node.prev = this.current
+            this.current = node
             this.size += 1
         }
-        this.addedFiles.set(file.name, node.view)
+        this.addedFiles.set(file.name, node)
         return node.view
     }
 

@@ -80,18 +80,25 @@ export class ItemsMenuView {
      * @param {HTMLElement} target
      */
     _closeHeader(target) {
+        console.log(this.activeHeader)
         const textContent = getTitleOfHeader(target)
         const openedFile = this.items.removeFile(textContent)
-        if (openedFile === undefined) { console.log("THE WHOLE SPLIT IS CLOSSED") }
+        if (openedFile === null) {
+            // HOW
+            // the whole split needs to close
+            console.log("THE WHOLE SPLIT IS CLOSSED")
+            this.closeSplit()
+        }
         else if (this._isNotActiveHeader(openedFile.value)) {
             openedFile.view.close()
         }
         else {
-            console.log("ACTIVE HEADER WAS CLOSED")
+            openedFile.view.close()
+            openedFile.prev.view.activate()
+            this.activeHeader = openedFile.prev.view
         }
     }
 }
-
 /**
  * 
  * @param {HTMLElement} target 

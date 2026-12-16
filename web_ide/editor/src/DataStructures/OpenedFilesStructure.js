@@ -45,11 +45,9 @@ export class OpenedFilesStructure {
     removeFile(title) {
         this.size -= 1
         const openedFile = this.addedFiles.get(title)
-        console.log(openedFile)
         this.addedFiles.delete(title)
         if (this.addedFiles.size === 0) return this._closeAll()
         if (this._isCurrentActive(title)) return this._closeActive()
-        console.log("HERE")
         return openedFile
     }
 
@@ -60,15 +58,19 @@ export class OpenedFilesStructure {
     }
 
     _closeActive() {
+        const toReturn = this.current
         // We select the file before it
         let prev = this.current.prev
+        console.log(prev)
         // We check if it is an opened file
+        console.log(this.addedFiles)
         const openedFile = this.addedFiles.get(prev.fileName)
         // if it isn't we go back one
         if (openedFile === undefined) prev = this._goBackOne(prev.prev)
         // Update the exisiting to be the new active
+        console.log(prev)
         this.current = prev
-        return this.current
+        return toReturn
     }
 
     /**

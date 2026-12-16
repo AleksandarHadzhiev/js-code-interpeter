@@ -104,10 +104,13 @@ export class OpenedFilesStructure {
      * @returns {OpenedFile}
      */
     _cleanUpNodesWhichShouldNotExist(prev) {
-        let prevToThePrev = this.addedFiles.get(prev.fileName)
-        while (prevToThePrev === undefined) {
+        // Still in the working process
+        let prevToThePrev = prev.prev
+        // Here it is used to check if it exists -> true: exists, false: removed
+        while (!this._isAlreadyOpen(prevToThePrev.fileName)) {
+            this.size -= 1
             prevToThePrev = prevToThePrev.prev
-            prevToThePrev = this.addedFiles.get(prev.fileName)
+            console.log(prevToThePrev.fileName)
         }
         return prevToThePrev
     }

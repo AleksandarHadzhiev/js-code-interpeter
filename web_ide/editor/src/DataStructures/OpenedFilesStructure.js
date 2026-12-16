@@ -2,7 +2,11 @@ import ProjectFile from "../classes/projectFile.js"
 import { ItemHeader } from "../classes/views/ItemHeader.js"
 
 export class OpenedFilesStructure {
-    constructor() {
+    /**
+     * @param {String} id 
+     */
+    constructor(id) {
+        this.id = id
         this.head = null
         this.size = 0
         this.addedFiles = new Map()
@@ -14,9 +18,10 @@ export class OpenedFilesStructure {
      * @returns {ItemHeader} 
      */
     addFile(file) {
-        if (this.addedFiles.get(file.name)) return file
+        console.log(file)
+        if (this.addedFiles.get(file.name)) return this.addedFiles.get(file.name)
         const node = new OpenedFile(file)
-        node.build()
+        node.build(this.id)
         if (!this.head) {
             this.head = node
             this.size += 1
@@ -26,7 +31,7 @@ export class OpenedFilesStructure {
             this.head = node
             this.size += 1
         }
-        this.addedFiles.set(file.name, file)
+        this.addedFiles.set(file.name, node.view)
         return node.view
     }
 
@@ -55,8 +60,13 @@ class OpenedFile {
         this.prev = null
     }
 
-    build() {
-        this.view = new ItemHeader("asd", this.value.name, null)
+    /**
+     * 
+     * @param {String} id 
+     */
+    build(id) {
+        console.log(this.value)
+        this.view = new ItemHeader(id, this.value.name, null)
     }
 
     _isCurrentActive(title) {

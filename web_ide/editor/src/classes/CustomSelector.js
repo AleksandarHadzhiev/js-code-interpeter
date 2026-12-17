@@ -23,11 +23,12 @@ export class CustomSelector {
      * @param {Number} mousePositionY 
      * @param {Number} mousePositionX 
      */
-    buildPoint(mousePositionY, mousePositionX) {
+    buildReleasePoint(mousePositionY, mousePositionX) {
         const lineId = Math.floor(mousePositionY / BASE_LINE_HEIGHT)
         const top = calculateTopOffset(lineId)
         const text = document.getElementById(`${lineId}-${this.id}`).textContent
         const left = _calculateLeftOffset(text, mousePositionX)
+        if (this._isEndOfLineOnSelectingUp(index, text, lineId)) left === 0
         return new StartingPoint(this.id, lineId, top, left, text)
     }
 
@@ -35,9 +36,7 @@ export class CustomSelector {
         const fullWidht = calculateWidthForText(this.contentElement, text)
         const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length - 1)
         const substract = text.substring(0, index)
-        let left = turnWidthToIndexForText(this.contentElement, substract)
-        if (this._isEndOfLineOnSelectingUp(index, text, lineId)) left === 0
-        return left
+        return turnWidthToIndexForText(this.contentElement, substract)
     }
 
     /**

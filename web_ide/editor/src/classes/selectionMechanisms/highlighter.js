@@ -4,6 +4,8 @@ import { CaretLeftOffsetDTO } from "../dtos/caretDTOs.js"
 import calculateTotalLeftOffsetOfCaretInTheLine from "../calculators/caretLeftOffsetCalculator.js"
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
 import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
+import turnWidthToIndexForText from "../calculators/offsetToTextCalculator.js"
+import { CustomSelector } from "../CustomSelector.js"
 
 const Operation = {
     ADD: "+",
@@ -21,8 +23,10 @@ export default class Highlighter {
      * 
      * @param {HTMLElement} contentElement 
      * @param {Number} id 
+     * @param {CustomSelector} selector 
      */
-    constructor(contentElement, id) {
+    constructor(contentElement, id, selector) {
+        this.selector = selector
         this.startingPoint = null
         this.endingRange = null
         this.endingPoint = null
@@ -174,51 +178,32 @@ export default class Highlighter {
     }
 
     highlightForMouseInEditorSection(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine, mouseXPosition) {
-        this.endingPoint = this._buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition)
+        this.endingPoint = this.selector.buildReleasePoint(mouseYPositionBasedOnPage, mouseXPosition)
         if (this.endingPoint != null) {
             this.customMarker.updatePoints(this.startingPoint, this.endingPoint)
             this.customMarker.buildForMouseInEditorSection(firstVisibleLine, lastVisibleLine)
         }
     }
 
-    _buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition) {
-        let endingPoint = null
-        const commonContainer = this.endingRange.commonAncestorContainer
-        const lineForEndContainer = this.endingRange.endContainer.parentElement.parentElement
-        const lineForStartContainer = this.endingRange.startContainer.parentElement.parentElement
-        let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
-        let endLineId = lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-'))
-        let isSelectable = true
-        if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
-            return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
-        }
-        else if (this._isSpecialCaseFromContentToEmptySpace(commonContainer)) {
-            return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)
-        }
-        if (isNaN(endLineId) == false && isNaN(startLineId) == false) {
-            isSelectable = true
-        }
-        if (isSelectable) {
-            const endContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
-            const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
-            const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
-            const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
-            if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
-                endingPoint = startContainerPoint
-            }
-            else if (distanceBetweenMouseLineIdAndIdOfEndLine < distanceBetweenMouseLineIdAndIdOfStartLine) {
-                endingPoint = endContainerPoint
-            }
-            else if (distanceBetweenMouseLineIdAndIdOfEndLine > distanceBetweenMouseLineIdAndIdOfStartLine) {
-                endingPoint = startContainerPoint
-            }
-            else {
-                if (endContainerPoint.leftOffset != this.startingPoint.leftOffset)
-                    endingPoint = endContainerPoint
-                else endingPoint = startContainerPoint
-            }
-        }
-        return endingPoint
+    /**
+     * 
+     * @param {Node} container 
+     * @returns {HTMLElement}
+     */
+    _getLineForContainer(container) {
+        if (this._isLine(container)) return container
+        container = container.parentElement
+        if (this._isLine(container)) return container
+        return container.parentElement
+    }
+
+    /**
+     * 
+     * @param {Node} element 
+     * @returns {Boolean}
+     */
+    _isLine(element) {
+        return element.nodeType != 3 && element.classList.contains('line')
     }
 
     /**
@@ -245,7 +230,9 @@ export default class Highlighter {
      * @returns 
      */
     _handleSpecialCaseStartingFromEmptySpace(endingLine, mouseYPositionBasedOnPage) {
-        if (endingLine != null && isNaN(Number(endingLine.id)) == false)
+        const id = String(endingLine.id)
+        const lineNumber = id.substring(0, id.indexOf('-'))
+        if (endingLine != null && isNaN(Number(lineNumber)) == false)
             return this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
         else {
             return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)
@@ -274,15 +261,31 @@ export default class Highlighter {
      * @returns {Boolean} true if special case and false if not
      */
     _isSpecialCaseFromContentToEmptySpace(commonContainer) {
-        // // if (this.endingRange.commonAncestorContainer.id && this.endingRange.commonAncestorContainer.id.includes("line-content-parent")) return false
-        if (!commonContainer.id || !this.endingRange.startContainer.id) return false
-        if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret'))
-            return true
-        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id.includes('caret-placer'))
-            return true
-        else if (commonContainer.id.includes('content') && this.endingRange.startContainer.id === undefined)
-            return true
+        if (this._lastSelectedLineIsEmpty(commonContainer)) return true
         return false
+    }
+
+    /**
+     * 
+     * @param {HTMLElement} commonContainer 
+     * @returns {Boolean}
+     */
+    _lastSelectedLineIsEmpty(commonContainer) {
+        return this._commonContainerIsAnElementWithId(commonContainer) && this._isAnEmptyLine()
+    }
+
+    _isAnEmptyLine() {
+        const text = this.endingRange.endContainer.textContent.trim()
+        return text === ""
+    }
+
+    /**
+     * 
+     * @param {HTMLElement} commonContainer 
+     * @returns {Boolean}
+     */
+    _commonContainerIsAnElementWithId(commonContainer) {
+        return commonContainer.id && commonContainer.id.includes('line-content-parent')
     }
 
     /**

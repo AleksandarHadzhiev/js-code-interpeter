@@ -6,27 +6,23 @@ export default class MousePositionDefiner {
     /**
      * 
      * @param {Number} id 
-     * @param {Number} lineNumerationWidth 
-     * @param {Number} menuWidth 
-     * @param {HTMLElement} screen 
      * @param {Number} screenHeight 
      * @param {Number} leftOffset
+     * @param {Number} width
      * @param {Number} textLengthInLines 
      */
-    constructor(id, lineNumerationWidth, menuWidth, screen, screenHeight, leftOffset, textLengthInLines) {
+    constructor(id, screenHeight, leftOffset, width, textLengthInLines) {
         this.id = id
-        const sizes = getSizes(document.getElementById('workbench'), this.id)
-        this.leftOffset = sizes.left
-        this.widthOfScreen = sizes.panelWidth
+        this.leftOffset = leftOffset
+        this.widthOfScreen = width
         this.navigationHeight = document.getElementById('navigation').offsetHeight
         this.widthOfUnSelectableAreaOnTheRight = 25
         this.height = screenHeight
         this.textLengthInLines = textLengthInLines
-        this.topOffset = this.navigationHeight + 25 + 35
+        this.topOffset = this.navigationHeight + 35
         this.windowSectionScrolling = null
         this.mousePosition = null
         this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen
-        this.right = this.leftOffset + this.widthOfScreen
     }
 
     /**
@@ -37,7 +33,7 @@ export default class MousePositionDefiner {
         const sizes = getSizes(document.getElementById('workbench'), this.id)
         this.leftOffset = sizes.left
         this.widthOfScreen = sizes.panelWidth
-        this.right = this.leftOffset + this.widthOfScreen
+        this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen
     }
 
     /**
@@ -83,8 +79,7 @@ export default class MousePositionDefiner {
     _defineSectionOfTextSelection(event, mouseYPositionBasedOnPage) {
         const mouseXPosition = event.pageX
         const maxTopOffsetForSelection = calculateTopOffset(this.textLengthInLines)
-        const pointWhenBottomBegins = this.height + this.topOffset - 60
-        const maxRightMousePositionForCentreTextSelection = this.right - this.widthOfUnSelectableAreaOnTheRight
+        const pointWhenBottomBegins = this.height + this.topOffset - 12.5
         if (mouseYPositionBasedOnPage > maxTopOffsetForSelection) {
             return MousePosition.BOTTOM
         }
@@ -106,11 +101,11 @@ export default class MousePositionDefiner {
             this.windowSectionScrollig = WindowSection.TOP
             return MousePosition.TOP
         }
-        if (mouseXPosition < (this.leftOffset + 75)) {
+        if (mouseXPosition < this.leftOffset) {
             this.windowSectionScrollig = WindowSection.LEFT
             return MousePosition.LEFT
         }
-        if (mouseXPosition > maxRightMousePositionForCentreTextSelection) {
+        if (mouseXPosition - this.leftOffset + 75 >= this.widthOfScreen) {
             this.windowSectionScrollig = WindowSection.RIGHT
             return MousePosition.RIGHT
         }

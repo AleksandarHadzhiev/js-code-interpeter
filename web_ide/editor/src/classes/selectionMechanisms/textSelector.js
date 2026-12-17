@@ -1,25 +1,26 @@
 import Highlighter from "./highlighter.js"
-import { MousePosition, WindowSection } from "./enums.js"
+import { MousePosition } from "./enums.js"
 import { StartingPoint } from "../dtos/caretDTOs.js"
 import CaretBuilder from "./caretBuilder.js"
 import MarkedPoint from "./MarkedPoint.js"
-import ContentScrollingHandler from "../scrollingMechanisms/ContentScrollingHandler.js"
 import TextFetcher from "./textFetcher.js"
 import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
+import { CustomSelector } from "../CustomSelector.js"
 
 export default class TextSelector {
     /**
      * 
+     * @param {CustomSelector} selector 
      * @param {Number} offsetTopOfContentScreen 
      * @param {HTMLElement} contentElement 
      * @param {Number} lastTextLine
      * @param {Number} id
      */
-    constructor(offsetTopOfContentScreen, contentElement, lastTextLine, id) {
+    constructor(selector, offsetTopOfContentScreen, contentElement, lastTextLine, id) {
         this.offsetTopOfContentScreen = offsetTopOfContentScreen
         this.windowSectionScrollig = null
         this.mousePosition = null
-        this.highlighter = new Highlighter(contentElement, id)
+        this.highlighter = new Highlighter(contentElement, id, selector)
         this.contentElement = contentElement
         this.loaderOffset = 0
         this.xForMouseInEditor = 0
@@ -80,7 +81,7 @@ export default class TextSelector {
         this.lastTextLine = lastTextLine
         this.xForMouseInEditor = event.pageX - leftOffset
         this.mousePosition = mousePosition
-        const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen - 35
+        const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset
         this._highlightTextBasedOnMousePosition(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine)
         this._buildCaretForTextSelection(mouseYPositionBasedOnPage, id)
     }

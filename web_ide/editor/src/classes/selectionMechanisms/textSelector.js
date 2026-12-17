@@ -78,8 +78,9 @@ export default class TextSelector {
      */
     selectText(id, pageYMousePosition, firstVisibleLine, lastVisibleLine, mousePosition, event, leftOffset, lastTextLine) {
         this.lastTextLine = lastTextLine
-        this.xForMouseInEditor = event.pageX - leftOffset
+        this.xForMouseInEditor = event.pageX - leftOffset - 75
         this.mousePosition = mousePosition
+        console.log(mousePosition)
         const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset - this.offsetTopOfContentScreen - 35
         this._highlightTextBasedOnMousePosition(mouseYPositionBasedOnPage, firstVisibleLine, lastVisibleLine)
         this._buildCaretForTextSelection(mouseYPositionBasedOnPage, id)

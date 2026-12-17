@@ -4,6 +4,7 @@ import { CaretLeftOffsetDTO } from "../dtos/caretDTOs.js"
 import calculateTotalLeftOffsetOfCaretInTheLine from "../calculators/caretLeftOffsetCalculator.js"
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
 import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
+import turnWidthToIndexForText from "../calculators/offsetToTextCalculator.js"
 
 const Operation = {
     ADD: "+",
@@ -183,46 +184,65 @@ export default class Highlighter {
 
     _buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition) {
         let endingPoint = null
-        const commonContainer = this.endingRange.commonAncestorContainer
+        console.log('X',)
+        console.log('Y', mouseYPositionBasedOnPage)
         let lineForEndContainer = this._getLineForContainer(this.endingRange.endContainer)
         let lineForStartContainer = this._getLineForContainer(this.endingRange.startContainer)
         console.log(lineForEndContainer)
         console.log(lineForStartContainer)
         let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
-        let endLineId = lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-'))
+        let endLineId = Number(lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-')))
         console.log(startLineId)
         console.log(endLineId)
-        let isSelectable = true
-        if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
-            return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
-        }
-        else if (this._isSpecialCaseFromContentToEmptySpace(commonContainer)) {
-            return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)
-        }
-        if (isNaN(endLineId) == false && isNaN(startLineId) == false) {
-            isSelectable = true
-        }
-        if (isSelectable) {
-            const endContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
-            const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
-            const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
-            const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
-            if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
-                endingPoint = startContainerPoint
-            }
-            else if (distanceBetweenMouseLineIdAndIdOfEndLine < distanceBetweenMouseLineIdAndIdOfStartLine) {
-                endingPoint = endContainerPoint
-            }
-            else if (distanceBetweenMouseLineIdAndIdOfEndLine > distanceBetweenMouseLineIdAndIdOfStartLine) {
-                endingPoint = startContainerPoint
-            }
-            else {
-                if (endContainerPoint.leftOffset != this.startingPoint.leftOffset)
-                    endingPoint = endContainerPoint
-                else endingPoint = startContainerPoint
-            }
+        if (startLineId != endLineId) {
+            const lineId = Math.floor(mouseYPositionBasedOnPage / 28.8)
+            const top = lineId == startLineId ? lineForStartContainer.offsetTop : lineForEndContainer.offsetTop
+            const text = lineId == startLineId ? lineForStartContainer.textContent : lineForEndContainer.textContent
+            const fullWidht = calculateWidthForText(this.contentElement, text)
+            const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length)
+            console.log(index)
+            console.log(lineId)
+            const substract = text.substring(0, index)
+            const leftOffset = calculateWidthForText(this.contentElement, substract)
+            endingPoint = new StartingPoint(
+                this.id, lineId,
+                top, leftOffset,
+                text
+            )
         }
         return endingPoint
+        // let isSelectable = true
+        // if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
+        //     return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
+        // }
+        // else if (this._isSpecialCaseFromContentToEmptySpace(commonContainer)) {
+        //     return this._handleEmptySpacePointCreation(mouseYPositionBasedOnPage)
+        // }
+        // if (isSelectable) {
+        //     console.log("HERE")
+        //     // this.endingRange.endContainer can be a lot of things - it can be the text and it can be the line
+        //     const endContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.endContainer, this.endingRange.endOffset)
+        //     const startContainerPoint = this._buildPointBasedOnContainerAndOffset(this.endingRange.startContainer, this.endingRange.startOffset)
+        //     console.log(endContainerPoint)
+        //     console.log(startContainerPoint)
+        //     const distanceBetweenMouseLineIdAndIdOfEndLine = mouseYPositionBasedOnPage > endContainerPoint.topOffset ? mouseYPositionBasedOnPage - endContainerPoint.topOffset : endContainerPoint.topOffset - mouseYPositionBasedOnPage
+        //     const distanceBetweenMouseLineIdAndIdOfStartLine = mouseYPositionBasedOnPage > startContainerPoint.topOffset ? mouseYPositionBasedOnPage - startContainerPoint.topOffset : startContainerPoint.topOffset - mouseYPositionBasedOnPage
+        //     if (startLineId < endLineId && this.startingPoint.lineId == endLineId) {
+        //         endingPoint = startContainerPoint
+        //     }
+        //     else if (distanceBetweenMouseLineIdAndIdOfEndLine < distanceBetweenMouseLineIdAndIdOfStartLine) {
+        //         endingPoint = endContainerPoint
+        //     }
+        //     else if (distanceBetweenMouseLineIdAndIdOfEndLine > distanceBetweenMouseLineIdAndIdOfStartLine) {
+        //         endingPoint = startContainerPoint
+        //     }
+        //     else {
+        //         if (endContainerPoint.leftOffset != this.startingPoint.leftOffset)
+        //             endingPoint = endContainerPoint
+        //         else endingPoint = startContainerPoint
+        //     }
+        // }
+        // return endingPoint
     }
 
     /**

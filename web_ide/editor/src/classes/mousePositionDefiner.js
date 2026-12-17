@@ -6,18 +6,15 @@ export default class MousePositionDefiner {
     /**
      * 
      * @param {Number} id 
-     * @param {Number} lineNumerationWidth 
-     * @param {Number} menuWidth 
-     * @param {HTMLElement} screen 
      * @param {Number} screenHeight 
      * @param {Number} leftOffset
+     * @param {Number} width
      * @param {Number} textLengthInLines 
      */
-    constructor(id, lineNumerationWidth, menuWidth, screen, screenHeight, leftOffset, textLengthInLines) {
+    constructor(id, screenHeight, leftOffset, width, textLengthInLines) {
         this.id = id
-        const sizes = getSizes(document.getElementById('workbench'), this.id)
-        this.leftOffset = sizes.left
-        this.widthOfScreen = sizes.panelWidth
+        this.leftOffset = leftOffset
+        this.widthOfScreen = width
         this.navigationHeight = document.getElementById('navigation').offsetHeight
         this.widthOfUnSelectableAreaOnTheRight = 25
         this.height = screenHeight

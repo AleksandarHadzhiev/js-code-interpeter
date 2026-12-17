@@ -237,7 +237,6 @@ export default class Highlighter {
      * @returns {Boolean}
      */
     _isLine(element) {
-        console.log(element.nodeType)
         return element.nodeType != 3 && element.classList.contains('line')
     }
 

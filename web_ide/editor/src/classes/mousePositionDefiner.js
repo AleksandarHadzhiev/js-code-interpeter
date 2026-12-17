@@ -23,7 +23,6 @@ export default class MousePositionDefiner {
         this.windowSectionScrolling = null
         this.mousePosition = null
         this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen
-        this.right = this.leftOffset + this.widthOfScreen
     }
 
     /**
@@ -34,7 +33,7 @@ export default class MousePositionDefiner {
         const sizes = getSizes(document.getElementById('workbench'), this.id)
         this.leftOffset = sizes.left
         this.widthOfScreen = sizes.panelWidth
-        this.right = this.leftOffset + this.widthOfScreen
+        this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen
     }
 
     /**
@@ -81,7 +80,6 @@ export default class MousePositionDefiner {
         const mouseXPosition = event.pageX
         const maxTopOffsetForSelection = calculateTopOffset(this.textLengthInLines)
         const pointWhenBottomBegins = this.height + this.topOffset - 12.5
-        const maxRightMousePositionForCentreTextSelection = this.right - this.widthOfUnSelectableAreaOnTheRight
         if (mouseYPositionBasedOnPage > maxTopOffsetForSelection) {
             return MousePosition.BOTTOM
         }
@@ -107,7 +105,7 @@ export default class MousePositionDefiner {
             this.windowSectionScrollig = WindowSection.LEFT
             return MousePosition.LEFT
         }
-        if (mouseXPosition > maxRightMousePositionForCentreTextSelection) {
+        if (mouseXPosition - this.leftOffset + 75 >= this.widthOfScreen) {
             this.windowSectionScrollig = WindowSection.RIGHT
             return MousePosition.RIGHT
         }

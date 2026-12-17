@@ -1,6 +1,6 @@
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js"
 import calculateWidthForText from "./calculators/widthOfTextCalculator.js"
-import turnWidthToIndexForText from "./calculators/offsetToTextCalculator"
+import turnWidthToIndexForText from "./calculators/offsetToTextCalculator.js"
 import { StartingPoint } from "./dtos/caretDTOs.js"
 
 const BASE_LINE_HEIGHT = 28.8
@@ -36,7 +36,7 @@ export class CustomSelector {
         const fullWidht = calculateWidthForText(this.contentElement, text)
         const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length - 1)
         const substract = text.substring(0, index)
-        return turnWidthToIndexForText(this.contentElement, substract)
+        return calculateWidthForText(this.contentElement, substract)
     }
 
     /**
@@ -80,6 +80,7 @@ export class CustomSelector {
         const top = calculateTopOffset(lineId)
         const text = document.getElementById(`${lineId}-${this.id}`).textContent
         const left = this._calculateLeftOffset(text, mousePositionX)
+        this.lineOfStartingPoint = lineId
         return new StartingPoint(this.id, lineId, top, left, text)
     }
 }

@@ -24,10 +24,18 @@ For the full explanation behind the versions and their goals visit the [Roadmap]
 The current version of the project is `1.3.1` and is in the process of becoming `1.3.2`.
 
 **Newly added**
-   - loading the text which to display on the screen based on a file
-   - button to boot up the app and only then load code
+   The code underwent heavy changes, which led to pausing the current setup and rebuilding it. Which means there will be functionalities which were added before no longer work. The current process is about adding them back while improving the codebase - to be more stable.
+   - Something new is that there is a menu for opened files on top of the editor.
+      - Can switch between.
+      - Can close.
+   - Split screen is supported.
+      - Opening a file creates a split
+      - Closing all files of split, closes the split.
+   - The logic behind text selection was changed completely and is now using mouse.pageX/Y - more stable than it was with getSelection.range.   
 
 **Supported functionality untill now**:
+   - loading the text which to display on the screen based on a file
+   - button to boot up the app and only then load code
    - menu which shows the file you are working on.
    - keep changes history and switch between on ctrl + z operations.
    - whole text selection on ctrl + a

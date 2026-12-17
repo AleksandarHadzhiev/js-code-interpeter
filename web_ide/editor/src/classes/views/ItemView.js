@@ -57,7 +57,6 @@ export class ItemView {
      */
     load(projectFile) {
         let editor = this.editors.get(projectFile.name)
-        if (editor !== undefined) console.log(editor.textStructure)
         if (editor === undefined) {
             const editor = new CodeEditor(this.element).focusEditor(projectFile, this.id)
             editor.fileName

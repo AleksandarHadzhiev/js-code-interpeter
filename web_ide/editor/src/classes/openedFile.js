@@ -142,7 +142,6 @@ export default class OepenedFile {
     }
 
     load(content) {
-        console.log(content)
         this.codeLoader.loadContentFromFileWithName(content, this.projectFile.longestLine, this.id)
         this.codePanelScrollerLoader.reloadPositioning()
     }

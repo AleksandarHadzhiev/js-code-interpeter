@@ -80,7 +80,7 @@ export default class MousePositionDefiner {
     _defineSectionOfTextSelection(event, mouseYPositionBasedOnPage) {
         const mouseXPosition = event.pageX
         const maxTopOffsetForSelection = calculateTopOffset(this.textLengthInLines)
-        const pointWhenBottomBegins = this.height + this.topOffset
+        const pointWhenBottomBegins = this.height + this.topOffset - 12.5
         const maxRightMousePositionForCentreTextSelection = this.right - this.widthOfUnSelectableAreaOnTheRight
         if (mouseYPositionBasedOnPage > maxTopOffsetForSelection) {
             return MousePosition.BOTTOM

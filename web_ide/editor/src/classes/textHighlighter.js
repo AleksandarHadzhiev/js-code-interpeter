@@ -32,14 +32,14 @@ export default class TextHighlighter {
         this.contentElement = contentElement
         this.leftOffset = sizes.left + lineNumerationWidth
         this.topOffset = screen.offsetTop + 35
+        this.customSelector = new CustomSelector(contentElement, id, 0)
         this.mousePositionDefiner = new MousePositionDefiner(id, screenHeight, this.leftOffset, sizes.panelWidth, linesLoader.maxLines)
-        this.textSelector = new TextSelector(offsetTop, this.contentElement, linesLoader.maxLines, id)
+        this.textSelector = new TextSelector(this.customSelector, offsetTop, this.contentElement, linesLoader.maxLines, id)
         this.mouseYPosition = 0
         this.startingRange = null
         this.endingRange = null
         this.intervalVerticalId = null
         this.intervalHorizontalId = null
-        this.customSelector = new CustomSelector(contentElement, id, 0)
     }
 
     cleanUpAfterMouseRelease() {

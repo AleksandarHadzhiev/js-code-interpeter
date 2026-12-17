@@ -5,6 +5,7 @@ import calculateTotalLeftOffsetOfCaretInTheLine from "../calculators/caretLeftOf
 import calculateWidthForText from "../calculators/widthOfTextCalculator.js"
 import { calculateTopOffset } from "../calculators/calculateTopOffsetForLine.js"
 import turnWidthToIndexForText from "../calculators/offsetToTextCalculator.js"
+import { CustomSelector } from "../CustomSelector.js"
 
 const Operation = {
     ADD: "+",
@@ -22,8 +23,10 @@ export default class Highlighter {
      * 
      * @param {HTMLElement} contentElement 
      * @param {Number} id 
+     * @param {CustomSelector} selector 
      */
-    constructor(contentElement, id) {
+    constructor(contentElement, id, selector) {
+        this.selector = selector
         this.startingPoint = null
         this.endingRange = null
         this.endingPoint = null
@@ -183,40 +186,41 @@ export default class Highlighter {
     }
 
     _buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition) {
-        let endingPoint = null
-        let lineForEndContainer = this._getLineForContainer(this.endingRange.endContainer)
-        let lineForStartContainer = this._getLineForContainer(this.endingRange.startContainer)
-        let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
-        let endLineId = Number(lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-')))
-        if (startLineId != endLineId) {
-            const lineId = Math.floor(mouseYPositionBasedOnPage / 28.8)
-            const top = calculateTopOffset(lineId)
-            const text = document.getElementById(`${lineId}-${this.id}`).textContent
-            const fullWidht = calculateWidthForText(this.contentElement, text)
-            const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length - 1)
-            const substract = text.substring(0, index)
-            let leftOffset = calculateWidthForText(this.contentElement, substract)
-            if (index == text.length - 1 && this.startingPoint.lineId > lineId) leftOffset === 0
-            endingPoint = new StartingPoint(
-                this.id, lineId,
-                top, leftOffset,
-                text
-            )
-        }
-        else {
-            const top = lineForEndContainer.offsetTop
-            const text = lineForEndContainer.textContent
-            const fullWidht = calculateWidthForText(this.contentElement, text)
-            const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length)
-            const substract = text.substring(0, index)
-            const leftOffset = calculateWidthForText(this.contentElement, substract)
-            endingPoint = new StartingPoint(
-                this.id, startLineId,
-                top, leftOffset,
-                text
-            )
-        }
-        return endingPoint
+        // this.selector.buildReleasePoint(mouseYPositionBasedOnPage, mouseXPosition)
+        // let endingPoint = null
+        // let lineForEndContainer = this._getLineForContainer(this.endingRange.endContainer)
+        // let lineForStartContainer = this._getLineForContainer(this.endingRange.startContainer)
+        // let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
+        // let endLineId = Number(lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-')))
+        // if (startLineId != endLineId) {
+        //     const lineId = Math.floor(mouseYPositionBasedOnPage / 28.8)
+        //     const top = calculateTopOffset(lineId)
+        //     const text = document.getElementById(`${lineId}-${this.id}`).textContent
+        //     const fullWidht = calculateWidthForText(this.contentElement, text)
+        //     const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length - 1)
+        //     const substract = text.substring(0, index)
+        //     let leftOffset = calculateWidthForText(this.contentElement, substract)
+        //     if (index == text.length - 1 && this.startingPoint.lineId > lineId) leftOffset === 0
+        //     endingPoint = new StartingPoint(
+        //         this.id, lineId,
+        //         top, leftOffset,
+        //         text
+        //     )
+        // }
+        // else {
+        //     const top = lineForEndContainer.offsetTop
+        //     const text = lineForEndContainer.textContent
+        //     const fullWidht = calculateWidthForText(this.contentElement, text)
+        //     const index = turnWidthToIndexForText(mouseXPosition, fullWidht, text.length)
+        //     const substract = text.substring(0, index)
+        //     const leftOffset = calculateWidthForText(this.contentElement, substract)
+        //     endingPoint = new StartingPoint(
+        //         this.id, startLineId,
+        //         top, leftOffset,
+        //         text
+        //     )
+        // }
+        return this.selector.buildReleasePoint(mouseYPositionBasedOnPage, mouseXPosition)
     }
 
     /**

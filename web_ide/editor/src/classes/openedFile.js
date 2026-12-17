@@ -127,10 +127,8 @@ export default class OepenedFile {
         caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
     }
 
-    reload(edit, textStructure, caretPositionAfterInsert) {
+    reload(edit, textStructure) {
         let leftOffset = calculateWidthForText(this.contentElement, edit.text)
-        if (caretPositionAfterInsert)
-            leftOffset = calculateWidthForText(this.contentElement, caretPositionAfterInsert)
         this._repositionCarot(edit, leftOffset)
         this.load(textStructure)
     }

@@ -550,8 +550,7 @@ export default class LineColoriser {
         this._fullyColoriselinesBetweenTwoLines(this.endingPoint.lineId + 1, this.startingPoint.lineId - 1)
         const width = calculateWidthForText(this.contentElement, this.endingPoint.fullText)
         const isToGiveZeroLeftOffset = width === this.endingPoint.leftOffset
-        let coordinates = new MarkedLineCoordinates(
-            isToGiveZeroLeftOffset ? 0 : this.endingPoint.leftOffset, this.endingPoint.topOffset, isToGiveZeroLeftOffset ? width : width - this.endingPoint.leftOffset
+        let coordinates = new MarkedLineCoordinates(this.endingPoint.leftOffset, this.endingPoint.topOffset, width - this.endingPoint.leftOffset
         )
         this.coordinatesToHighlight.set(this.endingPoint.lineId, coordinates)
         this._defineStartingMarkedPointBasedOnCoordinatesAndLineId(coordinates, this.endingPoint.lineId)

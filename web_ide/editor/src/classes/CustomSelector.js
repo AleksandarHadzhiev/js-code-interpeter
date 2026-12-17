@@ -69,4 +69,17 @@ export class CustomSelector {
     _isBeforeTheLineWhereSelectionStarted(lineId) {
         return this.lineOfStartingPoint > lineId
     }
+
+    /**
+     * 
+     * @param {Number} mousePositionY 
+     * @param {Number} mousePositionX 
+     */
+    buildStartingPoint(mousePositionY, mousePositionX) {
+        const lineId = Math.floor(mousePositionY / BASE_LINE_HEIGHT)
+        const top = calculateTopOffset(lineId)
+        const text = document.getElementById(`${lineId}-${this.id}`).textContent
+        const left = this._calculateLeftOffset(text, mousePositionX)
+        return new StartingPoint(this.id, lineId, top, left, text)
+    }
 }

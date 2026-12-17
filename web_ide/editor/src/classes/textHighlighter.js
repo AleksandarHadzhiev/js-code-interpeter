@@ -6,6 +6,8 @@ import calculateTotalLeftOffsetOfCaretInTheLine from "./calculators/caretLeftOff
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import { MousePosition } from "./selectionMechanisms/enums.js";
 import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
+import { CustomSelector } from "./CustomSelector.js";
+import { getSizes } from "../functions/scrolling.js";
 
 export default class TextHighlighter {
     /**
@@ -22,19 +24,22 @@ export default class TextHighlighter {
      */
     constructor(id, loaderHandler, codePanelScrollerLoader, linesLoader, offsetTop, contentElement, lineNumerationWidth, defaultMenuWidth, screen, screenHeight) {
         this.id = id
+        const sizes = getSizes(document.getElementById('workbench'), this.id)
         this.loaderHandler = loaderHandler
         this.codePanelScrollerLoader = codePanelScrollerLoader
         this.placer = document.getElementById(`caret-placer-${id}`)
         this.linesLoader = linesLoader
         this.contentElement = contentElement
-        this.leftOffset = contentElement.offsetLeft
-        this.mousePositionDefiner = new MousePositionDefiner(id, lineNumerationWidth, defaultMenuWidth, screen, screenHeight, this.leftOffset, linesLoader.maxLines)
+        this.leftOffset = sizes.left + lineNumerationWidth
+        this.topOffset = screen.offsetTop + 35
+        this.mousePositionDefiner = new MousePositionDefiner(id, screenHeight, this.leftOffset, sizes.panelWidth, linesLoader.maxLines)
         this.textSelector = new TextSelector(offsetTop, this.contentElement, linesLoader.maxLines, id)
         this.mouseYPosition = 0
         this.startingRange = null
         this.endingRange = null
         this.intervalVerticalId = null
         this.intervalHorizontalId = null
+        this.customSelector = new CustomSelector(contentElement, id, 0)
     }
 
     cleanUpAfterMouseRelease() {
@@ -55,7 +60,8 @@ export default class TextHighlighter {
      */
     highlightText(event) {
         this.contentScrollingHandler = this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.contentScrollingHandler
-        this.mouseYPosition = event.pageY
+        this.mouseYPosition = event.pageY - this.topOffset
+        this.mousePositionX = event.pageX - this.leftOffset
         const range = document.getSelection().getRangeAt(0)
         if (this.startingRange == null) {
             this._buildStartingRange(range)
@@ -65,23 +71,9 @@ export default class TextHighlighter {
         }
     }
 
-    /**
-     * 
-     * @param {Range} range 
-     */
-    _buildStartingRange(range) {
+    _buildStartingRange() {
         this.mousePositionDefiner.textLengthInLines = this.linesLoader.maxLines
-        this.startingRange = range
-        const leftOffsetDTO = new CaretLeftOffsetDTO(range.endContainer.parentElement, range.endContainer.parentElement.offsetLeft, range.endOffset)
-        const offset = calculateTotalLeftOffsetOfCaretInTheLine(leftOffsetDTO, this.contentElement)
-        const id = range.startContainer.parentElement.parentElement.id
-        const topOffset = range.startContainer.parentElement.parentElement.offsetTop
-        this.startingRange = {
-            lineId: Number(id.substring(0, id.indexOf("-"))),
-            topOffset: topOffset,
-            leftOffset: offset,
-            fullText: range.startContainer.parentElement.parentElement.textContent
-        }
+        this.startingRange = this.customSelector.buildStartingPoint(this.mouseYPosition, this.mousePositionX)
         this.textSelector.setStartingPoint(this.startingRange)
     }
 

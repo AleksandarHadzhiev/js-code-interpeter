@@ -49,4 +49,71 @@ export class CodeEditor {
         this._file = file
         this.editor = file.editor
     }
+
+    /**
+     * 
+     * @returns {TextPositionRange}
+     */
+    _getPosition() {
+        const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
+        const end = this.editor.textHighlighter.textSelector.highlighter.endingPoint
+        let positionRange = null
+        if (start && end && checkIfThereIsMarker(this.id)) {
+            const selectionRange = new TextSelectionRnage(start, end)
+            positionRange = selectionRange.translateSelectionRangeIntoTextPositionRange(this.contentElement)
+        }
+        else {
+            const position = getPosition(this.textStructure.lines(), this.contentElement, this.id)
+            positionRange = { start: position, end: null }
+        }
+        return positionRange
+    }
+
+    /**
+     * 
+     * @param {MouseEvent} e 
+     * @param {HTMLElement} caret 
+     */
+    moveCaret(e, caret) {
+        this._file.caretMover.moveCaretBasedOnKeybordKey(e, caret)
+        this.editor.cleanSelectedText()
+    }
+
+    /**
+     * 
+     * @param {Event} event 
+     */
+    setIsInUse(event) {
+        this.triggeredId = event.detail.id
+        this._file.setIsInUse(event.detail.id)
+    }
+
+    removeText() {
+        const positionRange = this._getPosition()
+        const edit = this.editsObserver.notify('backspace', positionRange)
+        this._file.reload(edit, this.textStructure)
+        this.editor.cleanSelectedText()
+    }
+
+    pressEnter() {
+        const positionRange = this._getPosition()
+        const caretPositionAfterInsert = this.editsObserver.notify('\n', positionRange)
+        this._file.reload(caretPositionAfterInsert, this.textStructure)
+        this.editor.cleanSelectedText()
+    }
+
+    /**
+     * 
+     * @param {Event} e 
+     */
+    insertText(e) {
+        const positionRange = this._getPosition()
+        const edit = this.editsObserver.notify(e.data, positionRange)
+        this._file.reload(edit, this.textStructure)
+        const start = this.editor.textHighlighter.textSelector.highlighter.startingPoint
+        if (start) {
+            this.editor = this._file.editor
+            this.editor.cleanSelectedText()
+        }
+    }
 }

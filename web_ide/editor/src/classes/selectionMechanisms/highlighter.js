@@ -184,10 +184,14 @@ export default class Highlighter {
     _buildReleasePointForMouseInEditorSection(mouseYPositionBasedOnPage, mouseXPosition) {
         let endingPoint = null
         const commonContainer = this.endingRange.commonAncestorContainer
-        const lineForEndContainer = this.endingRange.endContainer.parentElement.parentElement
-        const lineForStartContainer = this.endingRange.startContainer.parentElement.parentElement
+        let lineForEndContainer = this._getLineForContainer(this.endingRange.endContainer)
+        let lineForStartContainer = this._getLineForContainer(this.endingRange.startContainer)
+        console.log(lineForEndContainer)
+        console.log(lineForStartContainer)
         let startLineId = Number(lineForStartContainer.id.substring(0, lineForStartContainer.id.indexOf('-')))
         let endLineId = lineForEndContainer.id.substring(0, lineForEndContainer.id.indexOf('-'))
+        console.log(startLineId)
+        console.log(endLineId)
         let isSelectable = true
         if (this._isSpecialcCaseStartingFromEmptySpace(commonContainer)) {
             return this._handleSpecialCaseStartingFromEmptySpace(lineForEndContainer, mouseYPositionBasedOnPage)
@@ -219,6 +223,28 @@ export default class Highlighter {
             }
         }
         return endingPoint
+    }
+
+    /**
+     * 
+     * @param {Node} container 
+     * @returns {HTMLElement}
+     */
+    _getLineForContainer(container) {
+        if (this._isLine(container)) return container
+        container = container.parentElement
+        if (this._isLine(container)) return container
+        return container.parentElement
+    }
+
+    /**
+     * 
+     * @param {Node} element 
+     * @returns {Boolean}
+     */
+    _isLine(element) {
+        console.log(element.nodeType)
+        return element.nodeType != 3 && element.classList.contains('line')
     }
 
     /**

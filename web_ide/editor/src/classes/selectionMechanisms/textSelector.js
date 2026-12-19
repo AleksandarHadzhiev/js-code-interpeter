@@ -67,14 +67,6 @@ export default class TextSelector {
 
   /**
    *
-   * @param {Range} range
-   */
-  setEndingRange(range) {
-    this.highlighter.setEndingRangeBasedOnRange(range);
-  }
-
-  /**
-   *
    * @param {Number} id
    * @param {Number} pageYMousePosition
    * @param {Number} firstVisibleLine

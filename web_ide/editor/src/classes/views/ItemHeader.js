@@ -1,31 +1,33 @@
-import { SplitView } from "../SplitView.js"
+import { SplitView } from "../SplitView.js";
 export class ItemHeader {
-    /**
-     * 
-     * @param {Number} id
-     * @param {String} headerTitle
-     */
-    constructor(id, headerTitle) {
-        this.id = id
-        this.headerTitle = headerTitle
-        this.headerId = `${id}-${headerTitle}`
-        this.element = document.getElementById(`item-header-${this.headerId}`)
-        this.closingButton = this.element.children[1]
-        this.header = this.element.children[0]
-        this.header.textContent = headerTitle
-    }
+  /**
+   *
+   * @param {Number} id
+   * @param {String} headerTitle
+   */
+  constructor(id, headerTitle) {
+    this.id = id;
+    this.headerTitle = headerTitle;
+    this.headerId = `${id}-${headerTitle}`;
+    this.element = document.getElementById(`item-header-${this.headerId}`);
+    this.closingButton = this.element.children[1];
+    this.header = this.element.children[0];
+    this.header.textContent = headerTitle;
+  }
 
-    activate() {
-        this.element.classList.add('active-header')
-    }
+  activate() {
+    this.element.classList.add("active-header");
+  }
 
-    isActive(id) {
-        return this.headerId !== id ? false : true
-    }
+  isActive(id) {
+    return this.headerId !== id ? false : true;
+  }
 
-    disactivate() {
-        this.element.classList.remove('active-header')
-    }
+  disactivate() {
+    this.element.classList.remove("active-header");
+  }
 
-    close() { this.element.remove() }
+  close() {
+    this.element.remove();
+  }
 }

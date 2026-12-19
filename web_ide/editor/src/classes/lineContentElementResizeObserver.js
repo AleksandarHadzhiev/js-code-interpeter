@@ -1,15 +1,15 @@
 export default class LineContentElementResizeObseever {
-    constructor() {
-        this.listeners = []
-    }
+  constructor() {
+    this.listeners = [];
+  }
 
-    addListener(listener) {
-        this.listeners.push(listener)
-    }
+  addListener(listener) {
+    this.listeners.push(listener);
+  }
 
-    notifyListeners(newWidth) {
-        this.listeners.forEach((listener) => {
-            listener.updateLineContentWidth(newWidth)
-        })
-    }
+  notifyListeners(newWidth) {
+    this.listeners.forEach((listener) => {
+      listener.updateLineContentWidth(newWidth);
+    });
+  }
 }

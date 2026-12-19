@@ -94,7 +94,6 @@
 // const writerHandler = new WriterHandler(text, contentElement, searchReplaceHandler, caretBuidler, codeChangesHistoryHandler)
 // const sizeChangesHandler = new SizeChangesHandler(textSelection)
 
-
 // function displayVerticalScrollbar() {
 //     if (loaderHeight > mainContainer.offsetHeight) {
 //         scrollbarAreaElementVertical.classList.remove('hidden')
@@ -112,7 +111,6 @@
 //         scrollbarAreaElementHorizontal.classList.add('hidden')
 //     }
 // }
-
 
 // linesLoader.loadLines(updateWidths)
 
@@ -585,7 +583,6 @@
 //     return null
 // }
 
-import IntegratedDevelopmentEnvironment from "./src/classes/ide.js"
+import IntegratedDevelopmentEnvironment from "./src/classes/ide.js";
 
-const ide = new IntegratedDevelopmentEnvironment()
-
+const ide = new IntegratedDevelopmentEnvironment();

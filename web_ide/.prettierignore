@@ -1,0 +1,4 @@
+playwright.config.js
+playwright-report/
+example/
+prototypes/

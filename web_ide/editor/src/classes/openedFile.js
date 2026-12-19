@@ -1,5 +1,5 @@
-import ContentPicker from "./contentPicker.js"
-import ProjectFile from "./projectFile.js"
+import ContentPicker from "./contentPicker.js";
+import ProjectFile from "./projectFile.js";
 import CodeLoader from "./codeLoader.js";
 import LoaderElementResizeObserver from "./loaderElementResizeObserver.js";
 import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
@@ -8,141 +8,174 @@ import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 import LoaderElementResizer from "./loaderElementResizer.js";
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import LineContentElementResizer from "./lineContentElementResizer.js";
-import Editor from "./editor.js"
+import Editor from "./editor.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 import { calculateTopOffset } from "./calculators/calculateTopOffsetForLine.js";
 import ScrollOnCaretMovement from "./scrollingMechanisms/scrollOnCaretMovement.js";
-import CaretMover from "./caretMover.js"
+import CaretMover from "./caretMover.js";
 
 export default class OepenedFile {
-
-    /**
-     * @param {TextDataStructure} structure
-     * @param {Number} id
-     * @param {Number} menuWidth
-     * @param {ProjectFile} projectFile 
-     * @param {HTMLElement} screen 
-     * @param {Number} screenHeight 
-     * @param {HTMLElement} lineNumerationElement 
-     * @param {HTMLElement} lineContentElement 
-     * @param {LineContentElementResizeObseever} lineContentResizeObserver
-     * @param {HTMLElement} contentElement
-    */
-    constructor(
-        structure,
-        id, menuWidth, projectFile, screen, screenHeight,
-        lineNumerationElement, lineContentElement,
-        lineContentResizeObserver,
-        contentElement
-    ) {
-        this.isInUse = false
-        this.menuWidth = menuWidth
-        this.loaderElement = document.getElementById(`loader-${id}`)
-        this.contentElement = contentElement
-        this.loaderElementResizeObserver = new LoaderElementResizeObserver()
-        this.lineElementResizeObserver = lineContentResizeObserver
-        this.screen = screen
-        this.screenHeight = screenHeight
-        this.fileName = projectFile.name
-        this.lineNumerationElement = lineNumerationElement
-        this.lineContentElement = lineContentElement
-        this.lineContentResizeObserver = lineContentResizeObserver
-        this.projectFile = projectFile
-        this.lineContentResizer = new LineContentElementResizer(this.lineContentElement)
-        this.id = id
-        if (this.fileName != "") {
-            this._loadOpenedFile(structure, id)
-            this.tunrOn()
-        }
+  /**
+   * @param {TextDataStructure} structure
+   * @param {Number} id
+   * @param {Number} menuWidth
+   * @param {ProjectFile} projectFile
+   * @param {HTMLElement} screen
+   * @param {Number} screenHeight
+   * @param {HTMLElement} lineNumerationElement
+   * @param {HTMLElement} lineContentElement
+   * @param {LineContentElementResizeObseever} lineContentResizeObserver
+   * @param {HTMLElement} contentElement
+   */
+  constructor(
+    structure,
+    id,
+    menuWidth,
+    projectFile,
+    screen,
+    screenHeight,
+    lineNumerationElement,
+    lineContentElement,
+    lineContentResizeObserver,
+    contentElement,
+  ) {
+    this.isInUse = false;
+    this.menuWidth = menuWidth;
+    this.loaderElement = document.getElementById(`loader-${id}`);
+    this.contentElement = contentElement;
+    this.loaderElementResizeObserver = new LoaderElementResizeObserver();
+    this.lineElementResizeObserver = lineContentResizeObserver;
+    this.screen = screen;
+    this.screenHeight = screenHeight;
+    this.fileName = projectFile.name;
+    this.lineNumerationElement = lineNumerationElement;
+    this.lineContentElement = lineContentElement;
+    this.lineContentResizeObserver = lineContentResizeObserver;
+    this.projectFile = projectFile;
+    this.lineContentResizer = new LineContentElementResizer(
+      this.lineContentElement,
+    );
+    this.id = id;
+    if (this.fileName != "") {
+      this._loadOpenedFile(structure, id);
+      this.tunrOn();
     }
+  }
 
-    tunrOn() {
-        // this.isInUse = true
-        // this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-        // this.editor.setIsInUse(this.isInUse)
-    }
+  tunrOn() {
+    // this.isInUse = true
+    // this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+    // this.editor.setIsInUse(this.isInUse)
+  }
 
-    turnOff() {
-        // this.isInUse = false
-        // if (this.codePanelScrollerLoader) {
-        //     this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-        //     this.editor.setIsInUse(this.isInUse)
-        // }
-    }
+  turnOff() {
+    // this.isInUse = false
+    // if (this.codePanelScrollerLoader) {
+    //     this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
+    //     this.editor.setIsInUse(this.isInUse)
+    // }
+  }
 
-    _loadOpenedFile(structure, id) {
-        this.screenWidth = this.screen.offsetWidth
-        this.lineNumerationWidth = this.lineNumerationElement.offsetWidth
-        this.loaderElementResizer = new LoaderElementResizer(this.loaderElement)
-        this.codeLoader = new CodeLoader(
-            this.screen, this.screenHeight, this.loaderElementResizeObserver, this.lineNumerationElement, this.lineContentElement, this.lineContentResizeObserver
-        )
-        this.loaderHandler = new LoaderHandler(
-            this.codeLoader.height, this.screenHeight, this.loaderElement
-        )
-        this.codePanelScrollerLoader = new CodePanelScrollerLoader(id,
-            this.menuWidth, this.lineNumerationWidth, this.screenWidth, this.screenHeight,
-            this.codeLoader, this.loaderHandler, this.lineContentElement, this.loaderElementResizeObserver
-        )
-        this.editor = new Editor(id,
-            this.loaderHandler, this.codePanelScrollerLoader, this.contentElement,
-            this.menuWidth, this.screenWidth, this.screen, this.screenHeight,
-            this.codeLoader.linesLoader, this.lineContentElement, this.lineNumerationWidth
-        )
-        this._setUpListeners()
-        this.load(structure)
-        const hScroller = this.codePanelScrollerLoader.codePanelScroller.horizontalScroller
-        const vScroller = this.codePanelScrollerLoader.codePanelScroller.verticalScroller
-        this.caretScroller = new ScrollOnCaretMovement(
-            this.loaderHandler,
-            vScroller.barVerticalHandler,
-            this.codeLoader.linesLoader,
-            hScroller.contentScrollingHandler,
-            hScroller.barHorizontalHandler
-        )
-        this.caretMover = new CaretMover(
-            this.caretScroller,
-            this.codeLoader.lineContentElement,
-            id)
-    }
+  _loadOpenedFile(structure, id) {
+    this.screenWidth = this.screen.offsetWidth;
+    this.lineNumerationWidth = this.lineNumerationElement.offsetWidth;
+    this.loaderElementResizer = new LoaderElementResizer(this.loaderElement);
+    this.codeLoader = new CodeLoader(
+      this.screen,
+      this.screenHeight,
+      this.loaderElementResizeObserver,
+      this.lineNumerationElement,
+      this.lineContentElement,
+      this.lineContentResizeObserver,
+    );
+    this.loaderHandler = new LoaderHandler(
+      this.codeLoader.height,
+      this.screenHeight,
+      this.loaderElement,
+    );
+    this.codePanelScrollerLoader = new CodePanelScrollerLoader(
+      id,
+      this.menuWidth,
+      this.lineNumerationWidth,
+      this.screenWidth,
+      this.screenHeight,
+      this.codeLoader,
+      this.loaderHandler,
+      this.lineContentElement,
+      this.loaderElementResizeObserver,
+    );
+    this.editor = new Editor(
+      id,
+      this.loaderHandler,
+      this.codePanelScrollerLoader,
+      this.contentElement,
+      this.menuWidth,
+      this.screenWidth,
+      this.screen,
+      this.screenHeight,
+      this.codeLoader.linesLoader,
+      this.lineContentElement,
+      this.lineNumerationWidth,
+    );
+    this._setUpListeners();
+    this.load(structure);
+    const hScroller =
+      this.codePanelScrollerLoader.codePanelScroller.horizontalScroller;
+    const vScroller =
+      this.codePanelScrollerLoader.codePanelScroller.verticalScroller;
+    this.caretScroller = new ScrollOnCaretMovement(
+      this.loaderHandler,
+      vScroller.barVerticalHandler,
+      this.codeLoader.linesLoader,
+      hScroller.contentScrollingHandler,
+      hScroller.barHorizontalHandler,
+    );
+    this.caretMover = new CaretMover(
+      this.caretScroller,
+      this.codeLoader.lineContentElement,
+      id,
+    );
+  }
 
-    _setUpListeners() {
-        this.loaderElementResizeObserver.addListener(this.loaderElementResizer)
-        this.loaderElementResizeObserver.addListener(this.codeLoader)
-        this.loaderElementResizeObserver.addListener(this.loaderHandler)
-        this.loaderElementResizeObserver.addListener(this.codePanelScrollerLoader)
-        this.lineContentResizeObserver.addListener(this.codePanelScrollerLoader)
-        this.lineContentResizeObserver.addListener(this.lineContentResizer)
-    }
+  _setUpListeners() {
+    this.loaderElementResizeObserver.addListener(this.loaderElementResizer);
+    this.loaderElementResizeObserver.addListener(this.codeLoader);
+    this.loaderElementResizeObserver.addListener(this.loaderHandler);
+    this.loaderElementResizeObserver.addListener(this.codePanelScrollerLoader);
+    this.lineContentResizeObserver.addListener(this.codePanelScrollerLoader);
+    this.lineContentResizeObserver.addListener(this.lineContentResizer);
+  }
 
+  /**
+   *
+   * @param {{line: Number; text: String;}} edit
+   * @param {Number} leftOffset
+   */
+  _repositionCarot(edit, leftOffset) {
+    const caret = document.getElementById(`caret-${this.id}`);
+    const topOffset = calculateTopOffset(edit.line);
+    caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`;
+  }
 
-    /**
-     * 
-     * @param {{line: Number; text: String;}} edit 
-     * @param {Number} leftOffset 
-     */
-    _repositionCarot(edit, leftOffset) {
-        const caret = document.getElementById(`caret-${this.id}`)
-        const topOffset = calculateTopOffset(edit.line)
-        caret.style = `top: ${topOffset}px; left: ${leftOffset}px;`
-    }
+  reload(edit, textStructure) {
+    let leftOffset = calculateWidthForText(this.contentElement, edit.text);
+    this._repositionCarot(edit, leftOffset);
+    this.load(textStructure);
+  }
 
-    reload(edit, textStructure) {
-        let leftOffset = calculateWidthForText(this.contentElement, edit.text)
-        this._repositionCarot(edit, leftOffset)
-        this.load(textStructure)
-    }
+  setIsInUse(triggeredId) {
+    if (triggeredId == this.id) this.isInUse = true;
+    else this.isInUse = false;
+    this.codePanelScrollerLoader.switchIsInUse(this.isInUse);
+    this.editor.setIsInUse(this.isInUse);
+  }
 
-    setIsInUse(triggeredId) {
-        if (triggeredId == this.id)
-            this.isInUse = true
-        else this.isInUse = false
-        this.codePanelScrollerLoader.switchIsInUse(this.isInUse)
-        this.editor.setIsInUse(this.isInUse)
-    }
-
-    load(content) {
-        this.codeLoader.loadContentFromFileWithName(content, this.projectFile.longestLine, this.id)
-        this.codePanelScrollerLoader.reloadPositioning()
-    }
+  load(content) {
+    this.codeLoader.loadContentFromFileWithName(
+      content,
+      this.projectFile.longestLine,
+      this.id,
+    );
+    this.codePanelScrollerLoader.reloadPositioning();
+  }
 }

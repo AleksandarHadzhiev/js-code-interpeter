@@ -1,20 +1,19 @@
 export default class ResizeDraggerObserver {
-    constructor() {
-        this.resizeListeners = []
-    }
+  constructor() {
+    this.resizeListeners = [];
+  }
 
-    addResizeListener(resizeListener) {
-        this.resizeListeners.push(resizeListener)
-    }
+  addResizeListener(resizeListener) {
+    this.resizeListeners.push(resizeListener);
+  }
 
-    /**
-     * 
-     * @param {Number} newWidth 
-     */
-    notifyResizeListeners(newWidth) {
-        this.resizeListeners.forEach(resizeListener => {
-            if (resizeListener)
-                resizeListener.updateProportions(newWidth)
-        });
-    }
+  /**
+   *
+   * @param {Number} newWidth
+   */
+  notifyResizeListeners(newWidth) {
+    this.resizeListeners.forEach((resizeListener) => {
+      if (resizeListener) resizeListener.updateProportions(newWidth);
+    });
+  }
 }

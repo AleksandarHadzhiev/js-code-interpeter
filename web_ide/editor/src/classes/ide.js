@@ -7,20 +7,38 @@ import WorkbenchResizer from "./WorkbenchResizer.js";
 import { WorkbenchModel } from "./WorkbenchModel.js";
 
 export default class IntegratedDevelopmentEnvironment {
-    constructor() {
-        this.menuElement = document.getElementById('menu')
-        this.screen = document.getElementById('screen')
-        this.contentElement = document.getElementById('content')
-        this.screenWidth = this.screen.offsetWidth
-        this.defaultSidebarPanelWidth = this.menuElement.offsetWidth
-        this.resizeDraggerOberver = new ResizeDraggerObserver()
-        this.screenResizerObserver = new ScreenResizerObserver()
-        this.workbenchModel = new WorkbenchModel(this.defaultSidebarPanelWidth, this.resizeDraggerOberver, this.screenResizerObserver)
-        this.workbenchResizer = new WorkbenchResizer(this.defaultSidebarPanelWidth, this.screenWidth, (() => { this.workbenchModel.updateProportions() }))
-        this.fileLoaderObserver = new FileLoaderObserver(this.workbenchModel)
-        this.sidebar = new Sidebar(this.fileLoaderObserver, this.menuElement, this.defaultSidebarPanelWidth, this.resizeDraggerOberver)
-        this.screenResizer = new ScreenResizer(this.screenResizerObserver, this.screen)
-        this.resizeDraggerOberver.addResizeListener(this.workbenchResizer)
-        this.screenResizerObserver.addScreenResizeListener(this.workbenchResizer)
-    }
+  constructor() {
+    this.menuElement = document.getElementById("menu");
+    this.screen = document.getElementById("screen");
+    this.contentElement = document.getElementById("content");
+    this.screenWidth = this.screen.offsetWidth;
+    this.defaultSidebarPanelWidth = this.menuElement.offsetWidth;
+    this.resizeDraggerOberver = new ResizeDraggerObserver();
+    this.screenResizerObserver = new ScreenResizerObserver();
+    this.workbenchModel = new WorkbenchModel(
+      this.defaultSidebarPanelWidth,
+      this.resizeDraggerOberver,
+      this.screenResizerObserver,
+    );
+    this.workbenchResizer = new WorkbenchResizer(
+      this.defaultSidebarPanelWidth,
+      this.screenWidth,
+      () => {
+        this.workbenchModel.updateProportions();
+      },
+    );
+    this.fileLoaderObserver = new FileLoaderObserver(this.workbenchModel);
+    this.sidebar = new Sidebar(
+      this.fileLoaderObserver,
+      this.menuElement,
+      this.defaultSidebarPanelWidth,
+      this.resizeDraggerOberver,
+    );
+    this.screenResizer = new ScreenResizer(
+      this.screenResizerObserver,
+      this.screen,
+    );
+    this.resizeDraggerOberver.addResizeListener(this.workbenchResizer);
+    this.screenResizerObserver.addScreenResizeListener(this.workbenchResizer);
+  }
 }

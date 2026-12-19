@@ -1,0 +1,20 @@
+name: CI_CD
+run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
+on: [push]
+
+jobs:
+  healthy: 
+    uses: ./.github/workflows/healthy.yml
+
+  style: 
+    needs: healthy
+    uses: ./.github/workflows/style.yaml
+    
+  test: 
+    needs: style
+    uses: ./.github/workflows/test.yaml
+
+  deploy-vercel: 
+    needs: test
+    uses: ./.github/workflows/deploy-vercel.yaml
+    secrets: inherit

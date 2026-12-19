@@ -1,0 +1,23 @@
+name: Style
+on:
+  workflow_call:
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        command:
+          - "npm run eslint"
+          - "npm run prettier-check"
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
+      - name: Move to web_ide
+        run : cd web_ide
+      - name: Preinstall depencdencies
+        run: npm i
+      - name: Run style checks - prettier and lint
+        run: ${{ matrix.command }}
+      - run: echo "🍏 This job's status is ${{ job.status }}."

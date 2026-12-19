@@ -1,0 +1,29 @@
+{
+  "scripts": {
+    "prettier-check": "npx prettier **/*.js --check",
+    "prettier-fix": "npx prettier **/*.js  --write",
+    "eslint": "npx eslint ***/*.js",
+    "eslint-fix": "npx eslint **/*.js --fix",
+    "style": "npm run prettier-check & npm run eslint",
+    "style-fix": "npm run prettier-fix & npm run eslint-fix",
+    "unit-test": "npx jest --testPathIgnorePatterns=e2e",
+    "start": "npx http-server . -p 3000 -c-1",
+    "e2e-test": "npx playwright test",
+    "test": "npm run unit-test & npm run e2e-test",
+    "e2e-report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.8",
+    "@babel/preset-env": "^8.1.5",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "babel-jest": "^30.5.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "http-server": "^14.1.1",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.3"
+  },
+  "type": "module"
+}

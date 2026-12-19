@@ -13,7 +13,7 @@ export class OpenedFilesStructure {
   }
 
   get amountOfopenedFiles() {
-    this.addedFiles.size;
+    return this.addedFiles.size;
   }
 
   /**

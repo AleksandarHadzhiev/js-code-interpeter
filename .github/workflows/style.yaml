@@ -2,6 +2,10 @@ name: Style
 on:
   workflow_call:
 
+defaults:
+  run:
+    working-directory: ./web_ide
+
 jobs:
   style:
     runs-on: ubuntu-latest
@@ -14,10 +18,11 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v6
-      - name: Move to web_ide
-        run : cd web_ide
+
       - name: Preinstall depencdencies
         run: npm i
+
       - name: Run style checks - prettier and lint
         run: ${{ matrix.command }}
+
       - run: echo "🍏 This job's status is ${{ job.status }}."

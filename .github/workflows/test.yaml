@@ -2,6 +2,10 @@ name: Test
 on:
   workflow_call:
 
+defaults:
+  run:
+    working-directory: ./web_ide
+
 jobs:
   Test:
     runs-on: ubuntu-latest
@@ -14,10 +18,10 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v6
-      - name: Move to web_ide
-        run : cd web_ide
+
       - name: Preinstall depencdencies
         run: npm i & npx playwright install & sudo npx playwright install-deps 
+
       - name: Run tests - playwright and jest
         run: ${{ matrix.command }}
       - uses: actions/upload-artifact@v4

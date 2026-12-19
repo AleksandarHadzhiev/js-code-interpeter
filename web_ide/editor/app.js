@@ -1,4 +1,3 @@
-/* eslint-disable */
 // import { BarVerticalHandler, BarHorizontalHandler } from "./src/classes/scrollingMechanisms/BarHandler.js"
 // import LoaderHandler from "./src/classes/scrollingMechanisms/LoaderHandler.js"
 // import OffsetCalculator from "./src/classes/scrollingMechanisms/OffsetCalculator.js"
@@ -587,4 +586,4 @@
 import IntegratedDevelopmentEnvironment from "./src/classes/ide.js";
 
 const ide = new IntegratedDevelopmentEnvironment();
-console.log(ide)
+console.log(ide);

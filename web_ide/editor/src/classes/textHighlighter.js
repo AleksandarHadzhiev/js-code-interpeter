@@ -84,8 +84,10 @@ export default class TextHighlighter {
       this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.contentScrollingHandler;
     this.mouseYPosition = event.pageY - this.topOffset;
     const top = this.mouseYPosition + this.loaderHandler.topOffset
-    const lineId = Math.round(top / 28.8)
     this.mousePositionX = event.pageX - this.leftOffset;
+    const caretPlacer = document.getElementById(`caret-placer-${this.id}`)
+    this.mousePositionX = this.mousePositionX + (caretPlacer.offsetLeft * -1) + 75
+    console.log(this.mousePositionX)
     if (this.startingRange == null) {
       this._buildStartingRange(top);
     } else {
@@ -139,11 +141,10 @@ export default class TextHighlighter {
       this.textSelector.selectText(
         this.id,
         this.mouseYPosition,
+        this.mousePositionX,
         this.linesLoader.firstVisibleLine,
         this.linesLoader.lastVisibleLine,
         mousePosition,
-        event,
-        this.mousePositionDefiner.leftOffset,
         this.linesLoader.maxLines,
       );
     }

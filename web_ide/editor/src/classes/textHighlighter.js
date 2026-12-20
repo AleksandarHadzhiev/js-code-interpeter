@@ -87,7 +87,6 @@ export default class TextHighlighter {
     this.mousePositionX = event.pageX - this.leftOffset;
     const caretPlacer = document.getElementById(`caret-placer-${this.id}`)
     this.mousePositionX = this.mousePositionX + (caretPlacer.offsetLeft * -1) + 75
-    console.log(this.mousePositionX)
     if (this.startingRange == null) {
       this._buildStartingRange(top);
     } else {
@@ -172,11 +171,10 @@ export default class TextHighlighter {
       this.textSelector.selectText(
         this.id,
         this.mouseYPosition,
+        this.mousePositionX,
         this.linesLoader.firstVisibleLine,
         this.linesLoader.lastVisibleLine,
-        mousePosition,
-        event,
-        this.mousePositionDefiner.leftOffset,
+        this.mousePositionDefiner.mousePosition,
         this.linesLoader.maxLines,
       );
       if (
@@ -192,9 +190,8 @@ export default class TextHighlighter {
   /**
    *
    * @param {String} mousePosition
-   * @param {MouseEvent} event
    */
-  _horizontalScrollingOnTextSelection(mousePosition, event) {
+  _horizontalScrollingOnTextSelection(mousePosition) {
     clearInterval(this.intervalVerticalId);
     this.intervalVerticalId = null;
     if (this.intervalHorizontalId) return;
@@ -211,11 +208,10 @@ export default class TextHighlighter {
       this.textSelector.selectText(
         this.id,
         this.mouseYPosition,
+        this.mousePositionX,
         this.linesLoader.firstVisibleLine,
         this.linesLoader.lastVisibleLine,
-        mousePosition,
-        event,
-        this.mousePositionDefiner.leftOffset,
+        this.mousePositionDefiner.mousePosition,
         this.linesLoader.maxLines,
       );
       if (

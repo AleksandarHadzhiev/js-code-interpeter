@@ -10,7 +10,8 @@
     "start": "npx http-server . -p 3000 -c-1",
     "e2e-test": "npx playwright test",
     "test": "npm run unit-test & npm run e2e-test",
-    "e2e-report": "npx playwright show-report"
+    "e2e-report": "npx playwright show-report",
+    "jest-report": "npx jest --testPathIgnorePatterns=e2e --coverage --collectCoverageFrom=editor/src/**/*.js"
   },
   "devDependencies": {
     "@babel/core": "^8.1.8",
@@ -20,10 +21,16 @@
     "@types/node": "^26.6.12",
     "babel-jest": "^30.5.2",
     "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
     "globals": "^17.15.0",
     "http-server": "^14.1.1",
     "jest": "^30.5.2",
     "prettier": "^3.10.3"
   },
-  "type": "module"
+  "type": "module",
+  "jest": {
+    "transformIgnorePatterns": [
+      "node_modules/(?!(fast-check|pure-rand)/)"
+    ]
+  }
 }

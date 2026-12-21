@@ -67,35 +67,25 @@ export default class TextSelector {
 
   /**
    *
-   * @param {Range} range
-   */
-  setEndingRange(range) {
-    this.highlighter.setEndingRangeBasedOnRange(range);
-  }
-
-  /**
-   *
    * @param {Number} id
    * @param {Number} pageYMousePosition
+   * @param {Number} pageXMousePosition
    * @param {Number} firstVisibleLine
    * @param {Number} lastVisibleLine
    * @param {String} mousePosition
-   * @param {MouseEvent} event
-   * @param {Number} leftOffset
    * @param {Number} lastTextLine
    */
   selectText(
     id,
     pageYMousePosition,
+    pageXMousePosition,
     firstVisibleLine,
     lastVisibleLine,
     mousePosition,
-    event,
-    leftOffset,
     lastTextLine,
   ) {
     this.lastTextLine = lastTextLine;
-    this.xForMouseInEditor = event.pageX - leftOffset;
+    this.xForMouseInEditor = pageXMousePosition;
     this.mousePosition = mousePosition;
     const mouseYPositionBasedOnPage = pageYMousePosition + this.loaderOffset;
     this._highlightTextBasedOnMousePosition(

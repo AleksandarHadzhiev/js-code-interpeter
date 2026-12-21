@@ -1,9 +1,5 @@
-import ResizeDraggerObserver from "./resizeObserver.js";
-import ScreenResizerObserver from "./screenResizerObserver.js";
 import LinesLoader from "./scrollingMechanisms/LinesLoader.js";
 import TextHighlighter from "./textHighlighter.js";
-import LineContentElementResizer from "./lineContentElementResizer.js";
-import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
 
@@ -138,5 +134,9 @@ export default class Editor {
 
   cleanSelectedText() {
     this.textHighlighter.cleanSelectedText();
+  }
+
+  updateProportions(sizes) {
+    this.textHighlighter.updateProportions(sizes)
   }
 }

@@ -40,6 +40,7 @@ export class WorkbenchModel {
    */
   openSplit(projectFile) {
     this.workbenchView.openFile(projectFile);
+    this.workbenchView.updateProportions();
   }
 
   /**
@@ -54,6 +55,6 @@ export class WorkbenchModel {
   }
 
   updateProportions() {
-    this.workbench.updateProportions();
+    this.workbenchView.updateProportions();
   }
 }

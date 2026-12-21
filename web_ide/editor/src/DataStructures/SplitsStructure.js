@@ -59,6 +59,14 @@ export class Splits {
     this.current = split;
     return split;
   }
+
+  updateProportions() {
+    let node = this.current;
+    while (node) {
+      node.view.updateProportions();
+      node = this.current.prev;
+    }
+  }
 }
 
 class Split {

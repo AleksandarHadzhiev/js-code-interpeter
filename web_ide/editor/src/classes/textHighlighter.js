@@ -1,8 +1,6 @@
 import MousePositionDefiner from "./mousePositionDefiner.js";
 import TextSelector from "./selectionMechanisms/textSelector.js";
 import LinesLoader from "./scrollingMechanisms/LinesLoader.js";
-import { CaretLeftOffsetDTO } from "./dtos/caretDTOs.js";
-import calculateTotalLeftOffsetOfCaretInTheLine from "./calculators/caretLeftOffsetCalculator.js";
 import CodePanelScrollerLoader from "./codePanelScrollerLoader.js";
 import { MousePosition } from "./selectionMechanisms/enums.js";
 import LoaderHandler from "./scrollingMechanisms/LoaderHandler.js";
@@ -35,6 +33,7 @@ export default class TextHighlighter {
     screenHeight,
   ) {
     this.id = id;
+    this.screen = screen
     const sizes = getSizes(document.getElementById("workbench"), this.id);
     this.loaderHandler = loaderHandler;
     this.codePanelScrollerLoader = codePanelScrollerLoader;
@@ -85,19 +84,22 @@ export default class TextHighlighter {
     this.contentScrollingHandler =
       this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.contentScrollingHandler;
     this.mouseYPosition = event.pageY - this.topOffset;
+    const top = this.mouseYPosition + this.loaderHandler.topOffset;
     this.mousePositionX = event.pageX - this.leftOffset;
-    const range = document.getSelection().getRangeAt(0);
+    const caretPlacer = document.getElementById(`caret-placer-${this.id}`);
+    this.mousePositionX =
+      this.mousePositionX + caretPlacer.offsetLeft * -1 + 75;
     if (this.startingRange == null) {
-      this._buildStartingRange(range);
+      this._buildStartingRange(top);
     } else {
-      this._selectText(range, event);
+      this._selectText(event);
     }
   }
 
-  _buildStartingRange() {
+  _buildStartingRange(top) {
     this.mousePositionDefiner.textLengthInLines = this.linesLoader.maxLines;
     this.startingRange = this.customSelector.buildStartingPoint(
-      this.mouseYPosition,
+      top,
       this.mousePositionX,
     );
     this.textSelector.setStartingPoint(this.startingRange);
@@ -118,12 +120,9 @@ export default class TextHighlighter {
 
   /**
    *
-   * @param {Range} range
    * @param {Event} event
    */
-  _selectText(range, event) {
-    this.endingRange = range;
-    this.textSelector.setEndingRange(range);
+  _selectText(event) {
     const mousePosition = this.mousePositionDefiner.defineMousePosition(event);
     this.textSelector.loaderOffset =
       this.codePanelScrollerLoader.codePanelScroller.loaderHandler.topOffset;
@@ -143,11 +142,10 @@ export default class TextHighlighter {
       this.textSelector.selectText(
         this.id,
         this.mouseYPosition,
+        this.mousePositionX,
         this.linesLoader.firstVisibleLine,
         this.linesLoader.lastVisibleLine,
         mousePosition,
-        event,
-        this.mousePositionDefiner.leftOffset,
         this.linesLoader.maxLines,
       );
     }
@@ -175,11 +173,10 @@ export default class TextHighlighter {
       this.textSelector.selectText(
         this.id,
         this.mouseYPosition,
+        this.mousePositionX,
         this.linesLoader.firstVisibleLine,
         this.linesLoader.lastVisibleLine,
-        mousePosition,
-        event,
-        this.mousePositionDefiner.leftOffset,
+        this.mousePositionDefiner.mousePosition,
         this.linesLoader.maxLines,
       );
       if (
@@ -195,9 +192,8 @@ export default class TextHighlighter {
   /**
    *
    * @param {String} mousePosition
-   * @param {MouseEvent} event
    */
-  _horizontalScrollingOnTextSelection(mousePosition, event) {
+  _horizontalScrollingOnTextSelection(mousePosition) {
     clearInterval(this.intervalVerticalId);
     this.intervalVerticalId = null;
     if (this.intervalHorizontalId) return;
@@ -214,18 +210,17 @@ export default class TextHighlighter {
       this.textSelector.selectText(
         this.id,
         this.mouseYPosition,
+        this.mousePositionX,
         this.linesLoader.firstVisibleLine,
         this.linesLoader.lastVisibleLine,
-        mousePosition,
-        event,
-        this.mousePositionDefiner.leftOffset,
+        this.mousePositionDefiner.mousePosition,
         this.linesLoader.maxLines,
       );
       if (
         this.contentScrollingHandler.leftOffset >=
-          this.contentScrollingHandler.maxLeftOffset ||
+        this.contentScrollingHandler.maxLeftOffset ||
         this.contentScrollingHandler.leftOffset <=
-          this.contentScrollingHandler.minLeftOffset
+        this.contentScrollingHandler.minLeftOffset
       ) {
         clearInterval(this.intervalHorizontalId);
         this.intervalHorizontalId = null;
@@ -261,5 +256,14 @@ export default class TextHighlighter {
   cleanSelectedText() {
     this._removeExistingHighlighter();
     this.textSelector.cleanSelectedText();
+  }
+
+  /**
+   * 
+   * @param {*} sizes 
+   */
+  updateProportions(sizes) {
+    this.leftOffset = sizes.left + 75;
+    this.topOffset = this.screen.offsetTop + 35;
   }
 }

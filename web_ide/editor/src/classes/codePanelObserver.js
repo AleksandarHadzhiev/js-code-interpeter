@@ -1,8 +1,6 @@
 import LineContentElementResizeObseever from "./lineContentElementResizeObserver.js";
 import OepenedFile from "./openedFile.js";
 import ProjectFile from "./projectFile.js";
-import CodeLoader from "./codeLoader.js";
-import LoaderElementResizeObserver from "./loaderElementResizeObserver.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
 
 export default class CodePanelObserver {
@@ -69,5 +67,9 @@ export default class CodePanelObserver {
       this.openedFiles.set(projectFile.name, this.currentFile);
     }
     this.currentFile.load(structure);
+  }
+
+  updateProportions(sizes) {
+    this.currentFile.updateProportions(sizes)
   }
 }

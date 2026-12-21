@@ -178,4 +178,8 @@ export default class OepenedFile {
     );
     this.codePanelScrollerLoader.reloadPositioning();
   }
+
+  updateProportions(sizes) {
+    this.editor.updateProportions(sizes)
+  }
 }

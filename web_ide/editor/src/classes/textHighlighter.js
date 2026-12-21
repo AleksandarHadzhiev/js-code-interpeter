@@ -33,6 +33,7 @@ export default class TextHighlighter {
     screenHeight,
   ) {
     this.id = id;
+    this.screen = screen
     const sizes = getSizes(document.getElementById("workbench"), this.id);
     this.loaderHandler = loaderHandler;
     this.codePanelScrollerLoader = codePanelScrollerLoader;
@@ -217,9 +218,9 @@ export default class TextHighlighter {
       );
       if (
         this.contentScrollingHandler.leftOffset >=
-          this.contentScrollingHandler.maxLeftOffset ||
+        this.contentScrollingHandler.maxLeftOffset ||
         this.contentScrollingHandler.leftOffset <=
-          this.contentScrollingHandler.minLeftOffset
+        this.contentScrollingHandler.minLeftOffset
       ) {
         clearInterval(this.intervalHorizontalId);
         this.intervalHorizontalId = null;
@@ -255,5 +256,14 @@ export default class TextHighlighter {
   cleanSelectedText() {
     this._removeExistingHighlighter();
     this.textSelector.cleanSelectedText();
+  }
+
+  /**
+   * 
+   * @param {*} sizes 
+   */
+  updateProportions(sizes) {
+    this.leftOffset = sizes.left + 75;
+    this.topOffset = this.screen.offsetTop + 35;
   }
 }

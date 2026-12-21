@@ -5,6 +5,7 @@ import LineContentElementResizeObseever from "./lineContentElementResizeObserver
 import ProjectFile from "./projectFile.js";
 import CodePanelObserver from "./codePanelObserver.js";
 import TextDataStructure from "../DataStructures/TextDataStructure.js";
+import { getSizes } from "../functions/scrolling.js";
 
 export default class CodePanel {
   /**
@@ -55,5 +56,12 @@ export default class CodePanel {
       this.id,
       structure,
     );
+  }
+
+  updateProportions() {
+    const sizes = getSizes(document.getElementById('workbench'), this.id)
+    this.codePanelObserver.updateProportions(sizes)
+    this.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions(sizes);
+    this.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions(sizes);
   }
 }

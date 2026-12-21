@@ -77,8 +77,7 @@ export default class CodePanelScrollerLoader {
     }
   }
 
-  updateProportions() {
-    const sizes = getSizes(this.workbench, this.id);
+  updateProportions(sizes) {
     this.leftOffset = sizes.left;
     this.codePanelWidth = sizes.panelWidth;
     this._changeVisibilityForHorizontalScrollbar(this.id);

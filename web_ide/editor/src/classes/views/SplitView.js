@@ -47,6 +47,6 @@ export class SplitView {
   }
 
   updateProportions() {
-    this.editorView.updateProportions()
+    this.editorView.updateProportions();
   }
 }

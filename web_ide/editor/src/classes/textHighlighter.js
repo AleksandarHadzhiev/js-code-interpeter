@@ -83,10 +83,11 @@ export default class TextHighlighter {
     this.contentScrollingHandler =
       this.codePanelScrollerLoader.codePanelScroller.horizontalScroller.contentScrollingHandler;
     this.mouseYPosition = event.pageY - this.topOffset;
-    const top = this.mouseYPosition + this.loaderHandler.topOffset
+    const top = this.mouseYPosition + this.loaderHandler.topOffset;
     this.mousePositionX = event.pageX - this.leftOffset;
-    const caretPlacer = document.getElementById(`caret-placer-${this.id}`)
-    this.mousePositionX = this.mousePositionX + (caretPlacer.offsetLeft * -1) + 75
+    const caretPlacer = document.getElementById(`caret-placer-${this.id}`);
+    this.mousePositionX =
+      this.mousePositionX + caretPlacer.offsetLeft * -1 + 75;
     if (this.startingRange == null) {
       this._buildStartingRange(top);
     } else {
@@ -216,9 +217,9 @@ export default class TextHighlighter {
       );
       if (
         this.contentScrollingHandler.leftOffset >=
-        this.contentScrollingHandler.maxLeftOffset ||
+          this.contentScrollingHandler.maxLeftOffset ||
         this.contentScrollingHandler.leftOffset <=
-        this.contentScrollingHandler.minLeftOffset
+          this.contentScrollingHandler.minLeftOffset
       ) {
         clearInterval(this.intervalHorizontalId);
         this.intervalHorizontalId = null;

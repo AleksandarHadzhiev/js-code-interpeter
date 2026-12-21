@@ -101,7 +101,7 @@ export class ItemView {
   }
 
   updateProportions() {
-    this.panel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions()
-    this.panel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions()
+    this.panel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions();
+    this.panel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions();
   }
 }

@@ -467,7 +467,7 @@ export default class LineColoriser {
       if (lastVisibleLine == lineOfStartingPoint) {
         this._defineStartingPointMarkerForBottomTextSelection(lastVisibleLine);
         const lineElement = document.getElementById(
-          `${lastVisibleLine}-${this.editorId}`
+          `${lastVisibleLine}-${this.editorId}`,
         );
         const coordinates =
           this._calculateCoordinatesForLineAtIndex(lineElement);

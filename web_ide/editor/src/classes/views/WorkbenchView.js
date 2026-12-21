@@ -49,6 +49,6 @@ export class WorkbenchView {
   }
 
   updateProportions() {
-    this.splits.updateProportions()
+    this.splits.updateProportions();
   }
 }

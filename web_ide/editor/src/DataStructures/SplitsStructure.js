@@ -61,10 +61,10 @@ export class Splits {
   }
 
   updateProportions() {
-    let node = this.current
+    let node = this.current;
     while (node) {
-      node.view.updateProportions()
-      node = this.current.prev
+      node.view.updateProportions();
+      node = this.current.prev;
     }
   }
 }

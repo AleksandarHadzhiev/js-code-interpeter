@@ -99,4 +99,9 @@ export class ItemView {
       this.panel.updateForFile(opened, this.currentEditor.textStructure);
     }
   }
+
+  updateProportions() {
+    this.panel.codePanelObserver.currentFile.codePanelScrollerLoader.updateProportions()
+    this.panel.codePanelObserver.currentFile.editor.textHighlighter.mousePositionDefiner.updateProportions()
+  }
 }

@@ -25,11 +25,7 @@ export default class MousePositionDefiner {
     this.totalWidthOfScreen = this.leftOffset + this.widthOfScreen;
   }
 
-  /**
-   *
-   * @param {Number} width
-   */
-  updateProportions(width) {
+  updateProportions() {
     const sizes = getSizes(document.getElementById("workbench"), this.id);
     this.leftOffset = sizes.left;
     this.widthOfScreen = sizes.panelWidth;

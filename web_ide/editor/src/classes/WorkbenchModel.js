@@ -54,6 +54,6 @@ export class WorkbenchModel {
   }
 
   updateProportions() {
-    this.workbench.updateProportions();
+    this.workbenchView.updateProportions()
   }
 }

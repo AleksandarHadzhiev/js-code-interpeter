@@ -47,4 +47,8 @@ export class WorkbenchView {
     buildHeader(`${this.activeSplit.id}-${projectFile.name}`, headersMenu);
     this.activeSplit.view.addFileToMenu(projectFile);
   }
+
+  updateProportions() {
+    this.splits.updateProportions()
+  }
 }
